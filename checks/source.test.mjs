@@ -55,7 +55,12 @@ test('correct actual upload geometry, current synthetic screenshots and no produ
  // entrance was inserted; every original application byte must still match.
  const restoreLink='\n      <a href="./migration/" id="legacySettingsRestore">舊版完整設定還原（本機）</a>';
  assert.equal(app.split(restoreLink).length,2,'exact sole compatibility link');
- assert.equal(r.appSha256,sha(Buffer.from(app.replace(restoreLink,''))),'desktop capture source unchanged except local restore entrance');
+ let captureApp=app.replace(restoreLink,'');
+ // Only exact changes to lazy persistence of fresh generated defaults may be
+ // reversed for the historical desktop screenshot; tested separately below.
+ const lazyChanges=[["      if(hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)) saveFilterButtonOrder(FILTER_BUTTON_ORDER);\n    }\n    var orderMap", "      saveFilterButtonOrder(FILTER_BUTTON_ORDER);\n    }\n    var orderMap"], ["  // Reading generated defaults on first open must not occupy legacy restore keys.\n  function hasStoredFilterSetting(key){\n    try{ return localStorage.getItem(key) !== null; }catch(_){ return false; }\n  }\n\n  function saveFilterRules(map){", "  function saveFilterRules(map){"], ["    applyDeptGroupMigrations(defaults);", "    if(applyDeptGroupMigrations(defaults)) saveDeptGroups(defaults);"], ["    if(prevStr !== nextStr && hasStoredFilterSetting(ERC_FILTER_RULES_KEY)){\n      saveFilterRules(FILTER_RULES);", "    if(prevStr !== nextStr){\n      saveFilterRules(FILTER_RULES);"], ["    if(prevOrder !== nextOrderStr && hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)){\n      saveFilterButtonOrder(FILTER_BUTTON_ORDER);", "    if(prevOrder !== nextOrderStr){\n      saveFilterButtonOrder(FILTER_BUTTON_ORDER);"]];
+ for(const [current,previous] of lazyChanges){assert.equal(captureApp.split(current).length,2);captureApp=captureApp.replace(current,previous);}
+ assert.equal(r.appSha256,sha(Buffer.from(captureApp)),'desktop capture source unchanged except local restore and lazy default persistence');
 
  assert.equal(r.externalRequestsAllowed,false);
  const step=sop.match(/<article class="step">\s*<div class="tag">Step 1<\/div>[\s\S]*?<\/article>/)?.[0];
