@@ -98,7 +98,10 @@ try{
   if(await siteDetails.evaluate(e=>e.open))await siteDetails.locator('summary').tap();
   await page.locator('#table .tabulator-row .permit-btn').first().tap();
   await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});await image(page,'step4-permit-menu.png','.permit-menu:not(.hide)','4-2');
-  await page.keyboard.press('Escape');await page.locator('#stats').tap().catch(()=>{});
+  // iPhone outside touch must dismiss the fixed permit menu before any later action.
+  const menu=page.locator('.permit-menu:not(.hide)');const mb=await menu.boundingBox();
+  assert.ok(mb&&mb.x>2&&mb.y>2,'outside tap point must not intersect the menu');
+  await page.touchscreen.tap(2,2);await menu.waitFor({state:'hidden'});
   await image(page,'step4-statistics.png',page.locator('#ercSummaryContainer .erc-summary-table th').first(),'4-3');
   await image(page,'step5-export-controls.png','#btnDownload','5-1');
   await image(page,'step5-copy-control.png','#btnCopyPhaseToFire','5-2');

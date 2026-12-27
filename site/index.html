@@ -9669,6 +9669,12 @@ function openPermitMenu(anchor, onPick) {
   function close() {
     menu.classList.add("hide");
     document.removeEventListener("mousedown", onDoc, true);
+    document.removeEventListener("touchstart", onDoc, true);
+    document.removeEventListener("keydown", onEscape, true);
+  }
+
+  function onEscape(e) {
+    if (e.key === "Escape") close();
   }
 
   function onClick(e) {
@@ -9691,6 +9697,8 @@ function openPermitMenu(anchor, onPick) {
     }
   }
   document.addEventListener("mousedown", onDoc, true);
+  document.addEventListener("touchstart", onDoc, true);
+  document.addEventListener("keydown", onEscape, true);
 
   // 搜尋即時過濾
   if (searchInput) {
