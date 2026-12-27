@@ -9614,7 +9614,7 @@ function openPermitMenu(anchor, onPick) {
     window.innerHeight || 0
   );
 
-  const menuWidth = 320;
+  const menuWidth = Math.min(320, Math.max(1, vw - 16));
   const menuHeight = 300; // 稍微降低高度，減少遮擋機率
 
   // 使用 fixed 定位，直接使用 getBoundingClientRect 的座標（相對於視窗）
@@ -9660,6 +9660,9 @@ function openPermitMenu(anchor, onPick) {
   // 最後確保 top 不會小於 8
   if (finalTop < 8) finalTop = 8;
 
+  finalMaxHeight = Math.min(finalMaxHeight, Math.max(1, vh - 16));
+  finalTop = Math.max(8, Math.min(finalTop, vh - finalMaxHeight - 8));
+  menu.style.width = menuWidth + "px";
   menu.style.left = left + "px";
   menu.style.top = finalTop + "px";
   menu.style.maxHeight = finalMaxHeight + "px";

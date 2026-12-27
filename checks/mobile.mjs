@@ -29,22 +29,20 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  if(!captureDir||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
  const mark=page.locator(selector).first();
  await mark.scrollIntoViewIfNeeded({timeout:3500});
- if(name==='step1-result-row.png')await mark.evaluate(e=>{
-  const holder=e.closest('.tabulator-tableholder');const row=e.closest('.tabulator-row');if(!holder||!row)return;
-  const textNode=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());if(!textNode)return;
-  const range=document.createRange();range.selectNodeContents(textNode);const r=range.getBoundingClientRect();
-  const frozen=[...row.querySelectorAll('.tabulator-frozen-left')].map(x=>x.getBoundingClientRect().right);
-  const minX=Math.max(8,...frozen)+7;
-  if(r.left<minX)holder.scrollLeft-=minX-r.left;
-  const now=range.getBoundingClientRect();if(now.right>innerWidth-8)holder.scrollLeft+=now.right-innerWidth+8;
+ if(name==='step1-result-row.png')await mark.evaluate(async e=>{
+  const row=e.closest('.tabulator-row');if(!row)return;
+  const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())if(node.textContent.includes('教學範例工項'))break;if(!node)throw Error('actual title text node missing');
+  const range=document.createRange();range.selectNodeContents(node);
+  const holders=[];for(let p=e.parentElement;p;p=p.parentElement)if(p.scrollWidth>p.clientWidth+2&&/auto|scroll/.test(getComputedStyle(p).overflowX))holders.push(p);
+  for(const holder of holders){const r=range.getBoundingClientRect();const frozen=[...row.querySelectorAll('.tabulator-frozen-left,.tabulator-frozen')].map(x=>x.getBoundingClientRect().right);const minX=Math.max(8,...frozen)+7;if(r.left<minX)holder.scrollLeft=Math.max(0,holder.scrollLeft-(minX-r.left));await new Promise(requestAnimationFrame);const now=range.getBoundingClientRect();if(now.right>innerWidth-8)holder.scrollLeft+=now.right-innerWidth+8;await new Promise(requestAnimationFrame);}
  });
  const proof=await mark.evaluate((e,{n,textOnly,desktop})=>{
   const element=e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
-  let r=element;if(textOnly){const range=document.createRange(),node=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());range.selectNodeContents(node??e);r=range.getBoundingClientRect();}
+  let r=element;if(textOnly){const range=document.createRange();let node;if(n==='1-3'){const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(node=walker.nextNode())if(node.textContent.includes('教學範例工項'))break;}else node=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());range.selectNodeContents(node??e);r=range.getBoundingClientRect();}
   if(r.width<12||r.height<12||r.left<0||r.right>w+1||r.top<0||r.bottom>h+1)throw Error('exact action not fully visible: '+n+' '+JSON.stringify({x:r.x,y:r.y,w:r.width,h:r.height,vw:w,vh:h}));
   const hit=document.elementFromPoint(Math.max(1,Math.min(w-1,r.x+r.width/2)),Math.max(1,Math.min(h-1,r.y+r.height/2)));
   if(hit!==e&&!e.contains(hit))throw Error('exact target obscured: '+n);
-  if(n==='1-3'){for(const x of [r.left+3,r.right-3]){const h=document.elementFromPoint(x,r.y+r.height/2);if(h!==e&&!e.contains(h))throw Error('actual title text clipped by frozen columns');}}
+  if(n==='1-3'){for(const x of [r.left+3,r.right-3]){const h=document.elementFromPoint(x,r.y+r.height/2);if(h!==e&&!e.contains(h))throw Error('actual title text clipped by frozen columns '+JSON.stringify({x:r.x,w:r.width,edge:x,hitClass:h?.className}));}}
   const overlay=document.createElement('div');overlay.id='sop-exact-action-overlay';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',left:(r.x-3)+'px',top:(r.y-3)+'px',width:(r.width+6)+'px',height:(r.height+6)+'px',boxSizing:'border-box',border:'3px solid #d40000',borderRadius:'3px',pointerEvents:'none',zIndex:2147483647});
   const badge=document.createElement('div');badge.id='sop-exact-action-badge';badge.textContent=n;badge.setAttribute('aria-hidden','true');const badgeY=Math.max(4,r.top>=34?r.top-32:Math.min(h-35,r.bottom+7));Object.assign(badge.style,{position:'fixed',left:Math.max(4,Math.min(w-45,r.left))+'px',top:badgeY+'px',padding:'3px 7px',background:'#d40000',color:'#fff',borderRadius:'4px',font:'bold 16px sans-serif',pointerEvents:'none',zIndex:2147483647});document.body.append(overlay,badge);
   const width=desktop?Math.min(w,Math.max(480,Math.ceil(r.width+160))):w;
