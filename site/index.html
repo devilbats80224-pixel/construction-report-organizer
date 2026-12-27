@@ -693,7 +693,7 @@ body{
 </style>
 
 <style id="construction-mobile-sop">
-@media (max-width:600px) {
+@media (max-width:600px), (max-width:900px) and (pointer:coarse) {
  header {position:static!important;display:block!important;padding:10px!important}
  .erc-header-tools {position:static!important;top:auto!important;right:auto!important;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;margin-top:8px}
  .erc-cat-summary {min-width:0!important;width:100%;max-width:100%}
@@ -707,6 +707,9 @@ body{
  #tableWrap {max-width:100%;overflow-x:auto!important}
  #ercSummaryContainer {max-width:100%;overflow-x:auto;margin:8px!important}
  #table .tabulator-cell {touch-action:manipulation}
+ html {scroll-padding-bottom:100px}
+ body {padding-bottom:100px!important}
+ #ercSiteBatchModal {z-index:2147483647!important}
  #ercSiteBatchModal > div {max-width:94vw}
  #ercBatchOverrideReasonNote,#ercBatchOverrideReasonType {min-width:0!important;max-width:100%}
 }
@@ -2101,7 +2104,7 @@ function renderTable(data){
       headerHozAlign:"center",
       headerSort:false,
       width:60,
-      frozen:true,
+      frozen:!window.matchMedia("(max-width:600px) and (pointer:coarse)").matches,
       rowHandle:true,
       resizable:false,
       cellClick:function(e, cell){
@@ -6124,7 +6127,7 @@ function renderTable(){
           headerHozAlign:"center",
           headerSort:false,
           width:60,
-          frozen:true,
+          frozen:!window.matchMedia("(max-width:600px) and (pointer:coarse)").matches,
           rowHandle:true, // 指定此欄為拖曳把手
           resizable:false,
           cellClick:function(e, cell){
@@ -9614,7 +9617,7 @@ function openPermitMenu(anchor, onPick) {
     window.innerHeight || 0
   );
 
-  const menuWidth = 320;
+  const menuWidth = Math.min(320, Math.max(1, vw - 16));
   const menuHeight = 300; // 稍微降低高度，減少遮擋機率
 
   // 使用 fixed 定位，直接使用 getBoundingClientRect 的座標（相對於視窗）
@@ -9660,6 +9663,9 @@ function openPermitMenu(anchor, onPick) {
   // 最後確保 top 不會小於 8
   if (finalTop < 8) finalTop = 8;
 
+  finalMaxHeight = Math.min(finalMaxHeight, Math.max(1, vh - 16));
+  finalTop = Math.max(8, Math.min(finalTop, vh - finalMaxHeight - 8));
+  menu.style.width = menuWidth + "px";
   menu.style.left = left + "px";
   menu.style.top = finalTop + "px";
   menu.style.maxHeight = finalMaxHeight + "px";

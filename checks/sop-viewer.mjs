@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve,sep} from 'node:path';
+import {chromium,webkit,devices} from 'playwright';
+const site=fileURLToPath(new URL('../site/',import.meta.url));
+const server=createServer((req,res)=>{
+ const p=new URL(req.url,'http://127.0.0.1').pathname;
+ if(p!=='/sop/'&&!/^\/sop\/assets\/[a-z0-9.-]+\.png$/.test(p)){res.writeHead(404);res.end();return;}
+ const path=resolve(site,p==='/sop/'?'sop/index.html':p.slice(1));assert.ok(path.startsWith(site+sep)||path.startsWith(site));
+ try{res.setHeader('content-type',p.endsWith('.png')?'image/png':'text/html; charset=utf-8');res.end(readFileSync(path));}catch{res.writeHead(404);res.end();}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/sop/';
+try{
+ const widths=[{width:320,height:568},{width:375,height:667},{width:390,height:664},{width:430,height:760},{width:740,height:360},{width:844,height:390}];
+ const desktop={viewport:{width:1440,height:900},deviceScaleFactor:1};
+ const cases=[[chromium,desktop,'desktop'],...widths.map(viewport=>[chromium,{...(devices['Pixel 7']??devices['Pixel 5']),viewport,screen:viewport},'android-'+viewport.width]),...widths.map(viewport=>[webkit,{...devices['iPhone 13'],viewport,screen:viewport},'mobile-'+viewport.width])];
+ for(const [native,device,name] of cases){
+  const browser=await native.launch({headless:true});try{
+   const context=await browser.newContext({...device,serviceWorkers:'block'});const unexpected=[];await context.route('**/*',r=>{if(!r.request().url().startsWith(url)){unexpected.push('unexpected external request');return r.abort();}return r.continue();});
+   const page=await context.newPage();const errors=[];page.on('pageerror',()=>errors.push('page error'));
+   await page.goto(url);await page.locator('.device-screens img').first().waitFor();
+   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.device-screens img')).every(e=>e.complete&&e.naturalWidth>0));
+   const proof=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,labels:[...document.querySelectorAll('.view-label')].map(e=>e.innerText),pairs:[...document.querySelectorAll('.device-screens')].map(box=>{const d=box.querySelector('.desktop'),m=box.querySelector('.mobile');const imgs=[d,m].map(p=>{const im=p.querySelector('img'),a=im.closest('a'),r=im.getBoundingClientRect();return {w:r.width,h:r.height,nw:im.naturalWidth,nh:im.naturalHeight,href:a.getAttribute('href'),src:im.getAttribute('src'),target:a.target};});return {desktop:d.getBoundingClientRect().top,mobile:m.getBoundingClientRect().top,imgs};})}));
+   assert.equal(proof.pairs.length,15);assert.equal(proof.labels.filter(t=>t.includes('手機操作')).length,15);assert.equal(proof.labels.filter(t=>t.includes('電腦操作')).length,15);assert.ok(!proof.labels.some(t=>t.includes('iPhone')));
+   assert.ok(proof.scroll<=proof.width+2,'guide must not overflow device viewport');
+   for(const pair of proof.pairs){
+    for(const im of pair.imgs){assert.ok(im.w>0&&im.h>0);assert.ok(Math.abs(im.w/im.h-im.nw/im.nh)<0.015,'viewer must retain original image aspect ratio');assert.equal(im.href,im.src);assert.equal(im.target,'_blank');}
+    if(name!=='desktop'){assert.ok(pair.mobile<pair.desktop,'actual phone must display the phone screenshot first');assert.ok(pair.imgs[1].w>=Math.min(389,proof.width*0.76),'phone screenshot must be readable directly, not only after enlarge');}
+   }
+   const target=page.locator('.device-screen.'+(name!=='desktop'?'mobile':'desktop')+' img[src$="step3-site-rules.png"]');await target.scrollIntoViewIfNeeded();
+   const rect=await target.boundingBox();assert.ok(rect&&rect.width>=270,'actual rendered Step 3 screenshot sufficiently wide');
+   const output=process.env.SOP_VIEWER_CAPTURE_DIR;if(output&&['desktop','mobile-390','android-390'].includes(name)){mkdirSync(output,{recursive:true});await page.screenshot({path:resolve(output,name+'-step3-guide.png'),animations:'disabled',scale:'css'});}
+   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);await context.close();console.log(name+' rendered guide: 15 paired actual images, exact labels, no overflow, readable geometry PASS');
+  }finally{await browser.close();}
+ }
+}finally{await new Promise(r=>server.close(r));}

@@ -29,7 +29,7 @@ jobs:
           }
       - name: Install exact browser-test dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Install exact Chromium
+      - name: Install exact Chromium and mobile WebKit
         run: npx playwright install --with-deps chromium webkit
       - name: Actual hosted and single-file browser regression
         run: |
@@ -49,6 +49,33 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual Android Chromium and iOS WebKit responsive controls
+        run: |
+          set -o pipefail
+          node checks/responsive.mjs 2>&1 | tee "$RUNNER_TEMP/responsive.log" || {
+            printf '### Actual mobile viewport regression failed\nExpected: Android Chromium and iOS WebKit 320/375/390/430 and landscape upload/edit/dialog/permit controls fit.\nActual / first failing case:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/responsive.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Actual rendered SOP readability on desktop and phone
+        env:
+          SOP_VIEWER_CAPTURE_DIR: ${{ runner.temp }}/construction-sop-viewer
+        run: |
+          set -o pipefail
+          node checks/sop-viewer.mjs 2>&1 | tee "$RUNNER_TEMP/viewer.log" || {
+            printf '### SOP rendered guide failed\nExpected: exact paired screenshot labels, readable on phone with original aspect, no overflow.\nActual / first failing case:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/viewer.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'pull_request'
+        with:
+          name: sop-rendered-viewer-visual-proof
+          path: ${{ runner.temp }}/construction-sop-viewer
+          if-no-files-found: error
+          retention-days: 1
   deploy:
     name: Publish verified Pages artifact
     needs: validate

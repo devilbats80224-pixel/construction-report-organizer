@@ -1,6 +1,15 @@
-name: iPhone WebKit synthetic SOP capture
+name: Exact desktop and mobile synthetic SOP capture
 on:
   workflow_dispatch:
+    inputs:
+      responsive_only:
+        description: Run actual Android/iOS viewport matrix instead of screenshots
+        type: boolean
+        default: false
+      only_action:
+        description: Optional exact screenshot filename; leave blank for complete paired capture
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -15,21 +24,27 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx playwright install --with-deps webkit
-      - name: Actual iPhone WebKit synthetic report operation capture
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Actual desktop Chromium and mobile WebKit exact action capture
+        if: ${{ !inputs.responsive_only }}
         env:
           SOP_CAPTURE_DIR: ${{ runner.temp }}/construction-mobile-capture
+          SOP_CAPTURE_ONLY: ${{ inputs.only_action }}
         run: |
           set -o pipefail
-          node checks/mobile.mjs 2>&1 | tee "$RUNNER_TEMP/capture.log" || {
+          { SOP_DEVICE=desktop node checks/mobile.mjs && node checks/mobile.mjs; } 2>&1 | tee "$RUNNER_TEMP/capture.log" || {
             printf '### iPhone SOP capture failed\nExpected: real synthetic import and touch operations.\nActual / first assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/capture.log" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual Android Chromium and iOS WebKit viewport matrix
+        if: inputs.responsive_only
+        run: node checks/responsive.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !inputs.responsive_only }}
         with:
-          name: construction-mobile-synthetic
+          name: construction-paired-exact-actions
           path: ${{ runner.temp }}/construction-mobile-capture
           if-no-files-found: error
           retention-days: 1
