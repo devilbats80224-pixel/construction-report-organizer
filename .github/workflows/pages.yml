@@ -74,6 +74,8 @@ jobs:
             head -100 "$RUNNER_TEMP/rule-settings.log" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual exact public workbook subset without personal fields
+        run: SOP_PUBLIC_TEMPLATE=1 SOP_DEVICE=desktop node checks/mobile.mjs && SOP_PUBLIC_TEMPLATE=1 node checks/mobile.mjs
       - name: Actual rendered SOP readability on desktop and phone
         env:
           SOP_VIEWER_CAPTURE_DIR: ${{ runner.temp }}/construction-sop-viewer

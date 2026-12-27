@@ -29,6 +29,7 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  if(!captureDir||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
  const mark=page.locator(selector).first();
  await mark.scrollIntoViewIfNeeded({timeout:3500});
+ if(process.env.SOP_PUBLIC_TEMPLATE==='1'){await mark.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));}
  const proof=await mark.evaluate((e,{n,textOnly,desktop,fullContext})=>{
   const element=e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
   let r=element;if(textOnly){const range=document.createRange(),node=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());range.selectNodeContents(node??e);r=range.getBoundingClientRect();}
@@ -87,6 +88,58 @@ try{
   const dialogs=[];page.on('dialog',async d=>{dialogs.push(d.message());await d.dismiss()});
   await page.goto(base+'/app/');
   await image(page,'step1-upload.png','label.uploader:has(#file) span','1-1',/拖曳或選擇 .xlsx 檔/);
+  if(process.env.SOP_PUBLIC_TEMPLATE==='1'){
+    const encoded=app.toString().match(/const ERC_EXPORT_TEMPLATE_B64 = "([A-Za-z0-9+/=]+)"/)?.[1];assert.ok(encoded);
+    const template=Buffer.from(encoded,'base64');assert.equal(hash(template),'008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6');
+    const source=await page.evaluate(async bytes=>{
+      const raw=new ExcelJS.Workbook();await raw.xlsx.load(new Uint8Array(bytes));const ws=raw.getWorksheet('處理結果');
+      if(!ws)throw Error('exact public template sheet missing');
+      const text=v=>typeof v==='string'?v:typeof v==='number'?String(v):v&&Array.isArray(v.richText)?v.richText.map(x=>x.text).join(''):typeof v?.text==='string'?v.text:'';
+      const norm=v=>v.normalize('NFKC').replace(/\s+/gu,'');
+      if(text(ws.getCell('C2').value)!=='Phase'||text(ws.getCell('D2').value)!=='高風險作業'||!text(ws.getCell('L2').value).startsWith('申請類別'))throw Error('public template headers changed');
+      const out=new ExcelJS.Workbook(),dst=out.addWorksheet('施工報表管理');
+      const headers=['編碼','ISEP負責工程師','Site','高風險作業','工程名稱及內容','課別','工程申請人','施工廠商','出工人數','施工位置','危險性作業施工許可','簽到時間','簽退時間'];
+      dst.addRow(headers);const sourceRows=[];
+      for(let i=3;i<60;i++){
+        const site=text(ws.getCell('C'+i).value),risk=text(ws.getCell('D'+i).value),category=text(ws.getCell('L'+i).value);
+        if(!['P1','P2','P3','P4'].includes(site.trim())||!['L1','L2','NA'].includes(risk.trim())||!['1.一般作業','一般作業','1','NA','N/A'].includes(norm(category)))continue;
+        const row=Array(headers.length).fill('');row[2]=site;row[3]=risk;row[10]=category;dst.addRow(row);sourceRows.push({sourceRow:i,site,risk,category});
+      }
+      return {bytes:Array.from(new Uint8Array(await out.xlsx.writeBuffer())),sourceRows};
+    },Array.from(template));
+    assert.equal(source.sourceRows.length,4);assert.ok(source.sourceRows.every(r=>r.site==='P1'&&r.risk==='L1'));
+    await page.locator('#file').setInputFiles({name:'公開欄位範本.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(source.bytes)});
+    await page.waitForFunction(()=>window.parsedRows?.length===4&&document.querySelectorAll('#table .tabulator-row').length===4);
+    const raw=await page.evaluate(()=>window.rawRows.map(r=>Object.entries(r).filter(([,v])=>String(v??'').trim()!=='')));
+    assert.equal(raw.length,4);assert.ok(raw.every(r=>r.every(([k])=>['Site','Phase','高風險作業','危險性作業施工許可','申請類別'].includes(k))));
+    await image(page,'step1-result.png','#stats','1-2',/筆數:\s*4/,{textOnly:true});
+    await image(page,'step1-result-row.png','#table .tabulator-row:first-child [tabulator-field="Site"]','1-3',/P1/);
+    await image(page,'step2-pending.png','#btnPendingCheck','2-1',/待檢查/);
+    const cell=page.locator('#table .tabulator-row').first().locator('.tabulator-cell[tabulator-field="Site"]');
+    if(desktop)await cell.dblclick();else{await cell.tap();await cell.tap();}
+    const editor=page.locator('#erc-overlay-editor');await editor.waitFor({state:'visible'});assert.equal(await editor.inputValue(),'P1');await image(page,'step2-edit.png','#erc-overlay-editor','2-2',/^P1$/);await editor.press('Escape');
+    assert.equal(await page.evaluate(()=>window.ercPendingSiteEdits?.size??0),0,'no applicant-specific edit or memory granted');
+    await image(page,'step3-site-rules.png','#btnReviewPendingOverrides','3-1',/^批次確認Site$/);
+    await image(page,'step3-site-export.png','#btnExportOverrides','3-4',/匯出 Site 覆寫規則/);
+    const details=page.locator('#ercCatSummary');if(!await details.evaluate(e=>e.open))await activate(details.locator('summary'));
+    await image(page,'step4-site-summary.png','#ercCatSummary summary','4-1',/Site 統計/);
+    if(await details.evaluate(e=>e.open))await activate(details.locator('summary'));
+    const category=page.locator('#ercCategorySelect');await page.waitForFunction(()=>[...document.querySelector('#ercCategorySelect').options].some(o=>o.value));
+    const option=await category.locator('option').evaluateAll(a=>a.map(e=>({value:e.value,label:e.textContent.trim()})).find(x=>x.value&&x.label.includes('一般作業')));
+    assert.ok(option,'actual generic category from original rows available');await category.selectOption(option.value);
+    await page.waitForFunction(()=>window.table.getRows('active').length===4);await image(page,'step4-permit-menu.png','#ercCategorySelect','4-2',/一般作業/);
+    await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===4);
+    await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th:nth-child(3)','4-3',/共計/);
+    await image(page,'step4-statistics-level.png','#ercSummaryContainer .erc-summary-table th:nth-child(4)','4-4',/共計/);
+    await image(page,'step5-export-controls.png','#btnDownload','5-1',/^下載處理結果.xlsx$/);
+    await category.selectOption(option.value);await page.waitForFunction(()=>window.table.getRows('active').length===4);
+    await image(page,'step5-filtered-export.png','#btnDownloadFiltered','5-2',/^下載篩選處理結果.xlsx$/);
+    await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===4);
+    await image(page,'step5-copy-control.png','#btnCopyPhaseToFire','5-3',/複製 ISEP~消防中斷欄位/);
+    assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
+    if(captureDir)writeFileSync(resolve(captureDir,(desktop?'':'mobile-')+'public-template-capture.json'),JSON.stringify({schema:'construction-public-source-template-v1',appSha256:hash(app),sourceTemplateSha256:hash(template),sourceSheet:'處理結果',sourceRows:source.sourceRows,rawRows:4,parsedRows:4,syntheticRows:false,publicSubsetOnly:true,privateFieldsBlank:true,externalRequestsAllowed:false,images:captures},null,2)+'\n');
+    await context.close();
+  }else{
   await importSynthetic(page);
   assert.equal(await page.evaluate(()=>innerWidth),device.viewport.width);
   if(!desktop)assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile view should not overflow horizontally');
@@ -170,4 +223,5 @@ try{
   assert.deepEqual(errors,[]);await offline.close();
   if(captureDir)writeFileSync(resolve(captureDir,desktop?'capture.json':'mobile-capture.json'),JSON.stringify({schema:'construction-exact-action-capture-v2',device:desktop?'Desktop Chromium':'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:device.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,rawRows:2,parsedRows:2,visibleRows:2,exportedBothTitles:true,isolatedCopyBothTitles:true,offlineMode:'loaded and imported exact single HTML then context offline filter',offlineFileOpenProof:false,siteRuleConfirmed:true,siteRuleExported:true,filteredExportOnlyL1:true,pageErrors:0},null,2)+'\n');
   console.log('Actual '+(desktop?'desktop Chromium':'iPhone WebKit')+' synthetic import, exact actions, edit, Site confirmation/export and copy regression PASS');
+}
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
