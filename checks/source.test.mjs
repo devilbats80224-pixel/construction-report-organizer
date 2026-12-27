@@ -59,7 +59,7 @@ const exactActions=[
  ['step3-site-batch.png','3-3','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]',/^確認並記憶$/],
  ['step3-site-export.png','3-4','#btnExportOverrides',/匯出 Site 覆寫規則/],
  ['step4-site-summary.png','4-1','#ercCatSummary summary',/Site 統計/],
- ['step4-permit-menu.png','4-2','.permit-menu:not(.hide) .opt',/\S/],
+ ['step4-permit-menu.png','4-2','#ercCategorySelect',/\S/],
  ['step4-statistics.png','4-3','#ercSummaryContainer .erc-summary-table th',/單位/],
  ['step5-export-controls.png','5-1','#btnDownload',/^下載處理結果.xlsx$/],
  ['step5-filtered-export.png','5-2','#btnDownloadFiltered',/^下載篩選處理結果.xlsx$/],
@@ -84,10 +84,11 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
   assert.equal(r.images.length,exactActions.length);
   for(const [name,step,selector,label] of exactActions){
    const im=r.images.find(x=>x.name===prefix+name);assert.ok(im,device+step);assert.equal(im.selector,selector,'exact action selector must not be a whole toolbar');assert.equal(im.step,step);assert.match(im.label,label);assert.equal(im.geometryVerified,true);
+   if(step==='4-2'){assert.match(im.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(im.captureRun));assert.match(im.artifactDigest,/^sha256:[0-9a-f]{64}$/);assert.match(im.originalReceiptSha256,/^[0-9a-f]{64}$/);assert.notEqual(im.captureRun,r.captureRun,'corrected category image must retain its independent exact targeted capture');}
    const {rect,clip}=im;assert.ok(rect.width>=12&&rect.height>=12&&rect.width<=rect.viewportWidth&&rect.height<=rect.viewportHeight);
    assert.ok(rect.x>=clip.x&&rect.y>=clip.y&&rect.x+rect.width<=clip.x+clip.width+1&&rect.y+rect.height<=clip.y+clip.height+1,'red target fully inside contextual screenshot');
    assert.equal(im.width,clip.width);assert.equal(im.height,clip.height);
-   if(device==='desktop')assert.ok(im.width>=480&&im.width<=800&&im.height>=240&&im.height<=600,'contextual not stretched or thin desktop crop');
+   if(device==='desktop')assert.deepEqual([im.width,im.height,clip.x,clip.y],[1440,900,0,0],'original workflow desktop view must show whole actual viewport');
    else assert.equal(im.width,390);
    if(step==='3-1'){assert.ok(rect.width<250&&rect.height<90,'batch confirm must mark only its actual button');}
    const png=read('sop/assets/'+im.name);assert.equal(sha(png),im.sha256);assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[im.width,im.height]);assert.deepEqual(im.redFrame,[true,true,true,true]);assert.deepEqual(exactRedFrame(png,rect,clip),[true,true,true,true],im.name+' actual red frame');
@@ -101,4 +102,31 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.match(sop,/紅框只標示「批次確認Site」按鈕/);assert.match(sop,/確認並記憶/);
  assert.match(sop,/合成教學示意（非 Excel 實拍）/);assert.doesNotMatch(sop,/<img[^>]+(?:實拍|真實|公版Step)/);
  for(const n of screenshots)assert.match(sop,new RegExp('href="assets/'+n.replaceAll('.','\\.')+'"'));
+});
+
+test('restore authored six-step workflow and complete original sixteen figure purposes',()=>{
+ const prep=sop.match(/<section id="prep"[\s\S]*?<\/section>/)?.[0];assert.ok(prep);
+ assert.match(prep,/data-original-figure="1"/,'initial overview belongs before Step 1');
+ const steps=[...sop.matchAll(/<article class="step">([\s\S]*?)<\/article>/g)];
+ assert.equal(steps.length,6);
+ const expected=[[2],[3],[4,5],[6,7,8],[9,10,11],[12,13,14,15,16]];
+ steps.forEach((m,i)=>assert.deepEqual([...m[1].matchAll(/data-original-figure="(\d+)"/g)].map(x=>Number(x[1])),expected[i]));
+ assert.match(sop,/在上傳區放入 ESP 匯出的施工報表。/);
+ assert.match(sop,/確認畫面已載入資料列與欄位數。/);
+ assert.match(sop,/先看是否有明顯異常（例如筆數明顯不對）。/);
+ assert.match(sop,/data-layout="authored-workflow"/);
+ // Canonical original LYWU 705866f6:general-count-v4-app/sop/index.html.
+ // Step 2–6, rules and daily checklist: same authored HTML excluding images
+ // and inter-tag whitespace; no private original screenshot data is copied.
+ const preserved=steps.slice(1).map(m=>m[1]).concat([...sop.matchAll(/<section id="(?:logic|daily)" class="panel">([\s\S]*?)<\/section>/g)].map(m=>m[1]));
+ const digests=preserved.map(x=>sha(x.replace(/<figure(?:\s+[^>]*)?>[\s\S]*?<\/figure>/g,'').replace(/>[\s]+</g,'><').trim()));
+ assert.deepEqual(digests,[
+ '0ddabe845d5988baee82e335fcc4f554b93d16f1d8afdeeddd9e7e6e7e30753f',
+ 'b7d1db9b678b8309089dbbb7ae4b13b37e532b34d667aa142c623fe284099022',
+ '376f8c8a40bb9074f37b1f26600c494ec9cca8292d033a6b82ce1800535901ee',
+ 'e131a793e966854be1eeb8d7e2fe885c49fc97b4fb719b64b60411c50b88fb49',
+ '8e0d2662fb08c028f406dcd3eb3e200837881393812f9a701d3c5ff36758ab6d',
+ 'f1ec08076e10487f96ddbce110bd2a902339e0e388a2a1f66c666c813ad8fedd',
+ '5182a6e0bc7c0d1246d18948b35da88f9cfd095f1cd24e13fcb9f0b053069913']);
+
 });

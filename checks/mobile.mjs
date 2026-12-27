@@ -29,7 +29,7 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  if(!captureDir||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
  const mark=page.locator(selector).first();
  await mark.scrollIntoViewIfNeeded({timeout:3500});
- const proof=await mark.evaluate((e,{n,textOnly,desktop})=>{
+ const proof=await mark.evaluate((e,{n,textOnly,desktop,fullContext})=>{
   const element=e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
   let r=element;if(textOnly){const range=document.createRange(),node=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());range.selectNodeContents(node??e);r=range.getBoundingClientRect();}
   if(r.width<12||r.height<12||r.left<0||r.right>w+1||r.top<0||r.bottom>h+1)throw Error('exact action not fully visible: '+n+' '+JSON.stringify({x:r.x,y:r.y,w:r.width,h:r.height,vw:w,vh:h}));
@@ -37,17 +37,17 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
   if(hit!==e&&!e.contains(hit))throw Error('exact target obscured: '+n);
   const overlay=document.createElement('div');overlay.id='sop-exact-action-overlay';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',left:(r.x-3)+'px',top:(r.y-3)+'px',width:(r.width+6)+'px',height:(r.height+6)+'px',boxSizing:'border-box',border:'3px solid #d40000',borderRadius:'3px',pointerEvents:'none',zIndex:2147483647});
   const badge=document.createElement('div');badge.id='sop-exact-action-badge';badge.textContent=n;badge.setAttribute('aria-hidden','true');const badgeY=Math.max(4,r.top>=34?r.top-32:Math.min(h-35,r.bottom+7));Object.assign(badge.style,{position:'fixed',left:Math.max(4,Math.min(w-45,r.left))+'px',top:badgeY+'px',padding:'3px 7px',background:'#d40000',color:'#fff',borderRadius:'4px',font:'bold 16px sans-serif',pointerEvents:'none',zIndex:2147483647});document.body.append(overlay,badge);
-  const width=desktop?Math.min(w,Math.max(480,Math.ceil(r.width+160))):w;
-  const height=desktop?Math.min(h,Math.max(240,Math.ceil(r.height+170))):h;
+  const width=desktop&&!fullContext?Math.min(w,Math.max(480,Math.ceil(r.width+160))):w;
+  const height=desktop&&!fullContext?Math.min(h,Math.max(240,Math.ceil(r.height+170))):h;
   const x=desktop?Math.floor(Math.max(0,Math.min(w-width,r.x+r.width/2-width/2))):0;
   const y=desktop?Math.floor(Math.max(0,Math.min(h-height,r.y+r.height/2-height/2))):0;
-  const label=((e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement)?e.value:(e.innerText??e.textContent??'')).trim();
+  const label=(e instanceof HTMLSelectElement?[...e.selectedOptions].map(o=>o.textContent.trim()).join(' / '):(e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement)?e.value:(e.innerText??e.textContent??'')).trim();
   return {rect:{x:r.x,y:r.y,width:r.width,height:r.height,viewportWidth:w,viewportHeight:h},clip:{x,y,width,height},label};
- },{n:number,textOnly,desktop});
+ },{n:number,textOnly,desktop,fullContext:!name.startsWith("appendix-")});
  assert.match(proof.label,expected,'exact visible action label for '+selector);
  assert.equal(proof.rect.viewportWidth,device.viewport.width);
  assert.ok(proof.rect.x>=proof.clip.x&&proof.rect.y>=proof.clip.y&&proof.rect.x+proof.rect.width<=proof.clip.x+proof.clip.width+1&&proof.rect.y+proof.rect.height<=proof.clip.y+proof.clip.height+1,'exact red rectangle fully inside contextual crop');
- let b;try{b=await page.screenshot({animations:'disabled',timeout:5000,scale:'css',...(desktop?{clip:proof.clip}:{})});}finally{await page.evaluate(()=>{document.getElementById('sop-exact-action-overlay')?.remove();document.getElementById('sop-exact-action-badge')?.remove()});}
+ let b;try{b=await page.screenshot({animations:'disabled',timeout:5000,scale:'css',...(desktop&&name.startsWith('appendix-')?{clip:proof.clip}:{})});}finally{await page.evaluate(()=>{document.getElementById('sop-exact-action-overlay')?.remove();document.getElementById('sop-exact-action-badge')?.remove()});}
  assert.equal(b.readUInt32BE(16),proof.clip.width);assert.equal(b.readUInt32BE(20),proof.clip.height);
  const redFrame=exactRedFrame(b,proof.rect,proof.clip);assert.deepEqual(redFrame,[true,true,true,true],'actual red frame must be visible on ALL four edges: '+name);
  mkdirSync(captureDir,{recursive:true});const filename=(desktop?'':'mobile-')+name;writeFileSync(resolve(captureDir,filename),b);
@@ -119,11 +119,23 @@ try{
   await image(page,'step4-site-summary.png','#ercCatSummary summary','4-1',/Site 統計/);
   if(await siteDetails.evaluate(e=>e.open))await activate(siteDetails.locator('summary'));
   await activate(page.locator('#table .tabulator-row .permit-btn').first());
-  await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});await image(page,'step4-permit-menu.png','.permit-menu:not(.hide) .opt','4-2',/\S/);
+  await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});
   // iPhone outside touch must dismiss the fixed permit menu before any later action.
   const menu=page.locator('.permit-menu:not(.hide)');const mb=await menu.boundingBox();
   assert.ok(mb&&mb.x>2&&mb.y>2,'outside tap point must not intersect the menu');
   if(desktop)await page.mouse.click(2,2);else await page.touchscreen.tap(2,2);await menu.waitFor({state:'hidden'});
+  // The authored Step 4 means the TOP category filter, not an editable permit cell.
+  const category=page.locator('#ercCategorySelect');
+  await category.scrollIntoViewIfNeeded();
+  // App schedules category options asynchronously after table/permit events.
+  await page.waitForFunction(()=>[...document.querySelector('#ercCategorySelect').options].some(o=>o.value),{},{timeout:4000});
+  const available=await category.locator('option').evaluateAll(nodes=>nodes.map(e=>({value:e.value,label:e.textContent.trim()})).filter(x=>x.value));
+  assert.ok(available.length,'actual parsed report must populate category filter');
+  await category.selectOption(available[0].value);
+  await page.waitForFunction(()=>window.table.getRows('active').length>0&&window.table.getRows('active').length<=2);
+  assert.equal(await category.evaluate(e=>e.selectedOptions[0].textContent.trim()),available[0].label);
+  await image(page,'step4-permit-menu.png','#ercCategorySelect','4-2',/\S/);
+  await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===2);
   await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th','4-3',/單位/);
   await image(page,'step5-export-controls.png','#btnDownload','5-1',/^下載處理結果.xlsx$/);
   const subset=page.locator('button.erc-risk-filter-btn[data-risk="fac_l1"]');await activate(subset);await page.waitForFunction(()=>window.table.getRows('active').length===1);
