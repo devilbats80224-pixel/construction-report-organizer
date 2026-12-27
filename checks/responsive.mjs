@@ -7,7 +7,7 @@ const app=readFileSync(fileURLToPath(new URL('../site/index.html',import.meta.ur
 const server=createServer((req,res)=>{if(new URL(req.url,'http://127.0.0.1').pathname!=='/app/'){res.writeHead(404);res.end();return;}res.setHeader('content-type','text/html; charset=utf-8');res.end(app);});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/app/';
 const widths=[{width:320,height:568},{width:375,height:667},{width:390,height:664},{width:430,height:760},{width:740,height:360},{width:844,height:390}];
-const selected=process.env.RESPONSIVE_CASE;
+const selected=process.env.RESPONSIVE_CASE;const failures=[];
 async function control(page,selector,where){const target=page.locator(selector).first();await target.scrollIntoViewIfNeeded();const r=await target.evaluate(e=>{const b=e.getBoundingClientRect(),h=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {x:b.x,y:b.y,w:b.width,h:b.height,vw:innerWidth,vh:innerHeight,font:parseFloat(getComputedStyle(e).fontSize),hit:h===e||e.contains(h)};});assert.ok(r.x>=-1&&r.x+r.w<=r.vw+1&&r.y>=-1&&r.y+r.h<=r.vh+1&&r.w>=30&&r.h>=20&&r.font>=12&&r.hit,`${where} ${selector}: ${JSON.stringify(r)}`);return target;}
 async function documentFit(page,where){const data=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(data.scroll<=data.width+2,`${where}: unexpected document horizontal overflow ${JSON.stringify(data)}`);}
 try{
@@ -23,7 +23,8 @@ try{
       await control(page,'#ercBatchOverrideReasonType',where+' dialog');await control(page,'#ercBatchOverrideReasonNote',where+' dialog');await control(page,'#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]',where+' dialog');await documentFit(page,where+' dialog');await page.locator('#ercSiteBatchModal button').first().tap();
       const permit=page.locator('#table .tabulator-row .permit-btn').first();await permit.tap();const menu=page.locator('.permit-menu:not(.hide)');await menu.waitFor();const m=await menu.evaluate(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,w:innerWidth,h:innerHeight};});assert.ok(m.left>=0&&m.right<=m.w+1&&m.top>=0&&m.bottom<=m.h+1,where+' permit dropdown clipped: '+JSON.stringify(m));await page.touchscreen.tap(2,2);await menu.waitFor({state:'hidden'});
       await control(page,'#btnDownload',where);await documentFit(page,where+' final');assert.deepEqual(errors,[],where);console.log(where+' real upload, filter, touch edit, dialog, permit, download layout PASS');
-   }finally{await context.close();}}
+   }catch(err){failures.push(where+': '+err.message);console.error('RESPONSIVE FAIL',where,err.message);}finally{await context.close();}}
   }finally{await browser.close();}
  }
+ assert.deepEqual(failures,[],'Every actual device case must pass');
 }finally{await new Promise(r=>server.close(r));}
