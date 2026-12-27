@@ -1,0 +1,1648 @@
+{
+  "schema": "construction-exact-action-capture-v2",
+  "device": "iPhone 13 WebKit device emulation (not physical iPhone screenshot)",
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "appSha256": "260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08",
+  "syntheticOnly": true,
+  "externalRequestsAllowed": false,
+  "images": [
+    {
+      "name": "mobile-appendix-discard.png",
+      "step": "A-25",
+      "sha256": "f7beffdf1f828b4a9af97b337c6e9867de134296b12a1666d521157858c9428b",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnDiscardPendingOverrides",
+      "label": "撤銷未確認",
+      "rect": {
+        "x": 141.71875,
+        "y": 264.5625,
+        "width": 102,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-permit-cell.png",
+      "step": "A-37",
+      "sha256": "caa13186cee96edcdde0c8c9ce3c102953bb3c8a9d955381f707a747b3ea4322",
+      "width": 390,
+      "height": 664,
+      "selector": ".permit-menu:not(.hide) .opt",
+      "label": "1.一般作業",
+      "rect": {
+        "x": 69,
+        "y": 287.0625,
+        "width": 306,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-merge.png",
+      "step": "A-01",
+      "sha256": "c5fa8378b79ca1ca720861f877db3815ee8d8f863ddac6f660ce1fc1bd478f39",
+      "width": 390,
+      "height": 664,
+      "selector": "label.uploader:has(#mergeFile) span",
+      "label": "合併新報表 .xlsx",
+      "rect": {
+        "x": 28,
+        "y": 271,
+        "width": 101.890625,
+        "height": 21,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-merge-added.png",
+      "step": "A-02",
+      "sha256": "e7089c11fcc586d5585c6ade4a8719fb8c3524c8ca02ab18871c24a82d2fbfb6",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercMergeAddedBox summary",
+      "label": "新增工項 (0)",
+      "rect": {
+        "x": 26,
+        "y": 314,
+        "width": 338,
+        "height": 21,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-merge-removed.png",
+      "step": "A-03",
+      "sha256": "3c3e345c769fd97a291bf258468aeab7b4a5489939cfdd259c870f20e5d57883",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercMergeRemovedBox summary",
+      "label": "取消工項 (0)",
+      "rect": {
+        "x": 26,
+        "y": 361,
+        "width": 338,
+        "height": 21,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-col-up.png",
+      "step": "A-04",
+      "sha256": "2a8814c2d98c0a6c8d033fc1002f0125092f29c8586c17f4e8e6993311bde4d1",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnUp",
+      "label": "上移",
+      "rect": {
+        "x": 245,
+        "y": 444,
+        "width": 58,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-col-down.png",
+      "step": "A-05",
+      "sha256": "7be961290543a0e619eda7a4bae4e234bc4f8bc9ec0a399af84f7f8ed641fcb3",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnDown",
+      "label": "下移",
+      "rect": {
+        "x": 311,
+        "y": 444,
+        "width": 58,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-col-order.png",
+      "step": "A-06",
+      "sha256": "023cb2ffffa4305c42237cc10963769855efb9a902b817e0cecd43d388d21178",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnApplyOrder",
+      "label": "套用欄位順序到畫面",
+      "rect": {
+        "x": 17,
+        "y": 491,
+        "width": 170,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-map-apply.png",
+      "step": "A-07",
+      "sha256": "5217255569f04313ee9385a060dd72fcdac1bbcc7b2aef82ff86bfcff225acc6",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercColMapApply",
+      "label": "套用欄位對應",
+      "rect": {
+        "x": 17,
+        "y": 264,
+        "width": 118,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-map-reset.png",
+      "step": "A-08",
+      "sha256": "d77425d64f60cf165ceb6b8bb2ddf339fdcd0793ed1cdaff6c30131cc6a952ff",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercColMapReset",
+      "label": "清除自訂對應",
+      "rect": {
+        "x": 143,
+        "y": 264,
+        "width": 118,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-cut.png",
+      "step": "A-09",
+      "sha256": "fea40a7d7636327eeb6604a2f1beff55be996e4a7b0865cb8ede34a22ab87386",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnCutRow",
+      "label": "剪下列",
+      "rect": {
+        "x": 67.859375,
+        "y": 318,
+        "width": 74,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-copy.png",
+      "step": "A-10",
+      "sha256": "8f5c7716fe10d77fe6bee80f53fa0b1f969208d68117af573a0c91d196642fde",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnCopyRow",
+      "label": "複製列",
+      "rect": {
+        "x": 145.75,
+        "y": 318,
+        "width": 74,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-insert.png",
+      "step": "A-11",
+      "sha256": "236632147a8cd782336fed69853a91ae4a011265baa8832c71244f2fbd689917",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnInsertRow",
+      "label": "插入貼上列",
+      "rect": {
+        "x": 223.640625,
+        "y": 318,
+        "width": 106,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-delete.png",
+      "step": "A-12",
+      "sha256": "dd81dba2266c17c7c2ee8dbc261a8ccf69e4608d57d484e79c45748fa9522e76",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnDeleteRow",
+      "label": "刪除列",
+      "rect": {
+        "x": 17,
+        "y": 357,
+        "width": 74,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-filter-config.png",
+      "step": "A-13",
+      "sha256": "5b61210756fdbbc6828e52f41017a366e3de136c73d4ab95f29f98ecde7e82c5",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnDeptFilterConfig",
+      "label": "篩選設定",
+      "rect": {
+        "x": 17,
+        "y": 404,
+        "width": 86,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-commit.png",
+      "step": "A-14",
+      "sha256": "e5e1ca9568acf574cf3801c55e4aad118162a2d9dc97aa6d72a0f4048a9007f7",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnCommit",
+      "label": "套用變更",
+      "rect": {
+        "x": 17,
+        "y": 262.5625,
+        "width": 90,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-reset.png",
+      "step": "A-15",
+      "sha256": "e31c67db91165afc553f7f85e922dee5a1af85b438509da9a49c9fd4beb26179",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnReset",
+      "label": "還原自動判斷（全部）",
+      "rect": {
+        "x": 115,
+        "y": 262.5625,
+        "width": 186,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-risk-sort.png",
+      "step": "A-16",
+      "sha256": "7a020758df3ec61cf3af628ce3dbd824fd589931c5ba277e2256e07ff790007a",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnSortEquipHR",
+      "label": "高風險作業排序",
+      "rect": {
+        "x": 17,
+        "y": 309.5625,
+        "width": 138,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-site-sort.png",
+      "step": "A-17",
+      "sha256": "e98f5e8360a0aafb1f546451ebec9822c71cf57e2d776e68266892107ea726be",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnSiteSort",
+      "label": "高風險Site排序",
+      "rect": {
+        "x": 163,
+        "y": 309.5625,
+        "width": 136.71875,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-general-sort.png",
+      "step": "A-18",
+      "sha256": "6203c4412843ad26e72929bcc91adaa346ac580dce80a4c48e2efd94ee65b48e",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnSiteSortGeneral",
+      "label": "一般作業Site排序",
+      "rect": {
+        "x": 17,
+        "y": 356.5625,
+        "width": 152.71875,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-gms.png",
+      "step": "A-19",
+      "sha256": "0f8fabb384df63d04364923481157fa56586ced0bf3fd44cc5fe665079c2fce3",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnGMS19",
+      "label": "GMS加填",
+      "rect": {
+        "x": 177.71875,
+        "y": 356.5625,
+        "width": 94.359375,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-site-rules.png",
+      "step": "A-20",
+      "sha256": "68f8011e29574c9ee9a84baf3bbdbad7f10330e4e3d0693d2e5cdffd59d79edc",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnConfigRules",
+      "label": "設定Site判別規則",
+      "rect": {
+        "x": 17,
+        "y": 403.5625,
+        "width": 152.71875,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-permit-rules.png",
+      "step": "A-21",
+      "sha256": "6b3c1a2a44ffa493bea188db2e2636ac2586f9cef3e0637ae7aa5cd9cca9a59d",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnConfigPermitRules_Final",
+      "label": "設定許可類別規則",
+      "rect": {
+        "x": 177.71875,
+        "y": 403.5625,
+        "width": 154,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-undo.png",
+      "step": "A-22",
+      "sha256": "a4cb80316a34045c94f4aa5ab40f4bd562684658e65797a29974b911ae85a602",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnUndo",
+      "label": "復原 (Ctrl+Z)",
+      "rect": {
+        "x": 237.125,
+        "y": 450.5625,
+        "width": 128.40625,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-import-overrides.png",
+      "step": "A-23",
+      "sha256": "88c1875e2aeaccf14631767f81ae2311ca37d1f5afaa20ad48c56cfdff34d1ab",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnImportOverrides",
+      "label": "匯入 Site 覆寫規則(JSON)",
+      "rect": {
+        "x": 17,
+        "y": 264.5625,
+        "width": 210.8125,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-clear-overrides.png",
+      "step": "A-24",
+      "sha256": "249b461374843b9a43e9a4ec24d5554f2317f430baa2476be5c6c878b54ee544",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnClearOverrides",
+      "label": "清除本機覆寫",
+      "rect": {
+        "x": 235.8125,
+        "y": 336.5625,
+        "width": 118,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-legacy.png",
+      "step": "A-36",
+      "sha256": "2019e5b2b39c150ee81d5436b1167cca71033dc9f7947367563d7c757995d9f6",
+      "width": 390,
+      "height": 664,
+      "selector": "#legacySettingsRestore",
+      "label": "舊版完整設定還原（本機）",
+      "rect": {
+        "x": 17,
+        "y": 307.5625,
+        "width": 168,
+        "height": 21,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-show-columns.png",
+      "step": "A-26",
+      "sha256": "5c04ce4a8231ee91f9bb5d3215fa3313b2755e4d50dcadbad6edf106729e24b6",
+      "width": 390,
+      "height": 664,
+      "selector": ".tb-toolbar button:has-text(\"顯示/隱藏欄位\")",
+      "label": "顯示/隱藏欄位",
+      "rect": {
+        "x": 18,
+        "y": 264,
+        "width": 122.578125,
+        "height": 34.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-fullscreen.png",
+      "step": "A-28",
+      "sha256": "8460742f96f5021e4f214354a0fc10f0845e3453b1e4c88b3e737bb84f1e0522",
+      "width": 390,
+      "height": 664,
+      "selector": ".tb-toolbar button:has-text(\"Fullscreen\")",
+      "label": "Fullscreen",
+      "rect": {
+        "x": 18,
+        "y": 348.375,
+        "width": 101.734375,
+        "height": 32.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-clear-search.png",
+      "step": "A-27",
+      "sha256": "4e16d76e393b75f385a5b6fa63071bd362be3d27d692c95fffe55235fd5f43b8",
+      "width": 390,
+      "height": 664,
+      "selector": ".tb-toolbar button:has-text(\"清除\")",
+      "label": "清除",
+      "rect": {
+        "x": 318.8125,
+        "y": 306.1875,
+        "width": 53.1875,
+        "height": 34.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-search.png",
+      "step": "A-29",
+      "sha256": "2b2cadc38f3a75de0e35bdaf6028e50f0de6f945f93800609c5d603d8d9030ba",
+      "width": 390,
+      "height": 664,
+      "selector": ".tb-toolbar .tb-input",
+      "label": "教學範例",
+      "rect": {
+        "x": 18,
+        "y": 306.390625,
+        "width": 292.8125,
+        "height": 33.78125,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-row-select.png",
+      "step": "A-34",
+      "sha256": "1bc4c33ba7c06a8ac0602a220698abeeebd6fd3ffbf220159b48533841cfd594",
+      "width": 390,
+      "height": 664,
+      "selector": "#table .tabulator-row .erc-row-cb",
+      "label": "on",
+      "rect": {
+        "x": 25,
+        "y": 549.5625,
+        "width": 14,
+        "height": 14,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-row-drag.png",
+      "step": "A-35",
+      "sha256": "50026a70505acebb74bc2de26ac2eb2aecce287fc759606ca4a4d0581aa28ed9",
+      "width": 390,
+      "height": 664,
+      "selector": "#table .tabulator-row .erc-row-handle",
+      "label": "",
+      "rect": {
+        "x": 46,
+        "y": 547.5625,
+        "width": 20,
+        "height": 16,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-zoom.png",
+      "step": "A-30",
+      "sha256": "760d35ff8317e44a5f7335d0fa56793093807425e803cd09fcc1e4717e1ce5e8",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercZoomSel",
+      "label": "100%",
+      "rect": {
+        "x": 88,
+        "y": 200,
+        "width": 90,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-night-summary.png",
+      "step": "A-31",
+      "sha256": "953a9f70d04554915cf35db56d3171e970c865a9d514a0cf1f9525f8242e0ae0",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercNightSummary summary",
+      "label": "夜間統計\n全部",
+      "rect": {
+        "x": 11,
+        "y": 90,
+        "width": 368,
+        "height": 31,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-trace-start.png",
+      "step": "A-32",
+      "sha256": "18a897181aa64985f027cfe1f92544e23e1a76b2f66eb7a5b7d6dd6fde4b40fc",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnErcTraceStart",
+      "label": "開始偵測",
+      "rect": {
+        "x": 17,
+        "y": 264,
+        "width": 86,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-trace-stop.png",
+      "step": "A-33",
+      "sha256": "631b8f944900501a7c74877b6919c90c3b86185fec974b13550a0b0d972a439c",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnErcTraceStop",
+      "label": "結束偵測",
+      "rect": {
+        "x": 109,
+        "y": 264,
+        "width": 86,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-filter-add.png",
+      "step": "A-38",
+      "sha256": "13f5ea0abee37b2062475d999c04c01a4d80646c4ae23c735ba0d97b5e2fa6b1",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercAddDeptGroupBtn",
+      "label": "新增按鈕",
+      "rect": {
+        "x": 44.59375,
+        "y": 302,
+        "width": 86,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-filter-buttons.png",
+      "step": "A-39",
+      "sha256": "142fa71be85d8233e961219154d8c1734492327dcdd55592dad8f1fa3a1d4dcf",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercResetDeptGroupBtn",
+      "label": "還原預設按鈕",
+      "rect": {
+        "x": 138.59375,
+        "y": 302,
+        "width": 118,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-filter-export.png",
+      "step": "A-40",
+      "sha256": "14b351ff47d3e9fb346e83172b1765c92ed4bf0bc2de534f3a468ff56cc58637",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercExportDeptGroupBtn",
+      "label": "匯出 (JSON)",
+      "rect": {
+        "x": 33.59375,
+        "y": 492.59375,
+        "width": 111.015625,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-filter-import.png",
+      "step": "A-41",
+      "sha256": "a29edb78dc5bc9ade8498984c0b36125150be046a0d32607c5841a216574dfa3",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercImportDeptGroupBtn",
+      "label": "匯入 (JSON)",
+      "rect": {
+        "x": 152.609375,
+        "y": 492.59375,
+        "width": 111.015625,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-filter-reset.png",
+      "step": "A-42",
+      "sha256": "c3eb2878276a3e747f082cae7492cb526bf86f096477fd60c5ba0fc6d911147a",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercResetFilterRulesBtn",
+      "label": "還原全部預設條件",
+      "rect": {
+        "x": 33.59375,
+        "y": 535.59375,
+        "width": 150,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-filter-save.png",
+      "step": "A-43",
+      "sha256": "624e9d9ca37a95848ece10b0f7ccddfebc787c05442545e33c2f5b249848db72",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercDeptFilterSave",
+      "label": "儲存",
+      "rect": {
+        "x": 292.390625,
+        "y": 582.59375,
+        "width": 64,
+        "height": 37,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-site-person.png",
+      "step": "A-44",
+      "sha256": "c70198573d4d7f107bf7520c48bcf9f743dce9015adb702185debd811481f5b4",
+      "width": 390,
+      "height": 664,
+      "selector": "#ruleModal button[onclick=\"addPersonSite()\"]",
+      "label": "新增 Site",
+      "rect": {
+        "x": 192.875,
+        "y": 193.8125,
+        "width": 89.8125,
+        "height": 33,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-site-dept.png",
+      "step": "A-45",
+      "sha256": "b0d04239bf171c5d0f2e7aaaed551e663b0ad05607c6d79e18b5023198091afd",
+      "width": 390,
+      "height": 664,
+      "selector": "#ruleModal button[onclick=\"addDeptSite()\"]",
+      "label": "新增 Site",
+      "rect": {
+        "x": 192.875,
+        "y": 518.015625,
+        "width": 89.8125,
+        "height": 33,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-site-reset.png",
+      "step": "A-46",
+      "sha256": "b1cd9944280fd57d1a2d978b87bd63d74bf1ae8365196f1e2cfd77e4e7bcf3bd",
+      "width": 390,
+      "height": 664,
+      "selector": "#ruleModal button[onclick=\"resetRulesDefault()\"]",
+      "label": "還原預設值",
+      "rect": {
+        "x": 59,
+        "y": 426.015625,
+        "width": 48,
+        "height": 221,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-site-export.png",
+      "step": "A-47",
+      "sha256": "91d235bbcbd60951bab08472459b0c0b3073cbdef9716e47dd0ea80be6637b0b",
+      "width": 390,
+      "height": 664,
+      "selector": "#ruleModal button[onclick=\"exportSiteRules()\"]",
+      "label": "匯出 (JSON)",
+      "rect": {
+        "x": 117,
+        "y": 426.015625,
+        "width": 83.921875,
+        "height": 221,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-site-import.png",
+      "step": "A-48",
+      "sha256": "649dbeae45b3a83a37614b155364da910c071344c9e5004577428559723e6e34",
+      "width": 390,
+      "height": 664,
+      "selector": "#ruleModal button[onclick=\"triggerImportSiteRules()\"]",
+      "label": "匯入 (JSON)",
+      "rect": {
+        "x": 210.921875,
+        "y": 426.015625,
+        "width": 83.921875,
+        "height": 221,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-site-save.png",
+      "step": "A-49",
+      "sha256": "cf6a40776c7b685339bc752b410a6286e4b4edcb3502933d176ceaf2eb0ae4d8",
+      "width": 390,
+      "height": 664,
+      "selector": "#ruleModal button[onclick=\"saveRuleEditor()\"]",
+      "label": "儲存並重新載入",
+      "rect": {
+        "x": 292.84375,
+        "y": 484.015625,
+        "width": 58,
+        "height": 163,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-permit-add.png",
+      "step": "A-50",
+      "sha256": "08fd37634c10e970c445b6a37b70ff18a44e128a7552994fc317452527927d86",
+      "width": 390,
+      "height": 664,
+      "selector": "#permitRuleModal_Final button[onclick=\"addPermitRule_Final()\"]",
+      "label": "新增",
+      "rect": {
+        "x": 280.5,
+        "y": 400.59375,
+        "width": 68,
+        "height": 31,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-permit-reset.png",
+      "step": "A-51",
+      "sha256": "37770d67989723bf5420468a0590b1cbad77a9f2a17704c6df8d3e4ab481c939",
+      "width": 390,
+      "height": 664,
+      "selector": "#permitRuleModal_Final button[onclick=\"resetPermitRulesDefault_Final()\"]",
+      "label": "還原預設值",
+      "rect": {
+        "x": 39.5,
+        "y": 470.59375,
+        "width": 48,
+        "height": 137,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-permit-export.png",
+      "step": "A-52",
+      "sha256": "567bcf8d0439fb1e1ee3fe3d5e185a930c5568b189b95ac8fabafb78d91c6ad0",
+      "width": 390,
+      "height": 664,
+      "selector": "#permitRuleModal_Final button[onclick=\"exportPermitRules_Final()\"]",
+      "label": "匯出 (JSON)",
+      "rect": {
+        "x": 97.5,
+        "y": 470.59375,
+        "width": 83.921875,
+        "height": 137,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-permit-import.png",
+      "step": "A-53",
+      "sha256": "addc9d6a54fb9cbfe20a49c0055b7dd6f47d53aab6ed87816647773c4ad0a56f",
+      "width": 390,
+      "height": 664,
+      "selector": "#permitRuleModal_Final button[onclick=\"triggerImportPermitRules_Final()\"]",
+      "label": "匯入 (JSON)",
+      "rect": {
+        "x": 191.421875,
+        "y": 470.59375,
+        "width": 83.921875,
+        "height": 137,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-appendix-modal-permit-save.png",
+      "step": "A-54",
+      "sha256": "3aa4390e0418c4c7022c5221570cf3618c1507bdb110c50470c4044e520d4f9d",
+      "width": 390,
+      "height": 664,
+      "selector": "#permitRuleModal_Final button[onclick=\"savePermitRuleEditor_Final()\"]",
+      "label": "儲存並重新載入",
+      "rect": {
+        "x": 275.34375,
+        "y": 507.59375,
+        "width": 75.15625,
+        "height": 100,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "rawRows": 2,
+  "parsedRows": 2,
+  "visibleRows": 2,
+  "exportedBothTitles": true,
+  "isolatedCopyBothTitles": true,
+  "offlineMode": "loaded and imported exact single HTML then context offline filter",
+  "offlineFileOpenProof": false,
+  "siteRuleConfirmed": true,
+  "siteRuleExported": true,
+  "filteredExportOnlyL1": true,
+  "pageErrors": 0,
+  "sourceCommit": "9e3a9fb3320a6c8a82d93cd9bea5da58f5b14af1",
+  "captureRun": 52109790938,
+  "artifactDigest": "sha256:4a306202363ea25069f4aa9c3524de2d5bb91a2093a48aee8ff652ff0b19ec5f",
+  "originalReceiptSha256": "99e9ba237c98e6429be549f6736e17e0e572c36af3d63f4bafcc3319f050def3"
+}
