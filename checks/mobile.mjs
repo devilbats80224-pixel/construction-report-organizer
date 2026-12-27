@@ -136,6 +136,12 @@ try{
     await image(page,'step5-filtered-export.png','#btnDownloadFiltered','5-2',/^下載篩選處理結果.xlsx$/);
     await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===4);
     await image(page,'step5-copy-control.png','#btnCopyPhaseToFire','5-3',/複製 ISEP~消防中斷欄位/);
+    await image(page,'optional-merge.png','.erc-merge-panel','A-1',/合併新報表/);
+    const order=page.locator('.order-bar').locator('..');if(!await order.evaluate(e=>e.open))await activate(order.locator('summary'));
+    await image(page,'optional-order.png','.order-bar','A-2',/套用欄位順序到畫面/);
+    const mapping=page.locator('#ercColMapPanel');if(!await mapping.evaluate(e=>e.open))await activate(mapping.locator('summary'));
+    await image(page,'optional-mapping.png','.erc-colmap-actions','A-3',/套用欄位對應/);
+    await image(page,'optional-sorts.png','section.actions:has(#btnSortEquipHR)','A-4',/高風險作業排序/);
     assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
     if(captureDir)writeFileSync(resolve(captureDir,(desktop?'':'mobile-')+'public-template-capture.json'),JSON.stringify({schema:'construction-public-source-template-v1',appSha256:hash(app),sourceTemplateSha256:hash(template),sourceSheet:'處理結果',sourceRows:source.sourceRows,rawRows:4,parsedRows:4,syntheticRows:false,publicSubsetOnly:true,privateFieldsBlank:true,externalRequestsAllowed:false,images:captures},null,2)+'\n');
     await context.close();

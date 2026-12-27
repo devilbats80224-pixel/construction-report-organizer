@@ -398,6 +398,36 @@
         true,
         true
       ]
+    },
+    {
+      "name": "step2-edit.png",
+      "step": "2-2",
+      "sha256": "81d609f3412e4ce77e5667d9e72c4610ae999809951f07fb6097ff6445314023",
+      "width": 1440,
+      "height": 900,
+      "selector": "#erc-overlay-editor",
+      "label": "P1",
+      "rect": {
+        "x": 183,
+        "y": 755.1875,
+        "width": 180,
+        "height": 71,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
     }
   ],
   "sourceCommit": "7459ecb6fec57e786c30893d0006def90b668f04",
