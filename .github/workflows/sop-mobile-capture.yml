@@ -6,6 +6,10 @@ on:
         description: Run actual Android/iOS viewport matrix instead of screenshots
         type: boolean
         default: false
+      appendix_only:
+        description: Capture supplemental controls after complete synthetic workflow
+        type: boolean
+        default: false
       only_action:
         description: Optional exact screenshot filename; leave blank for complete paired capture
         required: false
@@ -30,6 +34,7 @@ jobs:
         env:
           SOP_CAPTURE_DIR: ${{ runner.temp }}/construction-mobile-capture
           SOP_CAPTURE_ONLY: ${{ inputs.only_action }}
+          SOP_CAPTURE_APPENDIX: ${{ inputs.appendix_only && '1' || '0' }}
         run: |
           set -o pipefail
           { SOP_DEVICE=desktop node checks/mobile.mjs && node checks/mobile.mjs; } 2>&1 | tee "$RUNNER_TEMP/capture.log" || {

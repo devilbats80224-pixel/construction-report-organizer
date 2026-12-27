@@ -14,6 +14,8 @@ const activate=(locator)=>desktop?locator.click():locator.tap();
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const app=readFileSync(resolve(site,'index.html'));
 const captureDir=process.env.SOP_CAPTURE_DIR; const captures=[];
+const appendixOnly=process.env.SOP_CAPTURE_APPENDIX==='1';
+const appendixControls=JSON.parse(readFileSync(new URL('./appendix-controls.json',import.meta.url),'utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
@@ -26,7 +28,7 @@ const base='http://127.0.0.1:'+server.address().port;
 let browser;
 const blocked=[],errors=[];
 async function image(page,name,selector,number,expected,{textOnly=false}={}){
- if(!captureDir||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
+ if(!captureDir||appendixOnly!==name.startsWith('appendix-')||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
  const mark=page.locator(selector).first();
  await mark.scrollIntoViewIfNeeded({timeout:3500});
  const proof=await mark.evaluate((e,{n,textOnly,desktop,fullContext})=>{
@@ -52,6 +54,12 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  const redFrame=exactRedFrame(b,proof.rect,proof.clip);assert.deepEqual(redFrame,[true,true,true,true],'actual red frame must be visible on ALL four edges: '+name);
  mkdirSync(captureDir,{recursive:true});const filename=(desktop?'':'mobile-')+name;writeFileSync(resolve(captureDir,filename),b);
  captures.push({name:filename,step:number,sha256:hash(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),selector,label:proof.label,rect:proof.rect,clip:proof.clip,geometryVerified:true,redFrame});
+}
+async function appendix(page,name,labelOverride){
+ if(!appendixOnly)return;
+ const [number,label,,selector]=appendixControls.find(x=>x[2]===name);
+ const expected=labelOverride??new RegExp([...label].map(ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0')).join(''));
+ await image(page,'appendix-'+name+'.png',selector,number,expected);
 }
 const fixture=async page=>Buffer.from(await page.evaluate(async()=>{
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('施工報表管理');
@@ -102,6 +110,7 @@ try{
   const old=await editor.inputValue();
   await editor.fill(old==='P3'?'P4':'P3');await image(page,'step2-edit.png','#erc-overlay-editor','2-2',/^P[34]$/);await editor.press('Enter');
   await page.waitForFunction(()=>window.ercPendingSiteEdits?.size>0&&!document.querySelector('#btnReviewPendingOverrides').disabled);
+  await appendix(page,'discard');
   await image(page,'step3-site-rules.png','#btnReviewPendingOverrides','3-1',/^批次確認Site$/);
   await activate(page.locator('#btnReviewPendingOverrides'));
   await page.locator('#ercSiteBatchTbody tr').first().waitFor({state:'visible'});
@@ -120,6 +129,7 @@ try{
   if(await siteDetails.evaluate(e=>e.open))await activate(siteDetails.locator('summary'));
   await activate(page.locator('#table .tabulator-row .permit-btn').first());
   await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});
+  await appendix(page,'permit-cell',/\S/);
   // iPhone outside touch must dismiss the fixed permit menu before any later action.
   const menu=page.locator('.permit-menu:not(.hide)');const mb=await menu.boundingBox();
   assert.ok(mb&&mb.x>2&&mb.y>2,'outside tap point must not intersect the menu');
@@ -157,6 +167,29 @@ try{
   await activate(page.locator('#btnCopyPhaseToFire'));
   await page.waitForFunction(()=>window.__sopClipboard.some(x=>{if(x.type!=='text/html')return false;const text=new DOMParser().parseFromString(x.text,'text/html').body.textContent;return text.includes('教學範例工項 A')&&text.includes('教學範例工項 B')}));
   assert.match((await copyDialog).message(),/已複製 2 筆/,'isolated copy confirmation must show actual two rows');
+  if(appendixOnly){
+    for(const n of ['merge','merge-added','merge-removed'])await appendix(page,n);
+    const colDetails=page.locator('details:has(#colSelect)').first();
+    if(!await colDetails.evaluate(e=>e.open))await activate(colDetails.locator('summary').first());
+    for(const n of ['col-up','col-down','col-order'])await appendix(page,n);
+    if(await colDetails.evaluate(e=>e.open))await activate(colDetails.locator('summary').first());
+    const mapDetails=page.locator('#ercColMapPanel');
+    if(!await mapDetails.evaluate(e=>e.open))await activate(mapDetails.locator('summary'));
+    for(const n of ['map-apply','map-reset'])await appendix(page,n);
+    if(await mapDetails.evaluate(e=>e.open))await activate(mapDetails.locator('summary'));
+    for(const n of ['cut','copy','insert','delete','filter-config','commit','reset','risk-sort','site-sort','general-sort','gms','site-rules','permit-rules','undo','import-overrides','clear-overrides','legacy','show-columns','clear-search','fullscreen'])await appendix(page,n);
+    await page.locator('.tb-toolbar .tb-input').fill('教學範例');await appendix(page,'search',/教學範例/);
+    await page.locator('.tb-toolbar .tb-input').press('Enter');await activate(page.locator('.tb-toolbar button:has-text("清除")'));
+    await appendix(page,'row-select',/^on$/);await appendix(page,'row-drag',/^$/);
+    await appendix(page,'zoom',/100%/);
+    const night=page.locator('#ercNightSummary');if(!await night.evaluate(e=>e.open))await activate(night.locator('summary'));
+    await appendix(page,'night-summary');if(await night.evaluate(e=>e.open))await activate(night.locator('summary'));
+    await appendix(page,'trace-start');await activate(page.locator('#btnErcTraceStart'));
+    await appendix(page,'trace-stop');
+    // Trace diagnostic remains isolated synthetic and does not leave a download.
+    const trace=page.waitForEvent('download');await activate(page.locator('#btnErcTraceStop'));const traceDownload=await trace;await traceDownload.delete();
+    assert.equal(captures.length,process.env.SOP_CAPTURE_ONLY?1:appendixControls.length,'every selected supplemental control actually annotated');
+  }
   assert.deepEqual(blocked,[],'unexpected external request');assert.deepEqual(errors,[],'uncaught browser error');
   await context.close();
   const offline=await browser.newContext({...device,serviceWorkers:'block'});
@@ -165,6 +198,6 @@ try{
   await importSynthetic(offlinePage); await offline.setOffline(true);
   await activate(offlinePage.locator('#btnPendingCheck')); await offlinePage.waitForFunction(()=>window.table.getRows('active').length>0);
   assert.deepEqual(errors,[]);await offline.close();
-  if(captureDir)writeFileSync(resolve(captureDir,desktop?'capture.json':'mobile-capture.json'),JSON.stringify({schema:'construction-exact-action-capture-v2',device:desktop?'Desktop Chromium':'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:device.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,rawRows:2,parsedRows:2,visibleRows:2,exportedBothTitles:true,isolatedCopyBothTitles:true,offlineMode:'loaded and imported exact single HTML then context offline filter',offlineFileOpenProof:false,siteRuleConfirmed:true,siteRuleExported:true,filteredExportOnlyL1:true,pageErrors:0},null,2)+'\n');
+  if(captureDir)writeFileSync(resolve(captureDir,appendixOnly?(desktop?'appendix-capture.json':'mobile-appendix-capture.json'):(desktop?'capture.json':'mobile-capture.json')),JSON.stringify({schema:'construction-exact-action-capture-v2',device:desktop?'Desktop Chromium':'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:device.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,rawRows:2,parsedRows:2,visibleRows:2,exportedBothTitles:true,isolatedCopyBothTitles:true,offlineMode:'loaded and imported exact single HTML then context offline filter',offlineFileOpenProof:false,siteRuleConfirmed:true,siteRuleExported:true,filteredExportOnlyL1:true,pageErrors:0},null,2)+'\n');
   console.log('Actual '+(desktop?'desktop Chromium':'iPhone WebKit')+' synthetic import, exact actions, edit, Site confirmation/export and copy regression PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

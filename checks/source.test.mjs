@@ -95,9 +95,9 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
    screenshots.push(im.name);
   }
  }
- const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);
+ const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]).filter(n=>!/(?:^|-)appendix-/.test(n));
  assert.deepEqual([...imageRefs].sort(),screenshots.sort());
- assert.equal(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).length,screenshots.length);
+ assert.equal(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')&&!/(?:^|-)appendix-/.test(n)).length,screenshots.length);
  assert.match(sop,/手機操作/);assert.doesNotMatch(sop,/iPhone 操作|iPhone：/);
  assert.match(sop,/紅框只標示「批次確認Site」按鈕/);assert.match(sop,/確認並記憶/);
  assert.match(sop,/合成教學示意（非 Excel 實拍）/);assert.doesNotMatch(sop,/<img[^>]+(?:實拍|真實|公版Step)/);
@@ -129,4 +129,25 @@ test('restore authored six-step workflow and complete original sixteen figure pu
  'f1ec08076e10487f96ddbce110bd2a902339e0e388a2a1f66c666c813ad8fedd',
  '5182a6e0bc7c0d1246d18948b35da88f9cfd095f1cd24e13fcb9f0b053069913']);
 
+});
+
+test('every remaining control has original purpose, timing, operation/result and exact actual paired red frame',()=>{
+ const tasks=JSON.parse(fs.readFileSync(new URL('./appendix-controls.json',import.meta.url),'utf8'));
+ assert.equal(tasks.length,37);
+ const appendix=sop.match(/<section id="appendix-controls"[\s\S]*?<\/section>/)?.[0];assert.ok(appendix);
+ assert.ok(sop.indexOf('id="appendix-controls"')>sop.indexOf('id="daily"'));
+ const figures=[...appendix.matchAll(/data-control-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(figures,tasks.map(x=>x[0]));
+ const expectedNames=[];
+ for(const [device,prefix,receiptName] of [['desktop','','appendix-capture.json'],['mobile','mobile-','mobile-appendix-capture.json']]){
+  const r=JSON.parse(read('sop/assets/'+receiptName));assert.equal(r.appSha256,sha(read('index.html')));assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);assert.equal(r.pageErrors,0);assert.equal(r.images.length,tasks.length);assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/sha256:[0-9a-f]{64}/);
+  for(const [id,label,slug,selector,why,how] of tasks){
+   const name=prefix+'appendix-'+slug+'.png';expectedNames.push(name);
+   assert.ok(appendix.includes(label)&&appendix.includes(why)&&appendix.includes(how),'actual control purpose and steps: '+id);
+   const im=r.images.find(x=>x.name===name);assert.ok(im,id);assert.equal(im.step,id);assert.equal(im.selector,selector);assert.equal(im.geometryVerified,true);
+   const png=read('sop/assets/'+name);assert.equal(sha(png),im.sha256);assert.deepEqual(exactRedFrame(png,im.rect,im.clip),[true,true,true,true],name);
+   assert.equal(im.width,device==='mobile'?390:im.clip.width);assert.ok(im.width>0&&im.height>0);
+  }
+ }
+ const refs=[...appendix.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(refs.sort(),expectedNames.sort());
 });
