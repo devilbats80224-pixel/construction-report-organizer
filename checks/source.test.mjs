@@ -131,23 +131,35 @@ test('restore authored six-step workflow and complete original sixteen figure pu
 
 });
 
-test('every remaining control has original purpose, timing, operation/result and exact actual paired red frame',()=>{
+
+test('every remaining control has practical purpose and a numbered frame within one real context image',()=>{
  const tasks=JSON.parse(fs.readFileSync(new URL('./appendix-controls.json',import.meta.url),'utf8'));
- assert.equal(tasks.length,54);
+ const groups=JSON.parse(fs.readFileSync(new URL('./appendix-groups.json',import.meta.url),'utf8'));
+ assert.equal(tasks.length,54);assert.equal(groups.length,16);
+ assert.deepEqual(groups.flatMap(g=>g[2]).sort(),tasks.map(x=>x[2]).sort());
  const appendix=sop.match(/<section id="appendix-controls"[\s\S]*?<\/section>/)?.[0];assert.ok(appendix);
  assert.ok(sop.indexOf('id="appendix-controls"')>sop.indexOf('id="daily"'));
- const figures=[...appendix.matchAll(/data-control-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(figures,tasks.map(x=>x[0]));
+ assert.doesNotMatch(appendix,/<a[^>]+href="assets\//,'context images are direct, not tiny crop links');
+ const groupIds=[...appendix.matchAll(/data-group-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(groupIds,groups.map(x=>x[0]));
+ const figures=[...appendix.matchAll(/data-control-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(figures.sort(),tasks.map(x=>x[0]).sort());
  const expectedNames=[];
  for(const [device,prefix,receiptName] of [['desktop','','appendix-capture.json'],['mobile','mobile-','mobile-appendix-capture.json']]){
-  const r=JSON.parse(read('sop/assets/'+receiptName));assert.equal(r.appSha256,sha(read('index.html')));assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);assert.equal(r.pageErrors,0);assert.equal(r.images.length,tasks.length);assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/sha256:[0-9a-f]{64}/);
-  for(const [id,label,slug,selector,why,how] of tasks){
-   const name=prefix+'appendix-'+slug+'.png';expectedNames.push(name);
-   assert.ok(appendix.includes(label)&&appendix.includes(why)&&appendix.includes(how),'actual control purpose and steps: '+id);
-   const im=r.images.find(x=>x.name===name);assert.ok(im,id);assert.equal(im.step,id);assert.equal(im.selector,selector);assert.equal(im.geometryVerified,true);
-   const png=read('sop/assets/'+name);assert.equal(sha(png),im.sha256);assert.deepEqual(exactRedFrame(png,im.rect,im.clip),[true,true,true,true],name);
-   assert.equal(im.width,device==='mobile'?390:im.clip.width);assert.ok(im.width>0&&im.height>0);
+  const r=JSON.parse(read('sop/assets/'+receiptName));assert.equal(r.appSha256,sha(read('index.html')));assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);assert.equal(r.pageErrors,0);assert.equal(r.images.length,groups.length);assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/sha256:[0-9a-f]{64}/);
+  for(const [id,title,slugs] of groups){
+   const name=prefix+'appendix-group-'+id+'.png';expectedNames.push(name);
+   const im=r.images.find(x=>x.name===name);assert.ok(im,id);assert.equal(im.group,id);assert.equal(im.geometryVerified,true);
+   const png=read('sop/assets/'+name);assert.equal(sha(png),im.sha256);
+   assert.deepEqual([im.width,im.height,im.clip.x,im.clip.y],device==='desktop'?[1440,900,0,0]:[390,664,0,0]);
+   assert.deepEqual(im.targets.map(t=>t.slug),slugs);
+   for(const t of im.targets){
+    const [number,label,,selector,why,how]=tasks.find(x=>x[2]===t.slug);
+    assert.ok(appendix.includes(label)&&appendix.includes(why)&&appendix.includes(how),'actual control purpose and steps: '+number);
+    assert.equal(t.step,number);assert.equal(t.selector,selector);assert.deepEqual(exactRedFrame(png,t.rect,im.clip),[true,true,true,true],name+' '+number);
+    const b=t.badge;assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=im.width&&b.y+b.height<=im.height,'annotation label must fit actual frame');
+   }
   }
  }
  const refs=[...appendix.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(refs.sort(),expectedNames.sort());
+ assert.equal(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>/(?:^|-)appendix-.*\.png$/.test(n)).length,expectedNames.length,'no redundant button crop gallery');
 });

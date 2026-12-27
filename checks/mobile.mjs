@@ -16,6 +16,7 @@ const app=readFileSync(resolve(site,'index.html'));
 const captureDir=process.env.SOP_CAPTURE_DIR; const captures=[];
 const appendixOnly=process.env.SOP_CAPTURE_APPENDIX==='1';
 const appendixControls=JSON.parse(readFileSync(new URL('./appendix-controls.json',import.meta.url),'utf8'));
+const appendixGroups=JSON.parse(readFileSync(new URL('./appendix-groups.json',import.meta.url),'utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
@@ -56,11 +57,64 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  captures.push({name:filename,step:number,sha256:hash(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),selector,label:proof.label,rect:proof.rect,clip:proof.clip,geometryVerified:true,redFrame});
  if(appendixOnly)writeFileSync(resolve(captureDir,desktop?'partial-desktop.json':'partial-mobile.json'),JSON.stringify({appSha256:hash(app),syntheticOnly:true,images:captures},null,2));
 }
-async function appendix(page,name,labelOverride){
- if(!appendixOnly)return;
- const [number,label,,selector]=appendixControls.find(x=>x[2]===name);
- const expected=labelOverride??new RegExp([...label].map(ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0')).join(''));
- await image(page,'appendix-'+name+'.png',selector,number,expected);
+async function appendixGroup(page,groupName){
+ if(!appendixOnly||!captureDir)return;
+ const name='appendix-group-'+groupName+'.png';
+ if(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name)return;
+ const group=appendixGroups.find(g=>g[0]===groupName);assert.ok(group);
+ const controls=group[2].map(slug=>appendixControls.find(x=>x[2]===slug));assert.ok(controls.every(Boolean));
+ const entries=[];for(const [step,title,slug,selector] of controls){
+   const locator=page.locator(selector).first();await locator.waitFor({state:'visible'});entries.push({step,title,slug,selector,handle:await locator.elementHandle()});
+ }
+ // Related controls are kept on one real viewport, not individual tiny crops.
+ await page.locator(entries[0].selector).first().scrollIntoViewIfNeeded();
+ await page.locator(entries.at(-1).selector).first().scrollIntoViewIfNeeded();
+ const proof=await page.evaluate(({elements,meta,groupName})=>{
+   const w=innerWidth,h=innerHeight,rects=elements.map((e,i)=>{
+    const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    if(r.width<12||r.height<12||r.x<0||r.y<0||r.right>w+1||r.bottom>h+1||!(hit===e||e.contains(hit)))throw Error('group context target not fully visible '+groupName+' '+meta[i].step+' '+JSON.stringify({x:r.x,y:r.y,w:r.width,h:r.height,vw:w,vh:h,hit:hit===e||e.contains(hit)}));
+    const label=(e instanceof HTMLSelectElement?[...e.selectedOptions].map(o=>o.textContent.trim()).join(' / '):(e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement)?e.value:(e.innerText??e.textContent??'')).trim();
+    return {step:meta[i].step,selector:meta[i].selector,slug:meta[i].slug,label,rect:{x:r.x,y:r.y,width:r.width,height:r.height,viewportWidth:w,viewportHeight:h}};
+   });
+   const intersects=(a,b)=>a.x<b.x+b.width+2&&a.x+a.width+2>b.x&&a.y<b.y+b.height+2&&a.y+a.height+2>b.y;
+   const blocked=rects.map(x=>({x:x.rect.x-4,y:x.rect.y-4,width:x.rect.width+8,height:x.rect.height+8})),badges=[];
+   for(const t of rects){
+    const r=t.rect,bw=46,bh=22;
+    const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+    const candidate=(x,y)=>({x:clamp(Math.round(x),2,w-bw-2),y:clamp(Math.round(y),2,h-bh-2),width:bw,height:bh});
+    const cx=r.x+r.width/2,cy=r.y+r.height/2;
+    const positions=[candidate(r.x,r.y-bh-7),candidate(cx-bw/2,r.y-bh-7),candidate(r.x+r.width-bw,r.y-bh-7),candidate(r.x,r.y+r.height+7),candidate(cx-bw/2,r.y+r.height+7),candidate(r.x+r.width-bw,r.y+r.height+7),candidate(r.x-bw-7,cy-bh/2),candidate(r.x+r.width+7,cy-bh/2)];
+    // Search nearby unobstructed slots when adjacent controls share a toolbar.
+    for(let y=Math.max(2,Math.floor(r.y-70));y<=Math.min(h-bh-2,r.y+r.height+70);y+=24)for(let x=Math.max(2,Math.floor(r.x-80));x<=Math.min(w-bw-2,r.x+r.width+80);x+=48)positions.push(candidate(x,y));
+    positions.sort((a,b)=>Math.hypot(a.x+bw/2-cx,a.y+bh/2-cy)-Math.hypot(b.x+bw/2-cx,b.y+bh/2-cy));
+    const chosen=positions.find(b=>!blocked.some(a=>intersects(a,b))&&!badges.some(a=>intersects(a,b)));
+    if(!chosen)throw Error('no non-obscuring numbered annotation slot '+groupName+' '+t.step);
+    badges.push(chosen);t.badge=chosen;
+   }
+   for(const t of rects){
+    const r=t.rect,b=t.badge;
+    const frame=document.createElement('div');frame.dataset.groupAnnotation='frame';Object.assign(frame.style,{position:'fixed',left:(r.x-3)+'px',top:(r.y-3)+'px',width:(r.width+6)+'px',height:(r.height+6)+'px',border:'3px solid #d40000',boxSizing:'border-box',borderRadius:'3px',background:'transparent',zIndex:2147483647,pointerEvents:'none'});document.body.append(frame);
+    const badge=document.createElement('div');badge.dataset.groupAnnotation='badge';badge.textContent=t.step;Object.assign(badge.style,{position:'fixed',left:b.x+'px',top:b.y+'px',width:b.width+'px',height:b.height+'px',lineHeight:b.height+'px',textAlign:'center',background:'#d40000',color:'#fff',font:'bold 14px/22px Arial,sans-serif',borderRadius:'4px',zIndex:2147483647,pointerEvents:'none'});document.body.append(badge);
+    // Connect a displaced label to the actual box without covering the control.
+    const fromX=b.x+b.width/2,fromY=b.y+b.height/2,toX=Math.max(r.x-4,Math.min(r.x+r.width+4,fromX)),toY=Math.max(r.y-4,Math.min(r.y+r.height+4,fromY));
+    if(Math.hypot(toX-fromX,toY-fromY)>18){
+     const line=document.createElement('div');line.dataset.groupAnnotation='line';Object.assign(line.style,{position:'fixed',left:fromX+'px',top:fromY+'px',width:Math.hypot(toX-fromX,toY-fromY)+'px',height:'2px',background:'#d40000',transformOrigin:'left center',transform:'rotate('+Math.atan2(toY-fromY,toX-fromX)+'rad)',zIndex:2147483646,pointerEvents:'none'});document.body.append(line);
+    }
+   }
+   return {width:w,height:h,clip:{x:0,y:0,width:w,height:h},targets:rects};
+ },{elements:entries.map(e=>e.handle),meta:entries.map(({handle,...m})=>m),groupName});
+ const expected={discard:'撤銷未確認','clear-search':'清除','search':'教學範例','row-select':'on','row-drag':'','zoom':'100%','permit-cell':null};
+ for(const t of proof.targets){
+  const actual=expected[t.slug];
+  if(Object.hasOwn(expected,t.slug)){if(actual===null)assert.ok(t.label);else assert.equal(t.label,actual,t.slug);}
+  else assert.ok(t.label.includes(entries.find(e=>e.slug===t.slug).title),t.slug+' exact visible group label: '+t.label);
+ }
+ let png;try{png=await page.screenshot({animations:'disabled',timeout:5000,scale:'css'});}finally{await page.evaluate(()=>document.querySelectorAll('[data-group-annotation]').forEach(x=>x.remove()));for(const e of entries)await e.handle?.dispose();}
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[proof.width,proof.height]);
+ for(const t of proof.targets){t.redFrame=exactRedFrame(png,t.rect,proof.clip);assert.deepEqual(t.redFrame,[true,true,true,true],groupName+' '+t.step+' exact visible red frame');}
+ mkdirSync(captureDir,{recursive:true});const filename=(desktop?'':'mobile-')+name;writeFileSync(resolve(captureDir,filename),png);
+ captures.push({name:filename,group:groupName,sha256:hash(png),width:proof.width,height:proof.height,clip:proof.clip,geometryVerified:true,targets:proof.targets});
+ writeFileSync(resolve(captureDir,desktop?'partial-desktop.json':'partial-mobile.json'),JSON.stringify({appSha256:hash(app),syntheticOnly:true,images:captures},null,2));
 }
 const fixture=async page=>Buffer.from(await page.evaluate(async()=>{
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('施工報表管理');
@@ -111,7 +165,7 @@ try{
   const old=await editor.inputValue();
   await editor.fill(old==='P3'?'P4':'P3');await image(page,'step2-edit.png','#erc-overlay-editor','2-2',/^P[34]$/);await editor.press('Enter');
   await page.waitForFunction(()=>window.ercPendingSiteEdits?.size>0&&!document.querySelector('#btnReviewPendingOverrides').disabled);
-  await appendix(page,'discard');
+  await appendixGroup(page,'overrides');
   await image(page,'step3-site-rules.png','#btnReviewPendingOverrides','3-1',/^批次確認Site$/);
   await activate(page.locator('#btnReviewPendingOverrides'));
   await page.locator('#ercSiteBatchTbody tr').first().waitFor({state:'visible'});
@@ -130,7 +184,7 @@ try{
   if(await siteDetails.evaluate(e=>e.open))await activate(siteDetails.locator('summary'));
   await activate(page.locator('#table .tabulator-row .permit-btn').first());
   await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});
-  await appendix(page,'permit-cell',/\S/);
+  await appendixGroup(page,'permit-cell');
   // iPhone outside touch must dismiss the fixed permit menu before any later action.
   const menu=page.locator('.permit-menu:not(.hide)');const mb=await menu.boundingBox();
   assert.ok(mb&&mb.x>2&&mb.y>2,'outside tap point must not intersect the menu');
@@ -169,37 +223,34 @@ try{
   await page.waitForFunction(()=>window.__sopClipboard.some(x=>{if(x.type!=='text/html')return false;const text=new DOMParser().parseFromString(x.text,'text/html').body.textContent;return text.includes('教學範例工項 A')&&text.includes('教學範例工項 B')}));
   assert.match((await copyDialog).message(),/已複製 2 筆/,'isolated copy confirmation must show actual two rows');
   if(appendixOnly){
-    for(const n of ['merge','merge-added','merge-removed'])await appendix(page,n);
+    await appendixGroup(page,'merge');
     const colDetails=page.locator('details:has(#colSelect)').first();
     if(!await colDetails.evaluate(e=>e.open))await activate(colDetails.locator('summary').first());
-    for(const n of ['col-up','col-down','col-order'])await appendix(page,n);
+    await appendixGroup(page,'column-order');
     if(await colDetails.evaluate(e=>e.open))await activate(colDetails.locator('summary').first());
     const mapDetails=page.locator('#ercColMapPanel');
     if(!await mapDetails.evaluate(e=>e.open))await activate(mapDetails.locator('summary'));
-    for(const n of ['map-apply','map-reset'])await appendix(page,n);
+    await appendixGroup(page,'column-map');
     if(await mapDetails.evaluate(e=>e.open))await activate(mapDetails.locator('summary'));
-    for(const n of ['cut','copy','insert','delete','filter-config','commit','reset','risk-sort','site-sort','general-sort','gms','site-rules','permit-rules','undo','import-overrides','clear-overrides','legacy','show-columns','fullscreen'])await appendix(page,n);
-    await appendix(page,'clear-search',/^清除$/);
-    await page.locator('.tb-toolbar .tb-input').fill('教學範例');await appendix(page,'search',/教學範例/);
+    await appendixGroup(page,'row-actions');await appendixGroup(page,'processing');await appendixGroup(page,'rule-entry');
+    await page.locator('.tb-toolbar .tb-input').fill('教學範例');await appendixGroup(page,'table-tools');
     await page.locator('.tb-toolbar .tb-input').press('Enter');await activate(page.locator('.tb-toolbar button:has-text("清除")'));
-    await appendix(page,'row-select',/^on$/);await appendix(page,'row-drag',/^$/);
-    await appendix(page,'zoom',/100%/);
+    await appendixGroup(page,'row-select');
     const night=page.locator('#ercNightSummary');if(!await night.evaluate(e=>e.open))await activate(night.locator('summary'));
-    await appendix(page,'night-summary');if(await night.evaluate(e=>e.open))await activate(night.locator('summary'));
-    await appendix(page,'trace-start');await activate(page.locator('#btnErcTraceStart'));
-    await appendix(page,'trace-stop');
-    // Trace diagnostic remains isolated synthetic and does not leave a download.
+    await appendixGroup(page,'overview');if(await night.evaluate(e=>e.open))await activate(night.locator('summary'));
+    await activate(page.locator('#btnErcTraceStart'));await appendixGroup(page,'filter-diagnostics');
     const trace=page.waitForEvent('download');await activate(page.locator('#btnErcTraceStop'));const traceDownload=await trace;await traceDownload.delete();
     await activate(page.locator('#btnDeptFilterConfig'));await page.locator('#ercDeptFilterModal').waitFor({state:'visible'});
-    for(const n of ['modal-filter-add','modal-filter-buttons','modal-filter-export','modal-filter-import','modal-filter-reset','modal-filter-save'])await appendix(page,n);
+    await appendixGroup(page,'filter-dialog');
     await activate(page.locator('#ercDeptFilterCancel'));await page.locator('#ercDeptFilterModal').waitFor({state:'hidden'});
     await activate(page.locator('#btnConfigRules'));await page.locator('#ruleModal').waitFor({state:'visible'});
-    for(const n of ['modal-site-person','modal-site-dept','modal-site-reset','modal-site-export','modal-site-import','modal-site-save'])await appendix(page,n);
+    await appendixGroup(page,'site-mapping');await appendixGroup(page,'site-settings');
     await activate(page.locator('#ruleModal button[onclick="closeRuleEditor()"]'));await page.locator('#ruleModal').waitFor({state:'hidden'});
     await activate(page.locator('#btnConfigPermitRules_Final'));await page.locator('#permitRuleModal_Final').waitFor({state:'visible'});
-    for(const n of ['modal-permit-add','modal-permit-reset','modal-permit-export','modal-permit-import','modal-permit-save'])await appendix(page,n);
+    await appendixGroup(page,'permit-settings');
     await activate(page.locator('#permitRuleModal_Final button[onclick="closePermitRuleEditor_Final()"]'));await page.locator('#permitRuleModal_Final').waitFor({state:'hidden'});
-    assert.equal(captures.length,process.env.SOP_CAPTURE_ONLY?1:appendixControls.length,'every selected supplemental control actually annotated');
+    assert.equal(captures.length,process.env.SOP_CAPTURE_ONLY?1:appendixGroups.length,'every supplemental context group actually annotated');
+    if(!process.env.SOP_CAPTURE_ONLY)assert.equal(captures.flatMap(x=>x.targets).length,appendixControls.length,'all supplemental controls visible within group images');
   }
   assert.deepEqual(blocked,[],'unexpected external request');assert.deepEqual(errors,[],'uncaught browser error');
   await context.close();
