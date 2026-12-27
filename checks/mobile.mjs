@@ -29,13 +29,17 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  if(!captureDir||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
  const mark=page.locator(selector).first();
  await mark.scrollIntoViewIfNeeded({timeout:3500});
- if(name==='step1-result-row.png')await mark.evaluate(async e=>{
-  const row=e.closest('.tabulator-row');if(!row)return;
-  const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())if(node.textContent.includes('教學範例工項'))break;if(!node)throw Error('actual title text node missing');
-  const range=document.createRange();range.selectNodeContents(node);
-  const holders=[];for(let p=e.parentElement;p;p=p.parentElement)if(p.scrollWidth>p.clientWidth+2&&/auto|scroll/.test(getComputedStyle(p).overflowX))holders.push(p);
-  for(const holder of holders){const r=range.getBoundingClientRect();const frozen=[...row.querySelectorAll('.tabulator-frozen-left,.tabulator-frozen')].map(x=>x.getBoundingClientRect().right);const minX=Math.max(8,...frozen)+7;if(r.left<minX)holder.scrollLeft=Math.max(0,holder.scrollLeft-(minX-r.left));await new Promise(requestAnimationFrame);const now=range.getBoundingClientRect();if(now.right>innerWidth-8)holder.scrollLeft+=now.right-innerWidth+8;await new Promise(requestAnimationFrame);}
- });
+ if(name==='step1-result-row.png'){
+  await page.evaluate(async()=>{await window.table.scrollToColumn('工程名稱及內容','left',true);});
+  await mark.evaluate(async e=>{
+   const holder=e.closest('.tabulator-tableholder'),row=e.closest('.tabulator-row');if(!holder||!row)return;
+   const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())if(node.textContent.includes('教學範例工項'))break;if(!node)throw Error('actual title text node missing');
+   const range=document.createRange();range.selectNodeContents(node);await new Promise(requestAnimationFrame);const r=range.getBoundingClientRect();
+   const frozen=[...row.querySelectorAll('.tabulator-frozen-left,.tabulator-frozen')].map(x=>x.getBoundingClientRect().right);const minX=Math.max(8,...frozen)+7;
+   const delta=r.left<minX?r.left-minX:r.right>innerWidth-8?r.right-innerWidth+8:0;
+   holder.scrollLeft+=delta;await new Promise(requestAnimationFrame);
+  });
+ }
  const proof=await mark.evaluate((e,{n,textOnly,desktop})=>{
   const element=e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
   let r=element;if(textOnly){const range=document.createRange();let node;if(n==='1-3'){const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(node=walker.nextNode())if(node.textContent.includes('教學範例工項'))break;}else node=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());range.selectNodeContents(node??e);r=range.getBoundingClientRect();}

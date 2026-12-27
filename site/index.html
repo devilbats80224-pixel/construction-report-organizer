@@ -707,6 +707,9 @@ body{
  #tableWrap {max-width:100%;overflow-x:auto!important}
  #ercSummaryContainer {max-width:100%;overflow-x:auto;margin:8px!important}
  #table .tabulator-cell {touch-action:manipulation}
+ html {scroll-padding-bottom:100px}
+ body {padding-bottom:100px!important}
+ #ercSiteBatchModal {z-index:2147483647!important}
  #ercSiteBatchModal > div {max-width:94vw}
  #ercBatchOverrideReasonNote,#ercBatchOverrideReasonType {min-width:0!important;max-width:100%}
 }
@@ -2101,7 +2104,7 @@ function renderTable(data){
       headerHozAlign:"center",
       headerSort:false,
       width:60,
-      frozen:true,
+      frozen:!window.matchMedia("(max-width:600px) and (pointer:coarse)").matches,
       rowHandle:true,
       resizable:false,
       cellClick:function(e, cell){
@@ -6124,7 +6127,7 @@ function renderTable(){
           headerHozAlign:"center",
           headerSort:false,
           width:60,
-          frozen:true,
+          frozen:!window.matchMedia("(max-width:600px) and (pointer:coarse)").matches,
           rowHandle:true, // 指定此欄為拖曳把手
           resizable:false,
           cellClick:function(e, cell){
