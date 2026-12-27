@@ -58,6 +58,14 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual rule settings mobile layout regression
+        run: |
+          set -o pipefail
+          node checks/rule-settings-responsive.mjs 2>&1 | tee "$RUNNER_TEMP/rule-settings.log" || {
+            printf '### Rule settings mobile layout failed\nExpected: exact old wrapping reproduced, current dialog text and input fit.\nActual / first failing case:\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/rule-settings.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
       - name: Actual rendered SOP readability on desktop and phone
         env:
           SOP_VIEWER_CAPTURE_DIR: ${{ runner.temp }}/construction-sop-viewer

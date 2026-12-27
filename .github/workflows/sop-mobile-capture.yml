@@ -2,6 +2,10 @@ name: Exact desktop and mobile synthetic SOP capture
 on:
   workflow_dispatch:
     inputs:
+      settings_fit_only:
+        description: Actual old versus new mobile rule settings dialogs
+        type: boolean
+        default: false
       responsive_only:
         description: Run actual Android/iOS viewport matrix instead of screenshots
         type: boolean
@@ -30,7 +34,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
       - name: Actual desktop Chromium and mobile WebKit exact action capture
-        if: ${{ !inputs.responsive_only }}
+        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only }}
         env:
           SOP_CAPTURE_DIR: ${{ runner.temp }}/construction-mobile-capture
           SOP_CAPTURE_ONLY: ${{ inputs.only_action }}
@@ -44,10 +48,13 @@ jobs:
             exit 1
           }
       - name: Actual Android Chromium and iOS WebKit viewport matrix
-        if: inputs.responsive_only
+        if: inputs.responsive_only && !inputs.settings_fit_only
         run: node checks/responsive.mjs
+      - name: Actual exact previous versus current mobile settings layout
+        if: inputs.settings_fit_only
+        run: node checks/rule-settings-responsive.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ always() && !inputs.responsive_only }}
+        if: ${{ always() && !inputs.responsive_only && !inputs.settings_fit_only }}
         with:
           name: construction-paired-exact-actions
           path: ${{ runner.temp }}/construction-mobile-capture
