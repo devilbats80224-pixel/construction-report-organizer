@@ -2,11 +2,6 @@
   "originalSourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
   "originalSourcePath": "general-count-v4-app/sop/index.html",
   "retainedSafeDesktop": {
-    "original-figure-01.png": {
-      "sourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
-      "sourcePath": "general-count-v4-app/sop/assets/01_初始畫面.png",
-      "sha256": "2905a3b26aad5cac78404eb496cbb992fe061d0793feee89845764f138d23b57"
-    },
     "original-figure-07.png": {
       "sourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
       "sourcePath": "general-count-v4-app/sop/assets/66_申請類別下拉展開.png",
@@ -14,6 +9,7 @@
     }
   },
   "replacedFigures": [
+    1,
     2,
     3,
     4,
@@ -29,5 +25,6 @@
     15,
     16
   ],
-  "reason": "Original figures contain actual work rows, applicant identifiers, operational counts or company-specific workbook/template; use verified synthetic current operations instead of republishing work records."
+  "reason": "Original figures contain actual work rows, applicant identifiers, operational counts or company-specific workbook/template; use verified synthetic current operations instead of republishing work records.",
+  "figure1Reason": "Original desktop red frame points to merge panel rather than actual main upload. Preserve the previously corrected exact full-context desktop screenshot to honor the user-required red-box correction."
 }

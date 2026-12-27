@@ -83,7 +83,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.match(restore,/if\(location\.protocol!=='file:'\)return;/);
 
  const screenshots=[];
- const desktopUsed=new Set(['step1-result-row.png','step2-pending.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
+ const desktopUsed=new Set(['step1-upload.png','step1-result-row.png','step2-pending.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
  const mobileUsed=new Set(['step1-upload.png','step1-result-row.png','step2-pending.png','step2-edit.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-permit-menu.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
  for(const [device,prefix,receiptFile,used] of [['desktop','','capture.json',desktopUsed],['mobile','mobile-','mobile-capture.json',mobileUsed]]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
@@ -100,10 +100,10 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  }
  const provenance=JSON.parse(read('sop/assets/original-desktop-provenance.json'));
  assert.equal(provenance.originalSourceCommit,'705866f6d8a887d301d3ecd13ff5c8558a97aa25');
- const safe={'original-figure-01.png':'2905a3b26aad5cac78404eb496cbb992fe061d0793feee89845764f138d23b57','original-figure-07.png':'b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c'};
+ const safe={'original-figure-07.png':'b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c'};
  assert.deepEqual(Object.keys(provenance.retainedSafeDesktop).sort(),Object.keys(safe).sort());
  for(const [name,expected] of Object.entries(safe)){assert.equal(sha(read('sop/assets/'+name)),expected);assert.equal(provenance.retainedSafeDesktop[name].sha256,expected);screenshots.push(name);}
- assert.deepEqual(provenance.replacedFigures,[2,3,4,5,6,8,9,10,11,12,13,14,15,16]);
+ assert.deepEqual(provenance.replacedFigures,[1,2,3,4,5,6,8,9,10,11,12,13,14,15,16]);
  const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(imageRefs.sort(),screenshots.sort());
  assert.deepEqual(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).sort(),screenshots.sort());
 });
@@ -116,6 +116,9 @@ test('original historical SOP title, every nonfigure instruction, entire origina
  assert.equal(sha(originalStyle),'4977de2d3d02e52863639c3ea6c9534f5357c99ae1539406ed55443bf79fa87e','entire original CSS before additive phone styles');
  assert.match(sop,/<title>施工管制表整理工具－使用教學 SOP<\/title>/);
  assert.deepEqual([...sop.matchAll(/<figcaption>圖 (\d+)：/g)].map(m=>Number(m[1])),Array.from({length:16},(_,i)=>i+1));
+ const originalCaptions=["圖 1：工具主畫面（上傳區與下方工項表格區位置）", "圖 2：上傳解析成功後的實際畫面（含上傳區、篩選列與可編輯工項表格）", "圖 3：按「待檢查」後的真實工項結果（含完整篩選按鈕列與資料列），可逐筆盤點並直接編修", "圖 4：批次確認Site彈窗（真實有工項），可一次核定多筆待確認項目", "圖 5：Site 覆寫規則區（匯入/匯出/批次確認/撤銷未確認）", "圖 6：上方 Site 小表（P1~P4、L1/L2/設備、已巡檢件數）", "圖 7：展開申請類別下拉選單（切換後會聯動更新上下統計）", "圖 8：下方統計大表主表（放大檢核：施工件數、廠務/設備分佈、P1~P4 Level 統計）", "圖 9：下載與一鍵複製按鈕區（下載處理結果.xlsx / 下載篩選處理結果.xlsx / 複製 ISEP~消防中斷欄位）", "圖 10：按「複製 ISEP~消防中斷欄位」後的提示（含筆數與底色統計）", "圖 11：下載處理結果.xlsx 外觀（以實際下載檔開啟，放大截圖）", "圖 12：公版流程 Step 1（清空前；實際開啟公版施工報表）", "圖 13：公版流程 Step 2（清空資料列內容與底色，保留表頭欄位）", "圖 14：公版流程 Step 3（新增空白資料列，準備貼上整理結果）", "圖 15：公版流程 Step 4（貼上整理後工項內容，含底色）", "圖 16：公版流程 Step 5（貼上統計大表件數到公版統計區）"];
+ const expectedCaptions=originalCaptions.map((cap,index)=>{const i=index+1;if(i===1||i===7)return cap;if(i===11)return '圖 11：下載處理結果.xlsx 外觀（合成教學工作表示意）';if(i===12)return '圖 12：公版流程 Step 1（清空前；合成教學公版示意）';return cap+(i<=10?'（合成教學資料）':'（合成教學公版示意）');});
+ assert.deepEqual([...sop.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(m=>m[1]),expectedCaptions,'original captions unchanged except explicit truthful synthetic privacy labels');
  assert.equal((sop.match(/class="phone-example"/g)||[]).length,11);
  assert.equal((sop.match(/class="synthetic-sheet"/g)||[]).length,6);
  assert.doesNotMatch(sop,/id="appendix-controls"|A-\d\d|sop-original|figure-extra/,'original workflow only, no extra control gallery or external image links');

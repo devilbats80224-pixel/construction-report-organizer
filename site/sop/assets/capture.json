@@ -10,6 +10,36 @@
   "externalRequestsAllowed": false,
   "images": [
     {
+      "name": "step1-upload.png",
+      "step": "1-1",
+      "sha256": "faa7ca85059d4806e0b7941b7cfccc6c29636366977241423dd30824a800a73f",
+      "width": 1440,
+      "height": 900,
+      "selector": "label.uploader:has(#file) span",
+      "label": "拖曳或選擇 .xlsx 檔（上限 200MB）",
+      "rect": {
+        "x": 25,
+        "y": 91,
+        "width": 224.03125,
+        "height": 21,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
       "name": "step1-result-row.png",
       "step": "1-3",
       "sha256": "84b48af1253fb1c14914e9aae81f1dae807eb97682ff08b3e28e6c01bc8e6d02",
