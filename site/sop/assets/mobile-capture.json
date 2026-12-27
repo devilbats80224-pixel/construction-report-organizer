@@ -312,16 +312,16 @@
     {
       "name": "mobile-step4-permit-menu.png",
       "step": "4-2",
-      "sha256": "6567eb0c4894c205d5d1bd15cd26cd4b8e10ed0bb683c4e350ff332757c3fa5a",
+      "sha256": "8093e6a6111d502743d8924da08d257af06eb99593182d5fb5c4dc3c668618de",
       "width": 390,
       "height": 664,
-      "selector": ".permit-menu:not(.hide) .opt",
-      "label": "1.一般作業",
+      "selector": "#ercCategorySelect",
+      "label": "待確認類別",
       "rect": {
-        "x": 69,
-        "y": 287.0625,
-        "width": 306,
-        "height": 35,
+        "x": 10,
+        "y": 149,
+        "width": 370,
+        "height": 45,
         "viewportWidth": 390,
         "viewportHeight": 664
       },
@@ -337,7 +337,11 @@
         true,
         true,
         true
-      ]
+      ],
+      "sourceCommit": "b96546aeffd3df8d8a680a0b3eb0b094f0367238",
+      "captureRun": 52108254902,
+      "artifactDigest": "sha256:b63f479c794924e44e0f77ba1e926c79bd9e158d036f92b99c30d20808f17db9",
+      "originalReceiptSha256": "fbaea7a1a1755805ff5cddcd7210cfa3a7a920ef4ff2bd2c593ad32e7bc12540"
     },
     {
       "name": "mobile-step4-statistics.png",
@@ -372,7 +376,7 @@
     {
       "name": "mobile-step5-export-controls.png",
       "step": "5-1",
-      "sha256": "a4482d55e734098cd5c4b71be2d35812cf5ba75d20bc5fe22d5b2fccb9edd369",
+      "sha256": "d81bd5331af080e5fcb6f5d11ab4d6183a3630601fca8c3a9b587fe06070a4fe",
       "width": 390,
       "height": 664,
       "selector": "#btnDownload",
@@ -402,7 +406,7 @@
     {
       "name": "mobile-step5-filtered-export.png",
       "step": "5-2",
-      "sha256": "4940c1233ca7080dab507d831b638cd169d3167e5ab6592caa213bd08f0f82cb",
+      "sha256": "6bc051bc9fc37adeb37c62bf19071f426657564705df1d50808738e1a2cc488a",
       "width": 390,
       "height": 664,
       "selector": "#btnDownloadFiltered",
@@ -432,7 +436,7 @@
     {
       "name": "mobile-step5-copy-control.png",
       "step": "5-3",
-      "sha256": "46519f0649eee0503cee5bb852d4343540f79325084b7ab4ae44e447cb54a443",
+      "sha256": "ca571f53009c7422f0ed06b1687392ecf368d961b4fa0e1ddd5f6120fd198548",
       "width": 390,
       "height": 664,
       "selector": "#btnCopyPhaseToFire",
@@ -471,8 +475,8 @@
   "siteRuleExported": true,
   "filteredExportOnlyL1": true,
   "pageErrors": 0,
-  "sourceCommit": "5ceff720e81f113161948c6c467bc10cadaffa9c",
-  "captureRun": 52101985300,
-  "artifactDigest": "sha256:1bd7de9f194b5b32dc070e0e475549e1d283f348d72de827ca53f0640c926e13",
-  "originalReceiptSha256": "446b87f7e3d05794ada284eda07e7259ecab4918815fbd3aba20594246b6aaf0"
+  "sourceCommit": "1d805044fc21a51d129f4164aff1710cc0a99625",
+  "captureRun": 52107638599,
+  "artifactDigest": "sha256:167892c0ed2b81bbf55f4e820fb5787d2962283bebc9bd4942108db9d829a4ac",
+  "originalReceiptSha256": "85ede24989eb62676299474828489fac53df779e20ad7553bc3582952dd82791"
 }

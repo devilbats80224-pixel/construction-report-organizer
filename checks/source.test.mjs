@@ -84,6 +84,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
   assert.equal(r.images.length,exactActions.length);
   for(const [name,step,selector,label] of exactActions){
    const im=r.images.find(x=>x.name===prefix+name);assert.ok(im,device+step);assert.equal(im.selector,selector,'exact action selector must not be a whole toolbar');assert.equal(im.step,step);assert.match(im.label,label);assert.equal(im.geometryVerified,true);
+   if(step==='4-2'){assert.match(im.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(im.captureRun));assert.match(im.artifactDigest,/^sha256:[0-9a-f]{64}$/);assert.match(im.originalReceiptSha256,/^[0-9a-f]{64}$/);assert.notEqual(im.captureRun,r.captureRun,'corrected category image must retain its independent exact targeted capture');}
    const {rect,clip}=im;assert.ok(rect.width>=12&&rect.height>=12&&rect.width<=rect.viewportWidth&&rect.height<=rect.viewportHeight);
    assert.ok(rect.x>=clip.x&&rect.y>=clip.y&&rect.x+rect.width<=clip.x+clip.width+1&&rect.y+rect.height<=clip.y+clip.height+1,'red target fully inside contextual screenshot');
    assert.equal(im.width,clip.width);assert.equal(im.height,clip.height);
