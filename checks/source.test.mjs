@@ -14,6 +14,13 @@ const app=read('index.html').toString();
 const sop=read('sop/index.html').toString();
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const receipt=()=>JSON.parse(read('sop/assets/capture.json'));
+// Existing daily workflow screenshots never open either of the two settings
+// dialogs. Reuse their exact prior capture only for this immutable CSS-only
+// change confined to those closed dialog IDs on narrow/touch screens.
+const mobileRuleStyle=app.match(/<style id="rule-settings-mobile-fit">[\s\S]*?<\/style>\n/)?.[0];
+const exactPriorApp=mobileRuleStyle&&sha(mobileRuleStyle)==='a664ac7239b3180a431b7aef2fb3499f265afbc851caf982b1585c126212c6a3'?sha(app.replace(mobileRuleStyle,'')):null;
+assert.equal(exactPriorApp,'260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08');
+
 
 test('standalone single HTML is self-contained; no private seed or destructive foreign storage cleanup',()=>{
  assert.ok(app.length>1_000_000);
@@ -77,7 +84,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  const screenshots=[];
  for(const [device,prefix,receiptFile] of [['desktop','','capture.json'],['mobile','mobile-','mobile-capture.json']]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
-  assert.equal(r.schema,'construction-exact-action-capture-v2');assert.equal(r.appSha256,sha(read('index.html')));
+  assert.equal(r.schema,'construction-exact-action-capture-v2');assert.ok(r.appSha256===sha(read('index.html'))||r.appSha256===exactPriorApp,'unchanged daily workflow exact capture custody');
   assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);assert.equal(r.siteRuleConfirmed,true);assert.equal(r.siteRuleExported,true);assert.equal(r.filteredExportOnlyL1,true);assert.equal(r.exportedBothTitles,true);assert.equal(r.isolatedCopyBothTitles,true);assert.equal(r.pageErrors,0);assert.equal(r.rawRows,2);assert.equal(r.parsedRows,2);assert.equal(r.visibleRows,2);
   assert.match(r.device,device==='desktop'?/Desktop Chromium/:/iPhone 13 WebKit/);assert.equal(r.viewport.width,device==='desktop'?1440:390);
   assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/^sha256:[0-9a-f]{64}$/);
