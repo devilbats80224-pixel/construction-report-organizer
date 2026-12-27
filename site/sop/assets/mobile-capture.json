@@ -1,0 +1,185 @@
+{
+  "schema": "construction-iphone-webkit-capture-v1",
+  "device": "iPhone 13 WebKit device emulation (not physical iPhone screenshot)",
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "appSha256": "00ae1cefff2fc0f173849a4eb0cec2f887ef41578b48e09b9fcab59d4b9435c7",
+  "syntheticOnly": true,
+  "externalRequestsAllowed": false,
+  "images": [
+    {
+      "name": "mobile-step1-upload.png",
+      "step": "1-1",
+      "sha256": "18981a420bfc6ed0a8458a27971fd71fa998571f68a91395d2798e02b0b9d23a",
+      "width": 390,
+      "height": 664,
+      "selector": "label.uploader:has(#file) span",
+      "rect": {
+        "x": 17,
+        "y": 267,
+        "width": 224.03125,
+        "height": 21,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step1-result.png",
+      "step": "1-2",
+      "sha256": "b4e9d30ace40c209a4210f8bd0bab23d10a39d289d821762b50a9a79e6a0092a",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 15,
+        "y": 294.5625,
+        "width": 360,
+        "height": 75,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step2-pending.png",
+      "step": "2",
+      "sha256": "5b6ec57f1c4a40480cf5ed01b88d238e68ff0b0d04bf440c7157d5f0ce739197",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnPendingCheck",
+      "rect": {
+        "x": 17,
+        "y": 312,
+        "width": 74,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step3-site-rules.png",
+      "step": "3-1",
+      "sha256": "c643d4644f357ed56ea8b51d112605a7dd05bd26bfb42d312b89935b56b2ca01",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnReviewPendingOverrides",
+      "rect": {
+        "x": 17,
+        "y": 314.5625,
+        "width": 116.71875,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step3-site-batch.png",
+      "step": "3-2",
+      "sha256": "5eb05d47c8b5668849c8fa7c9eea4c0437523018602491b5e60e3e86bfb2f24a",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercSiteBatchModal > div",
+      "rect": {
+        "x": 15.59375,
+        "y": 130.84375,
+        "width": 358.796875,
+        "height": 402.3125,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step4-site-summary.png",
+      "step": "4-1",
+      "sha256": "632dbdd084395bf68f2c09920191fe9b631b7814ee8336a964d70d3e2fec57fd",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercCatSummary",
+      "rect": {
+        "x": 10,
+        "y": 51,
+        "width": 370,
+        "height": 158.28125,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step4-permit-menu.png",
+      "step": "4-2",
+      "sha256": "e0be3f501b3ea3358861da831605b1b20aaaf472d42acdb5516272d0a31e64dd",
+      "width": 390,
+      "height": 664,
+      "selector": ".permit-menu:not(.hide)",
+      "rect": {
+        "x": 62,
+        "y": 20,
+        "width": 320,
+        "height": 226.0625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step4-statistics.png",
+      "step": "4-3",
+      "sha256": "4ea891ecfcebf9f79320de6815b02f9e816997fd9a43c148481e78e41ff89f0f",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 8.328125,
+        "y": 319.03125,
+        "width": 56.015625,
+        "height": 24.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step5-export-controls.png",
+      "step": "5-1",
+      "sha256": "828c136fb5e612ca282ce2b688aa163743d6f975a287c1a95df7ecb1cd88474f",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnDownload",
+      "rect": {
+        "x": 17,
+        "y": 312.5625,
+        "width": 158.8125,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-step5-copy-control.png",
+      "step": "5-2",
+      "sha256": "17d747df818b06b392672ad10361415b58cfb4b6135ba9914deec4939b1c4cf0",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnCopyPhaseToFire",
+      "rect": {
+        "x": 17,
+        "y": 200.5625,
+        "width": 207.125,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    }
+  ],
+  "rawRows": 2,
+  "parsedRows": 2,
+  "visibleRows": 2,
+  "exportedBothTitles": true,
+  "isolatedCopyBothTitles": true,
+  "offlineMode": "loaded and imported exact single HTML then context offline filter",
+  "offlineFileOpenProof": false,
+  "pageErrors": 0,
+  "sourceCommit": "6fd4ac8d1189bc99f12b214ade2a0ce431f98183",
+  "captureRun": 52094970788,
+  "artifactDigest": "sha256:b0b171e0ffcee4dc9648f9cd3420fbe8c1171e6c7a747f8e56b1f1759a4b7e2b",
+  "originalReceiptSha256": "b38f52e727a938191c317313ff520fcbe0042133c7e7073b87d66c9bd18e9d68"
+}

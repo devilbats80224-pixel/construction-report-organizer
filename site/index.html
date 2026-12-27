@@ -692,6 +692,25 @@ body{
 }
 </style>
 
+<style id="construction-mobile-sop">
+@media (max-width:600px) {
+ header {position:static!important;display:block!important;padding:10px!important}
+ .erc-header-tools {position:static!important;top:auto!important;right:auto!important;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;margin-top:8px}
+ .erc-cat-summary {min-width:0!important;width:100%;max-width:100%}
+ .erc-cat-body {overflow-x:auto}
+ .panel {margin:8px;padding:8px;min-width:0}
+ .erc-merge-diff details {min-width:0;flex-basis:100%}
+ .actions,.order-bar,.ruleio {flex-wrap:wrap}
+ .erc-colmap-list {grid-template-columns:minmax(0,1fr)}
+ #colSelect,select {max-width:100%}
+ .panel:has(#tableWrap) {overflow-x:auto!important}
+ #tableWrap {max-width:100%;overflow-x:auto!important}
+ #ercSummaryContainer {max-width:100%;overflow-x:auto;margin:8px!important}
+ #table .tabulator-cell {touch-action:manipulation}
+ #ercSiteBatchModal > div {max-width:94vw}
+ #ercBatchOverrideReasonNote,#ercBatchOverrideReasonType {min-width:0!important;max-width:100%}
+}
+</style>
 </head>
 
 <body>
@@ -935,6 +954,7 @@ body{
     <div class="ruleio">
       <input type="file" id="overrideFile" accept="application/json" style="display:none;">
       <button id="btnImportOverrides" type="button" onclick="ercTriggerOverrideImport()">匯入 Site 覆寫規則(JSON)</button>
+      <a href="./migration/" id="legacySettingsRestore">舊版完整設定還原（本機）</a>
       <button id="btnExportOverrides" type="button" onclick="ercExportOverridesToJson()">匯出 Site 覆寫規則(JSON)</button>
       <button id="btnClearOverrides" type="button" title="清除本機 Site 覆寫" onclick="ercClearOverridesLocal()">清除本機覆寫</button>
       <button id="btnReviewPendingOverrides" type="button" onclick="ercOpenSiteBatchModal()" disabled>批次確認Site</button>
@@ -5315,8 +5335,8 @@ if(name === "施工位置"){
       }catch(err){ console.error("CellClick error:", err); }
     });
 
-    // 雙擊：開啟外掛編輯器
-    table.on("cellDblClick", function(e, cell){
+    // 雙擊／觸控雙點：共用外掛編輯器
+    const handleCellDoubleActivation = function(e, cell){
       try{
         // ★★★ 特殊需求：ISEP負責工程師若有黃底，雙擊視為已檢查，移除黃底 ★★★
         if(cell.getField() === "ISEP負責工程師"){
@@ -5359,7 +5379,9 @@ if(name === "施工位置"){
         window.ercActiveCell = cell;
         showOverlayEditor(cell);
       }catch(err){}
-    });
+    };
+    table.on("cellDblClick", handleCellDoubleActivation);
+    table.on("cellDblTap", handleCellDoubleActivation);
 
     // 同步 Row Checkbox（包含 range 選取）
     function syncRowCheckboxes(){
@@ -9647,6 +9669,12 @@ function openPermitMenu(anchor, onPick) {
   function close() {
     menu.classList.add("hide");
     document.removeEventListener("mousedown", onDoc, true);
+    document.removeEventListener("touchstart", onDoc, true);
+    document.removeEventListener("keydown", onEscape, true);
+  }
+
+  function onEscape(e) {
+    if (e.key === "Escape") close();
   }
 
   function onClick(e) {
@@ -9669,6 +9697,8 @@ function openPermitMenu(anchor, onPick) {
     }
   }
   document.addEventListener("mousedown", onDoc, true);
+  document.addEventListener("touchstart", onDoc, true);
+  document.addEventListener("keydown", onEscape, true);
 
   // 搜尋即時過濾
   if (searchInput) {
@@ -14653,6 +14683,11 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
     return out;
   }
 
+  // Reading generated defaults on first open must not occupy legacy restore keys.
+  function hasStoredFilterSetting(key){
+    try{ return localStorage.getItem(key) !== null; }catch(_){ return false; }
+  }
+
   function saveFilterRules(map){
     try{ localStorage.setItem(ERC_FILTER_RULES_KEY, JSON.stringify(map || {})); }catch(_){}
   }
@@ -14722,7 +14757,7 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
     var nextOrder = orderedKeys.join("\u0001");
     if(prevOrder !== nextOrder){
       FILTER_BUTTON_ORDER = orderedKeys.slice();
-      saveFilterButtonOrder(FILTER_BUTTON_ORDER);
+      if(hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)) saveFilterButtonOrder(FILTER_BUTTON_ORDER);
     }
     var orderMap = new Map();
     orderedKeys.forEach(function(key, idx){
@@ -15344,7 +15379,7 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
       }
     }
     var defaults = cloneDeptGroups(DEFAULT_DEPT_GROUPS);
-    if(applyDeptGroupMigrations(defaults)) saveDeptGroups(defaults);
+    applyDeptGroupMigrations(defaults);
     return defaults;
   }
 
@@ -15376,14 +15411,14 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
     var prevStr = JSON.stringify(FILTER_RULES || {});
     var nextStr = JSON.stringify(nextRules || {});
     FILTER_RULES = nextRules;
-    if(prevStr !== nextStr){
+    if(prevStr !== nextStr && hasStoredFilterSetting(ERC_FILTER_RULES_KEY)){
       saveFilterRules(FILTER_RULES);
     }
     var nextOrder = normalizeFilterButtonOrderByDefs(defs, FILTER_BUTTON_ORDER);
     var prevOrder = Array.isArray(FILTER_BUTTON_ORDER) ? FILTER_BUTTON_ORDER.join("\u0001") : "";
     var nextOrderStr = nextOrder.join("\u0001");
     FILTER_BUTTON_ORDER = nextOrder;
-    if(prevOrder !== nextOrderStr){
+    if(prevOrder !== nextOrderStr && hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)){
       saveFilterButtonOrder(FILTER_BUTTON_ORDER);
     }
   })();
@@ -19158,5 +19193,58 @@ function importPermitRules_Final(input){
   }, 900);
 })();
 </script>
+<!-- BEGIN exact local file-only restore -->
+<style id="offline-legacy-restore-style">#offline-legacy-restore-dialog:not([open]){display:none!important}#offline-legacy-restore-dialog{max-width:min(90vw,560px);padding:20px;border:1px solid #94a3b8;border-radius:12px}#offline-legacy-restore-dialog label,#offline-legacy-restore-dialog input{display:block;margin:12px 0}#offline-legacy-restore-dialog::backdrop{background:#0008}</style>
+<dialog id="offline-legacy-restore-dialog"><h2>舊版完整設定還原（離線）</h2><p>選取舊版備份，僅處理這份離線檔案的本機設定，不上傳也不覆蓋不同的既有值。</p><label>選擇舊版設定備份 <input id="offline-legacy-backup" type="file" accept=".json,application/json"></label><p id="offline-legacy-status" role="status">尚未選取檔案。</p><button id="offline-legacy-restore" type="button" disabled>確認還原完整設定</button><button id="offline-legacy-close" type="button">關閉</button><p>還原確認後，關閉本頁並重新開啟同一份 HTML，核對設定。</p></dialog>
+<script id="offline-legacy-restore-script">
+(function(){
+if(location.protocol!=='file:')return;
+// BEGIN exact shared restore core
+const CONSTRUCTION_KEYS=Object.freeze(['erc_column_mapping_v1','erc_site_overrides_v1','erc_site_overrides','erc_filter_logic_rules_v1','erc_filter_button_order_v1','erc_dept_filter_groups_v1','erc_site_rules_v4','erc_header_height_px','erc_header_height_user','erc_zoom_pct','erc_gap_debug',...Array.from({length:8},(_,i)=>'erc_permit_rules_v'+(i+1))]);
+const scalars=new Set(['erc_header_height_px','erc_header_height_user','erc_zoom_pct','erc_gap_debug']);
+function readConstructionBackup(input){
+ if(!input||input.schema!=='construction-legacy-settings-v1'||!Array.isArray(input.entries)||input.entries.length<1||input.entries.length>CONSTRUCTION_KEYS.length)throw Error('不是舊版施工設定備份');
+ const seen=new Set();let length=0;
+ return Object.freeze(input.entries.map(e=>{
+  if(!e||Object.keys(e).length!==2||!CONSTRUCTION_KEYS.includes(e.key)||seen.has(e.key)||typeof e.value!=='string')throw Error('備份含未知或重複的設定');
+  seen.add(e.key);length+=e.value.length;if(length>8*1024*1024)throw Error('備份太大');
+  if(scalars.has(e.key)){if(!/^(?:true|false|[0-9]+(?:[.][0-9]+)?)$/u.test(e.value))throw Error('舊版數值設定格式不符');}
+  else{let v;try{v=JSON.parse(e.value);}catch{throw Error('舊版 JSON 設定格式不符');}if(!v||typeof v!=='object')throw Error('舊版設定格式不符');}
+  return Object.freeze({key:e.key,value:e.value});
+ }));
+}
+function previewConstructionRestore(input,storage){
+ const entries=readConstructionBackup(input),missing=[],same=[],conflicts=[];
+ for(const e of entries){const v=storage.getItem(e.key);if(v===null)missing.push(e);else if(v===e.value)same.push(e);else conflicts.push(e.key);}
+ return Object.freeze({entries,missing:Object.freeze(missing),same:Object.freeze(same),conflicts:Object.freeze(conflicts)});
+}
+function restoreConstructionBackup(input,storage){
+ const plan=previewConstructionRestore(input,storage);
+ if(plan.conflicts.length)return {applied:false,conflicts:plan.conflicts.length,added:0,same:plan.same.length};
+ const inserted=[];
+ try{
+  for(const e of plan.entries){const current=storage.getItem(e.key);if(current===e.value)continue;if(current!==null)throw Error('設定已變更');
+   storage.setItem(e.key,e.value);inserted.push(e);if(storage.getItem(e.key)!==e.value)throw Error('讀回不符');}
+  if(plan.entries.some(e=>storage.getItem(e.key)!==e.value))throw Error('讀回不符');
+  return {applied:true,conflicts:0,added:inserted.length,same:plan.entries.length-inserted.length};
+ }catch{
+  let rollbackHeld=0;
+  for(const e of inserted.reverse()){try{if(storage.getItem(e.key)===e.value)storage.removeItem(e.key);else rollbackHeld++;}catch{rollbackHeld++;}}
+  return {applied:false,conflicts:0,added:0,same:plan.same.length,rollbackHeld};
+ }
+}
+// END exact shared restore core
+// BEGIN exact shared restore UI
+const file=document.getElementById('offline-legacy-backup'),status=document.getElementById('offline-legacy-status'),button=document.getElementById('offline-legacy-restore');let pending=null,generation=0;
+file.addEventListener('change',async()=>{const g=++generation;pending=null;button.disabled=true;const f=file.files?.[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('檔案太大');const input=JSON.parse(await f.text());if(g!==generation)return;const p=previewConstructionRestore(input,localStorage);status.textContent=p.conflicts.length?'發現 '+p.conflicts.length+' 項不同的新版設定，未寫入任何資料。':'找到 '+p.entries.length+' 項設定：可新增 '+p.missing.length+' 項、已相同 '+p.same.length+' 項。';if(!p.conflicts.length){pending=input;button.disabled=false;}}catch{if(g===generation)status.textContent='無法完整確認備份，未寫入任何資料。';}});
+button.addEventListener('click',()=>{if(!pending)return;button.disabled=true;try{const r=restoreConstructionBackup(pending,localStorage);status.textContent=r.applied?'已讀回確認：新增 '+r.added+' 項、相同 '+r.same+' 項。請返回新版核對。':'還原未完成或有衝突；未覆蓋既有設定，請保留備份並核對。';}catch{status.textContent='還原未完成，請保留備份。';}finally{pending=null;}});
+// END exact shared restore UI
+const dialog=document.getElementById('offline-legacy-restore-dialog'),closeButton=document.getElementById('offline-legacy-close');
+document.getElementById('legacySettingsRestore').addEventListener('click',e=>{e.preventDefault();dialog.showModal();});
+closeButton.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{generation++;pending=null;button.disabled=true;file.value='';status.textContent='尚未選取檔案。';});
+})();
+</script>
+<!-- END exact local file-only restore -->
 </body>
 </html>
