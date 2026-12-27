@@ -5,14 +5,14 @@
     "width": 1440,
     "height": 900
   },
-  "appSha256": "260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08",
+  "appSha256": "16080f642da3db4c81c9aab0dd3c1d951b9efd47f63d98d15e1a522996e1342b",
   "syntheticOnly": true,
   "externalRequestsAllowed": false,
   "images": [
     {
       "name": "step1-upload.png",
       "step": "1-1",
-      "sha256": "faa7ca85059d4806e0b7941b7cfccc6c29636366977241423dd30824a800a73f",
+      "sha256": "621cb47d8f7fc5b8e8fc99af4021e7a795373bcfa7966caed453dbdb0f623dcb",
       "width": 1440,
       "height": 900,
       "selector": "label.uploader:has(#file) span",
@@ -40,9 +40,39 @@
       ]
     },
     {
+      "name": "step1-result.png",
+      "step": "1-2",
+      "sha256": "0e851433de656c1971a40018c62431c57fc88cf950f8e37d5a9f99350fa410f7",
+      "width": 1440,
+      "height": 900,
+      "selector": "#stats",
+      "label": "筆數: 2　欄位: 35　|　灰底偵測: 0 格",
+      "rect": {
+        "x": 25,
+        "y": 441.1875,
+        "width": 230.015625,
+        "height": 16,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
       "name": "step1-result-row.png",
       "step": "1-3",
-      "sha256": "84b48af1253fb1c14914e9aae81f1dae807eb97682ff08b3e28e6c01bc8e6d02",
+      "sha256": "ccec4f8af1a3eab0bf3c4bd8a4d3eb720d7e35bc4d174dc37e8d733253e1fa8b",
       "width": 1440,
       "height": 900,
       "selector": "#table .tabulator-row:nth-child(2) [tabulator-field=\"Site\"]",
@@ -72,7 +102,7 @@
     {
       "name": "step2-pending.png",
       "step": "2-1",
-      "sha256": "73e125175e75b56d9be688dca6b004c71418071a0b81b00a77552dc24b57517d",
+      "sha256": "a6f29f5fde81da22d2bab0184dd363657ce563af5c4b93fc816c5df3f75fc195",
       "width": 1440,
       "height": 900,
       "selector": "#btnPendingCheck",
@@ -102,7 +132,7 @@
     {
       "name": "step3-site-rules.png",
       "step": "3-1",
-      "sha256": "ddc228e6a39aa32583bf90dc6e6b13b2e7830d8cbc8c5d2251945b28a3952f9c",
+      "sha256": "9a1ee4bcf5f79bd564434f26c47558a106ccbf4e443d7e375c410d71eb996073",
       "width": 1440,
       "height": 900,
       "selector": "#btnReviewPendingOverrides",
@@ -132,7 +162,7 @@
     {
       "name": "step3-site-batch.png",
       "step": "3-3",
-      "sha256": "7b1b98eb22ad06575427da0d76aba84cc45143bf4779e147273044552e3cd019",
+      "sha256": "be87b345c23fecaf723072577649d091a7e100126900b5755e2fad955315877f",
       "width": 1440,
       "height": 900,
       "selector": "#ercSiteBatchModal button[onclick=\"ercConfirmSelectedPending()\"]",
@@ -162,7 +192,7 @@
     {
       "name": "step4-site-summary.png",
       "step": "4-1",
-      "sha256": "b5659da6462a992be8ba3ae541fc3cf61f0d4882d98d19a5478ec79fde1a381e",
+      "sha256": "bed341c809737076335f3eed6f636aa50b06419f8f808ed540cf849990804062",
       "width": 1440,
       "height": 900,
       "selector": "#ercCatSummary summary",
@@ -190,17 +220,47 @@
       ]
     },
     {
-      "name": "step4-statistics.png",
-      "step": "4-3",
-      "sha256": "220f98512ddd6cc152e10154632044fc5d7ad3cb841a65629664167b4c6269c3",
+      "name": "step4-permit-menu.png",
+      "step": "4-2",
+      "sha256": "da2ee4efd810dbb8d735917a55f45544f3940a023d8e9da459493ca5f93cfcb2",
       "width": 1440,
       "height": 900,
-      "selector": "#ercSummaryContainer .erc-summary-table th",
-      "label": "單位",
+      "selector": "#ercCategorySelect",
+      "label": "待確認類別",
       "rect": {
-        "x": 80.5,
+        "x": 1037,
+        "y": 34,
+        "width": 220,
+        "height": 31,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step4-statistics.png",
+      "step": "4-3",
+      "sha256": "92ffbbe016505af6658eecd26c890764e2cbb0039fc4e4a0fdc54bd7df40c797",
+      "width": 1440,
+      "height": 900,
+      "selector": "#ercSummaryContainer .erc-summary-table th:nth-child(3)",
+      "label": "共計(項)",
+      "rect": {
+        "x": 529.5,
         "y": 437.15625,
-        "width": 56,
+        "width": 90,
         "height": 25.796875,
         "viewportWidth": 1440,
         "viewportHeight": 900
@@ -222,7 +282,7 @@
     {
       "name": "step5-export-controls.png",
       "step": "5-1",
-      "sha256": "2a508ca14b820117f67a5ce0fb7cc4b70b9539127c77aa198519c47b169a6d50",
+      "sha256": "fba42a7ef64d96751832d1a3010b14b0b04c840727b7bc9f6286dd68bb7359e2",
       "width": 1440,
       "height": 900,
       "selector": "#btnDownload",
@@ -250,9 +310,39 @@
       ]
     },
     {
+      "name": "step5-filtered-export.png",
+      "step": "5-2",
+      "sha256": "a74652634e08cd200b02e3da83388116162c0e592a0da34c06530def2169aa1f",
+      "width": 1440,
+      "height": 900,
+      "selector": "#btnDownloadFiltered",
+      "label": "下載篩選處理結果.xlsx",
+      "rect": {
+        "x": 167.5625,
+        "y": 432.1875,
+        "width": 156.671875,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
       "name": "step5-copy-control.png",
       "step": "5-3",
-      "sha256": "80b1b4bfaf31473428496d1d071a1180e7a2baa4982bdbb3140beea9e2c9922d",
+      "sha256": "f5c87c6a56a2e8b72d23fb94169b7cc5c3bf3d319672cd7604725fe15c388c17",
       "width": 1440,
       "height": 900,
       "selector": "#btnCopyPhaseToFire",
@@ -291,8 +381,7 @@
   "siteRuleExported": true,
   "filteredExportOnlyL1": true,
   "pageErrors": 0,
-  "sourceCommit": "1d805044fc21a51d129f4164aff1710cc0a99625",
-  "captureRun": 52107638599,
-  "artifactDigest": "sha256:167892c0ed2b81bbf55f4e820fb5787d2962283bebc9bd4942108db9d829a4ac",
-  "originalReceiptSha256": "aa45981601af9c42844ea8e479577d55651a5ef9d64a552925eb302384937b6f"
+  "sourceCommit": "c065d3014a3f421057704c55546e5c80b8743191",
+  "captureRun": 52122130323,
+  "artifactDigest": "sha256:4b0c226fb3b4dcf652a54195f9c3a970ecdac4d829134987bd4c67bb7a8575fe"
 }

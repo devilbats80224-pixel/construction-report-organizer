@@ -30,7 +30,7 @@ try{
    }));
    assert.equal(proof.title,'施工管制表整理工具－使用教學 SOP');
    assert.equal(proof.captions.length,16);assert.deepEqual(proof.captions.map(t=>Number(t.match(/^圖 (\d+)/)[1])),Array.from({length:16},(_,i)=>i+1));
-   assert.equal(proof.images.length,21);assert.equal(proof.phones.length,11);assert.equal(proof.sheets.length,6);
+   assert.equal(proof.images.length,26);assert.equal(proof.phones.length,14);assert.equal(proof.sheets.length,6);
    assert.ok(proof.images.every(i=>i.visible&&i.fit==='contain'&&!i.link),'original desktop and phone operation illustrations must all appear directly, no tiny-image link');
    assert.ok(proof.scroll<=proof.width+2,'no document horizontal overflow');
    for(const im of proof.phones){assert.ok(Math.abs(im.w/im.h-im.nw/im.nh)<0.015,'phone original aspect');assert.ok(im.w>=Math.min(389,proof.width*.76),'phone image readable inline');if(name!=='desktop')assert.ok(im.top<im.desktopTop,'phone first on actual phone');}
@@ -40,14 +40,14 @@ try{
    if(name==='desktop'){
     await page.emulateMedia({media:'print'});
     const printed=await page.evaluate(()=>({images:[...document.querySelectorAll('figure img')].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height,shown:getComputedStyle(e).display!=='none'};}),sheets:document.querySelectorAll('.synthetic-sheet').length}));
-    assert.equal(printed.images.length,21);assert.ok(printed.images.every(i=>i.shown&&i.w>0&&i.h>0));assert.equal(printed.sheets,6);
+    assert.equal(printed.images.length,26);assert.ok(printed.images.every(i=>i.shown&&i.w>0&&i.h>0));assert.equal(printed.sheets,6);
     const pdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});const raw=pdf.toString('latin1');
     const pages=(raw.match(/\/Type\s*\/Page\b/g)||[]).length,images=(raw.match(/\/Subtype\s*\/Image\b/g)||[]).length;
-    assert.ok(raw.startsWith('%PDF-')&&pages>=6&&images>=21,'actual print must include each operation image and complete pages: '+JSON.stringify({pages,images}));
+    assert.ok(raw.startsWith('%PDF-')&&pages>=6&&images>=26,'actual print must include each operation image and complete pages: '+JSON.stringify({pages,images}));
     console.log('Actual single-source PDF: '+JSON.stringify({pages,images,operationViews:printed.images.length,teachingSheets:printed.sheets,bytes:pdf.length}));
     await page.emulateMedia({media:'screen'});
    }
-   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);await context.close();console.log(name+' historical 16 figures + 11 inline phone views, no gallery, responsive geometry PASS');
+   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);await context.close();console.log(name+' historical 16 figures + 14 inline phone views, no gallery, responsive geometry PASS');
   }finally{await browser.close();}
  }
 }finally{await new Promise(r=>server.close(r));}

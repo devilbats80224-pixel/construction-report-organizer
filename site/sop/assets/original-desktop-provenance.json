@@ -1,13 +1,7 @@
 {
   "originalSourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
   "originalSourcePath": "general-count-v4-app/sop/index.html",
-  "retainedSafeDesktop": {
-    "original-figure-07.png": {
-      "sourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
-      "sourcePath": "general-count-v4-app/sop/assets/66_申請類別下拉展開.png",
-      "sha256": "b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c"
-    }
-  },
+  "retainedSafeDesktop": {},
   "replacedFigures": [
     1,
     2,
@@ -15,6 +9,7 @@
     4,
     5,
     6,
+    7,
     8,
     9,
     10,
@@ -26,5 +21,13 @@
     16
   ],
   "reason": "Original figures contain actual work rows, applicant identifiers, operational counts or company-specific workbook/template; use verified synthetic current operations instead of republishing work records.",
-  "figure1Reason": "Original desktop red frame points to merge panel rather than actual main upload. Preserve the previously corrected exact full-context desktop screenshot to honor the user-required red-box correction."
+  "figure1Reason": "Original desktop red frame points to merge panel rather than actual main upload. Preserve the previously corrected exact full-context desktop screenshot to honor the user-required red-box correction.",
+  "replacedHistoricalDesktop": {
+    "original-figure-07.png": {
+      "sourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
+      "sourcePath": "general-count-v4-app/sop/assets/66_申請類別下拉展開.png",
+      "sha256": "b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c"
+    }
+  },
+  "figure7Reason": "Original historical cropped menu is replaced by exact current synthetic selected-category screen; old source hash preserved in provenance."
 }
