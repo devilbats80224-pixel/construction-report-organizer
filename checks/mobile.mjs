@@ -87,6 +87,7 @@ try{
   assert.equal(await page.evaluate(()=>innerWidth),device.viewport.width);
   if(!desktop)assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile view should not overflow horizontally');
   await image(page,'step1-result.png','#stats','1-2',/筆數:\s*2/,{textOnly:true});
+  await image(page,'step1-result-row.png','#table .tabulator-row [tabulator-field="工程名稱及內容"]','1-3',/教學範例工項 A/,{textOnly:true});
   await activate(page.locator('#btnPendingCheck'));
   await page.waitForFunction(()=>window.table.getRows('active').length>0);
   assert.ok(await page.evaluate(()=>window.table.getRows('active').length)<=2);
@@ -103,12 +104,13 @@ try{
   await activate(page.locator('#btnReviewPendingOverrides'));
   await page.locator('#ercSiteBatchTbody tr').first().waitFor({state:'visible'});
   assert.match(await page.locator('#ercSiteBatchTbody').innerText(),/教學範例工項/);
+  await image(page,'step3-site-row.png','#ercSiteBatchTbody tr td:nth-child(2)','3-2',/P[34]/);
   const confirm=page.locator('#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]');
   await page.locator('#ercBatchOverrideReasonType').selectOption('location');
-  await image(page,'step3-site-batch.png','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]','3-2',/^確認並記憶$/);
+  await image(page,'step3-site-batch.png','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]','3-3',/^確認並記憶$/);
   await activate(confirm);await page.locator('#ercSiteBatchModal').waitFor({state:'hidden'});
   await page.waitForFunction(()=>window.ercPendingSiteEdits?.size===0);
-  await image(page,'step3-site-export.png','#btnExportOverrides','3-3',/匯出 Site 覆寫規則/);
+  await image(page,'step3-site-export.png','#btnExportOverrides','3-4',/匯出 Site 覆寫規則/);
   const [ruleDownload]=await Promise.all([page.waitForEvent('download'),activate(page.locator('#btnExportOverrides'))]);
   const ruleText=readFileSync(await ruleDownload.path(),'utf8');assert.ok(JSON.parse(ruleText));assert.match(ruleText,/P[34]/);await ruleDownload.delete();
   const siteDetails=page.locator('#ercCatSummary');if(!await siteDetails.evaluate(e=>e.open))await activate(siteDetails.locator('summary'));
@@ -122,13 +124,13 @@ try{
   if(desktop)await page.mouse.click(2,2);else await page.touchscreen.tap(2,2);await menu.waitFor({state:'hidden'});
   await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th','4-3',/單位/);
   await image(page,'step5-export-controls.png','#btnDownload','5-1',/^下載處理結果.xlsx$/);
-  const p2=page.locator('button.erc-site-filter-btn[data-site="P2"]');await activate(p2);await page.waitForFunction(()=>window.table.getRows('active').length===1);
+  const subset=page.locator('button.erc-risk-filter-btn[data-risk="fac_l1"]');await activate(subset);await page.waitForFunction(()=>window.table.getRows('active').length===1);
   await image(page,'step5-filtered-export.png','#btnDownloadFiltered','5-2',/^下載篩選處理結果.xlsx$/);
   const [filteredDownload]=await Promise.all([page.waitForEvent('download'),activate(page.locator('#btnDownloadFiltered'))]);
   const filtered=readFileSync(await filteredDownload.path());
   const filterProof=await page.evaluate(async data=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(new Uint8Array(data));let a=false,b=false;for(const ws of wb.worksheets)ws.eachRow(row=>row.eachCell(c=>{const v=c.value;const t=typeof v==='string'?v:(v&&Array.isArray(v.richText)?v.richText.map(x=>x.text??'').join(''):(v&&typeof v.text==='string'?v.text:''));a||=t.includes('教學範例工項 A');b||=t.includes('教學範例工項 B');}));return {a,b};},Array.from(filtered));
-  assert.deepEqual(filterProof,{a:false,b:true},'filtered export must contain only actual selected P2 work title');await filteredDownload.delete();
-  await activate(p2);await page.waitForFunction(()=>window.table.getRows('active').length===2);
+  assert.deepEqual(filterProof,{a:true,b:false},'filtered export must contain only actual selected L1 work title');await filteredDownload.delete();
+  await activate(subset);await page.waitForFunction(()=>window.table.getRows('active').length===2);
   await image(page,'step5-copy-control.png','#btnCopyPhaseToFire','5-3',/複製 ISEP~消防中斷欄位/);
   const [download]=await Promise.all([page.waitForEvent('download'),activate(page.locator('#btnDownload'))]);
   const b=readFileSync(await download.path());assert.ok(b.length>500&&b.length<2_000_000);
@@ -149,6 +151,6 @@ try{
   await importSynthetic(offlinePage); await offline.setOffline(true);
   await activate(offlinePage.locator('#btnPendingCheck')); await offlinePage.waitForFunction(()=>window.table.getRows('active').length>0);
   assert.deepEqual(errors,[]);await offline.close();
-  if(captureDir)writeFileSync(resolve(captureDir,desktop?'capture.json':'mobile-capture.json'),JSON.stringify({schema:'construction-exact-action-capture-v2',device:desktop?'Desktop Chromium':'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:device.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,rawRows:2,parsedRows:2,visibleRows:2,exportedBothTitles:true,isolatedCopyBothTitles:true,offlineMode:'loaded and imported exact single HTML then context offline filter',offlineFileOpenProof:false,siteRuleConfirmed:true,siteRuleExported:true,filteredExportOnlyP2:true,pageErrors:0},null,2)+'\n');
+  if(captureDir)writeFileSync(resolve(captureDir,desktop?'capture.json':'mobile-capture.json'),JSON.stringify({schema:'construction-exact-action-capture-v2',device:desktop?'Desktop Chromium':'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:device.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,rawRows:2,parsedRows:2,visibleRows:2,exportedBothTitles:true,isolatedCopyBothTitles:true,offlineMode:'loaded and imported exact single HTML then context offline filter',offlineFileOpenProof:false,siteRuleConfirmed:true,siteRuleExported:true,filteredExportOnlyL1:true,pageErrors:0},null,2)+'\n');
   console.log('Actual '+(desktop?'desktop Chromium':'iPhone WebKit')+' synthetic import, exact actions, edit, Site confirmation/export and copy regression PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
