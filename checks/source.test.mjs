@@ -11,7 +11,8 @@ import {exactRedFrame} from './png-red-proof.mjs';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const read=p=>fs.readFileSync(path.join(site,p));
 const app=read('index.html').toString();
-const sop=read('sop/index.html').toString();
+const fullSop=read('sop/index.html').toString();
+const appendix=fullSop.match(/    <section id="sop-intent-appendix"[\s\S]*?<\/section>\n/)?.[0];assert.ok(appendix);const sop=fullSop.replace(appendix,'');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const receipt=()=>JSON.parse(read('sop/assets/capture.json'));
 // Existing daily workflow screenshots never open either of the two settings
@@ -84,7 +85,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.match(restore,/if\(location\.protocol!=='file:'\)return;/);
 
  const screenshots=[];
- const desktopUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step3-site-rules.png", "step3-site-export.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
+ const desktopUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step2-edit.png", "step3-site-rules.png", "step3-site-export.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
  const mobileUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step2-edit.png", "step3-site-rules.png", "step3-site-export.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step4-statistics-level.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
  for(const [device,prefix,receiptFile,used] of [['desktop','','capture.json',desktopUsed],['mobile','mobile-','mobile-capture.json',mobileUsed]]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
@@ -108,7 +109,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.equal(provenance.replacedHistoricalDesktop['original-figure-07.png'].sha256,'b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c');
  assert.deepEqual(provenance.replacedFigures,Array.from({length:16},(_,i)=>i+1));
  const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(imageRefs.sort(),screenshots.sort());
- assert.deepEqual(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).sort(),screenshots.sort());
+ const extras=[...appendix.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).sort(),[...screenshots,...extras].sort());
 });
 
 test('original historical SOP title, every nonfigure instruction, entire original CSS, and sixteen figure order are preserved; only phone views and safe teaching replacements added',()=>{
@@ -125,4 +126,12 @@ test('original historical SOP title, every nonfigure instruction, entire origina
  assert.equal((sop.match(/class="phone-example"/g)||[]).length,14);
  assert.equal((sop.match(/class="synthetic-sheet"/g)||[]).length,6);assert.doesNotMatch(sop,/教學工程師|教學人員|教學範例工項|合成教學資料/);
  assert.doesNotMatch(sop,/id="appendix-controls"|A-\d\d|sop-original|figure-extra/,'original workflow only, no extra control gallery or external image links');
+});
+
+test('optional workflows use exact public four-row capture and preserve original body/order',()=>{
+ const r=JSON.parse(fs.readFileSync(new URL('./sop-intent-receipt.json',import.meta.url),'utf8'));assert.equal(r.sourceCommit,'4d3a0081b9fba2ef29fe0e04e777a5ddd6d103fd');assert.equal(r.captureRun,52143450576);
+ const refs=[...appendix.matchAll(/src="assets\/([^"]+)"/g)].map(x=>x[1]),expected=[];
+ for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,sha(read('index.html')));assert.equal(v.rawRows,4);assert.equal(v.parsedRows,4);assert.equal(v.publicSubsetOnly,true);assert.equal(v.privateFieldsBlank,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,4);for(const i of v.images){expected.push(i.name);const b=read('sop/assets/'+i.name);assert.equal(sha(b),i.sha256);assert.equal(i.geometryVerified,true);assert.deepEqual(exactRedFrame(b,i.rect,i.clip),[true,true,true,true]);}}
+ assert.deepEqual(refs.sort(),expected.sort());assert.equal(new Set(refs).size,8);for(const x of ['尚未合併','套用欄位順序到畫面','清除自訂對應','未套用或變更規則'])assert.ok(appendix.includes(x));
+ assert.ok(fullSop.indexOf('id="daily"')<fullSop.indexOf('id="sop-intent-appendix"'));
 });

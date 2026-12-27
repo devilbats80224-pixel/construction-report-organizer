@@ -1,0 +1,328 @@
+{
+  "sourceCommit": "4d3a0081b9fba2ef29fe0e04e777a5ddd6d103fd",
+  "captureRun": 52143450576,
+  "artifactId": 17989692829,
+  "artifactDigest": "sha256:166b8f0ff070837c71a189ffaf063709a7e1372f9cd98d76e1d3fe1b1a9e871d",
+  "devices": {
+    "desktop": {
+      "schema": "construction-public-source-template-v1",
+      "appSha256": "16080f642da3db4c81c9aab0dd3c1d951b9efd47f63d98d15e1a522996e1342b",
+      "sourceTemplateSha256": "008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6",
+      "sourceSheet": "處理結果",
+      "sourceRows": [
+        {
+          "sourceRow": 4,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        },
+        {
+          "sourceRow": 17,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        },
+        {
+          "sourceRow": 18,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        },
+        {
+          "sourceRow": 57,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        }
+      ],
+      "rawRows": 4,
+      "parsedRows": 4,
+      "syntheticRows": false,
+      "publicSubsetOnly": true,
+      "privateFieldsBlank": true,
+      "externalRequestsAllowed": false,
+      "images": [
+        {
+          "name": "optional-merge.png",
+          "step": "A-1",
+          "sha256": "427b675ee0c106f56c9d9b83e330185fbef6f17789a8992425be8fe4c3b9367f",
+          "width": 1440,
+          "height": 900,
+          "selector": ".erc-merge-panel",
+          "label": "合併新報表 .xlsx\n尚未合併\n新增工項 (0)\n取消工項 (0)",
+          "rect": {
+            "x": 12,
+            "y": 137,
+            "width": 1416,
+            "height": 104,
+            "viewportWidth": 1440,
+            "viewportHeight": 900
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "optional-order.png",
+          "step": "A-2",
+          "sha256": "f3534d3ae8fe40fd9c2aa9e3ea11f4d5b74cdfeeb646fa5d5cb4c1d9526c36f5",
+          "width": 1440,
+          "height": 900,
+          "selector": ".order-bar",
+          "label": "編碼\nISEP負責工程師\nSite\n高風險作業\n工程名稱及內容\n課別\n工程申請人\n電話\n施工廠商\n出工人數\n施工位置\n危險性作業施工許可\n簽到時間\n簽退時間\n實際巡檢人員\n日期\n消防中斷/火警隔離\n施工照片\n科管日報\n紅藍警章照片\n管路拆除紅藍警章照片\n施工安全PE檢查\n作業環境施工\n夜間施工\nERC 4G CCTV\nFAC 4G CCTV\n備註(巡檢缺失)\n夜間施工照片\n現場巡檢照片\n高風險工程師是否到達現場\n廠商簽到\n廠商簽退\n取消施工時間\n工程單位主管是否知會\n廠商有無人員進場\n上移\n下移\n套用欄位順序到畫面",
+          "rect": {
+            "x": 25,
+            "y": 295,
+            "width": 1390,
+            "height": 36,
+            "viewportWidth": 1440,
+            "viewportHeight": 900
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "optional-mapping.png",
+          "step": "A-3",
+          "sha256": "ff3f2956c2a2f8c0427608e95c3b666ed239beab1b3420fd0a6cf3dfa7125500",
+          "width": 1440,
+          "height": 900,
+          "selector": ".erc-colmap-actions",
+          "label": "套用欄位對應\n清除自訂對應",
+          "rect": {
+            "x": 25,
+            "y": 434,
+            "width": 1390,
+            "height": 32,
+            "viewportWidth": 1440,
+            "viewportHeight": 900
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "optional-sorts.png",
+          "step": "A-4",
+          "sha256": "b08d7b265f30d7890c087cdfd77a58ecb126f5a37fed96c424f4b4610488a69d",
+          "width": 1440,
+          "height": 900,
+          "selector": "section.actions:has(#btnSortEquipHR)",
+          "label": "套用變更\n還原自動判斷（全部）\n高風險作業排序\n高風險Site排序\n一般作業Site排序\nGMS加填\n設定Site判別規則\n設定許可類別規則\n複製 ISEP~消防中斷欄位\n復原 (Ctrl+Z)",
+          "rect": {
+            "x": 12,
+            "y": 418.6875,
+            "width": 1416,
+            "height": 62,
+            "viewportWidth": 1440,
+            "viewportHeight": 900
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "mobile": {
+      "schema": "construction-public-source-template-v1",
+      "appSha256": "16080f642da3db4c81c9aab0dd3c1d951b9efd47f63d98d15e1a522996e1342b",
+      "sourceTemplateSha256": "008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6",
+      "sourceSheet": "處理結果",
+      "sourceRows": [
+        {
+          "sourceRow": 4,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        },
+        {
+          "sourceRow": 17,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        },
+        {
+          "sourceRow": 18,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        },
+        {
+          "sourceRow": 57,
+          "site": "P1",
+          "risk": "L1",
+          "category": "1.一般作業"
+        }
+      ],
+      "rawRows": 4,
+      "parsedRows": 4,
+      "syntheticRows": false,
+      "publicSubsetOnly": true,
+      "privateFieldsBlank": true,
+      "externalRequestsAllowed": false,
+      "images": [
+        {
+          "name": "mobile-optional-merge.png",
+          "step": "A-1",
+          "sha256": "09a96b97e1f8c765fea8fd601cdfd4fbfb038eec4a58faeca1f20a7b33e8fc3e",
+          "width": 390,
+          "height": 664,
+          "selector": ".erc-merge-panel",
+          "label": "合併新報表 .xlsx\n尚未合併\n新增工項 (0)\n取消工項 (0)",
+          "rect": {
+            "x": 8,
+            "y": 210,
+            "width": 374,
+            "height": 143,
+            "viewportWidth": 390,
+            "viewportHeight": 664
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 664
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "mobile-optional-order.png",
+          "step": "A-2",
+          "sha256": "48839e20c30d67a8a3af33fc8678838f37f8ce4127cfd84d924614bde12a5855",
+          "width": 390,
+          "height": 664,
+          "selector": ".order-bar",
+          "label": "上移\n下移\n套用欄位順序到畫面",
+          "rect": {
+            "x": 17,
+            "y": 239,
+            "width": 356,
+            "height": 86,
+            "viewportWidth": 390,
+            "viewportHeight": 664
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 664
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "mobile-optional-mapping.png",
+          "step": "A-3",
+          "sha256": "5d1cf1db79770bf1bcc715e36c4c2ddfbe9db75614053b6b5000c81b6380ef77",
+          "width": 390,
+          "height": 664,
+          "selector": ".erc-colmap-actions",
+          "label": "套用欄位對應\n清除自訂對應",
+          "rect": {
+            "x": 17,
+            "y": 264,
+            "width": 356,
+            "height": 35,
+            "viewportWidth": 390,
+            "viewportHeight": 664
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 664
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "mobile-optional-sorts.png",
+          "step": "A-4",
+          "sha256": "151ecc63150b004af1905413202fcca5cdcd45ff6eddce19195ba5f20ec5a6a4",
+          "width": 390,
+          "height": 664,
+          "selector": "section.actions:has(#btnSortEquipHR)",
+          "label": "套用變更\n還原自動判斷（全部）\n高風險作業排序\n高風險Site排序\n一般作業Site排序\nGMS加填\n設定Site判別規則\n設定許可類別規則\n複製 ISEP~消防中斷欄位\n復原 (Ctrl+Z)",
+          "rect": {
+            "x": 8,
+            "y": 158.5625,
+            "width": 374,
+            "height": 245,
+            "viewportWidth": 390,
+            "viewportHeight": 664
+          },
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 664
+          },
+          "geometryVerified": true,
+          "redFrame": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  }
+}
