@@ -36,7 +36,9 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
   const hit=document.elementFromPoint(Math.max(1,Math.min(w-1,r.x+r.width/2)),Math.max(1,Math.min(h-1,r.y+r.height/2)));
   if(hit!==e&&!e.contains(hit))throw Error('exact target obscured: '+n);
   const overlay=document.createElement('div');overlay.id='sop-exact-action-overlay';overlay.setAttribute('aria-hidden','true');Object.assign(overlay.style,{position:'fixed',left:(r.x-3)+'px',top:(r.y-3)+'px',width:(r.width+6)+'px',height:(r.height+6)+'px',boxSizing:'border-box',border:'3px solid #d40000',borderRadius:'3px',pointerEvents:'none',zIndex:2147483647});
-  const badge=document.createElement('div');badge.id='sop-exact-action-badge';badge.textContent=n;badge.setAttribute('aria-hidden','true');const badgeY=Math.max(4,r.top>=34?r.top-32:Math.min(h-35,r.bottom+7));Object.assign(badge.style,{position:'fixed',left:Math.max(4,Math.min(w-45,r.left))+'px',top:badgeY+'px',padding:'3px 7px',background:'#d40000',color:'#fff',borderRadius:'4px',font:'bold 16px sans-serif',pointerEvents:'none',zIndex:2147483647});document.body.append(overlay,badge);
+  // Single control per image: step number belongs to the guide caption, not over a live adjacent control.
+  // The existing four-edge pixel proof below remains mandatory.
+  document.body.append(overlay);
   const width=desktop&&!fullContext?Math.min(w,Math.max(480,Math.ceil(r.width+160))):w;
   const height=desktop&&!fullContext?Math.min(h,Math.max(240,Math.ceil(r.height+170))):h;
   const x=desktop?Math.floor(Math.max(0,Math.min(w-width,r.x+r.width/2-width/2))):0;
@@ -136,7 +138,8 @@ try{
   assert.equal(await category.evaluate(e=>e.selectedOptions[0].textContent.trim()),available[0].label);
   await image(page,'step4-permit-menu.png','#ercCategorySelect','4-2',/\S/);
   await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===2);
-  await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th','4-3',/單位/);
+  await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th:nth-child(3)','4-3',/共計/);
+  await image(page,'step4-statistics-level.png','#ercSummaryContainer .erc-summary-table th:nth-child(4)','4-4',/共計/);
   await image(page,'step5-export-controls.png','#btnDownload','5-1',/^下載處理結果.xlsx$/);
   const subset=page.locator('button.erc-risk-filter-btn[data-risk="fac_l1"]');await activate(subset);await page.waitForFunction(()=>window.table.getRows('active').length===1);
   await image(page,'step5-filtered-export.png','#btnDownloadFiltered','5-2',/^下載篩選處理結果.xlsx$/);
