@@ -59,7 +59,7 @@ const exactActions=[
  ['step3-site-batch.png','3-3','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]',/^確認並記憶$/],
  ['step3-site-export.png','3-4','#btnExportOverrides',/匯出 Site 覆寫規則/],
  ['step4-site-summary.png','4-1','#ercCatSummary summary',/Site 統計/],
- ['step4-permit-menu.png','4-2','.permit-menu:not(.hide) .opt',/\S/],
+ ['step4-permit-menu.png','4-2','#ercCategorySelect',/全部/],
  ['step4-statistics.png','4-3','#ercSummaryContainer .erc-summary-table th',/單位/],
  ['step5-export-controls.png','5-1','#btnDownload',/^下載處理結果.xlsx$/],
  ['step5-filtered-export.png','5-2','#btnDownloadFiltered',/^下載篩選處理結果.xlsx$/],
@@ -114,4 +114,18 @@ test('restore authored six-step workflow and complete original sixteen figure pu
  assert.match(sop,/確認畫面已載入資料列與欄位數。/);
  assert.match(sop,/先看是否有明顯異常（例如筆數明顯不對）。/);
  assert.match(sop,/data-layout="authored-workflow"/);
+ // Canonical original LYWU 705866f6:general-count-v4-app/sop/index.html.
+ // Step 2–6, rules and daily checklist: same authored HTML excluding images
+ // and inter-tag whitespace; no private original screenshot data is copied.
+ const preserved=steps.slice(1).map(m=>m[1]).concat([...sop.matchAll(/<section id="(?:logic|daily)" class="panel">([\s\S]*?)<\/section>/g)].map(m=>m[1]));
+ const digests=preserved.map(x=>sha(x.replace(/<figure(?:\s+[^>]*)?>[\s\S]*?<\/figure>/g,'').replace(/>[\s]+</g,'><').trim()));
+ assert.deepEqual(digests,[
+ '0ddabe845d5988baee82e335fcc4f554b93d16f1d8afdeeddd9e7e6e7e30753f',
+ 'b7d1db9b678b8309089dbbb7ae4b13b37e532b34d667aa142c623fe284099022',
+ '376f8c8a40bb9074f37b1f26600c494ec9cca8292d033a6b82ce1800535901ee',
+ 'e131a793e966854be1eeb8d7e2fe885c49fc97b4fb719b64b60411c50b88fb49',
+ '8e0d2662fb08c028f406dcd3eb3e200837881393812f9a701d3c5ff36758ab6d',
+ 'f1ec08076e10487f96ddbce110bd2a902339e0e388a2a1f66c666c813ad8fedd',
+ '5182a6e0bc7c0d1246d18948b35da88f9cfd095f1cd24e13fcb9f0b053069913']);
+
 });

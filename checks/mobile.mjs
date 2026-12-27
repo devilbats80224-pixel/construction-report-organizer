@@ -119,11 +119,20 @@ try{
   await image(page,'step4-site-summary.png','#ercCatSummary summary','4-1',/Site 統計/);
   if(await siteDetails.evaluate(e=>e.open))await activate(siteDetails.locator('summary'));
   await activate(page.locator('#table .tabulator-row .permit-btn').first());
-  await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});await image(page,'step4-permit-menu.png','.permit-menu:not(.hide) .opt','4-2',/\S/);
+  await page.locator('.permit-menu:not(.hide)').waitFor({state:'visible'});
   // iPhone outside touch must dismiss the fixed permit menu before any later action.
   const menu=page.locator('.permit-menu:not(.hide)');const mb=await menu.boundingBox();
   assert.ok(mb&&mb.x>2&&mb.y>2,'outside tap point must not intersect the menu');
   if(desktop)await page.mouse.click(2,2);else await page.touchscreen.tap(2,2);await menu.waitFor({state:'hidden'});
+  // The authored Step 4 means the TOP category filter, not an editable permit cell.
+  const category=page.locator('#ercCategorySelect');
+  await category.scrollIntoViewIfNeeded();
+  const available=await category.locator('option').evaluateAll(nodes=>nodes.map(e=>({value:e.value,label:e.textContent.trim()})).filter(x=>x.value));
+  assert.ok(available.length,'actual parsed report must populate category filter');
+  await category.selectOption(available[0].value);
+  await page.waitForFunction(()=>window.table.getRows('active').length>0&&window.table.getRows('active').length<=2);
+  await image(page,'step4-permit-menu.png','#ercCategorySelect','4-2',/全部/);
+  await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===2);
   await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th','4-3',/單位/);
   await image(page,'step5-export-controls.png','#btnDownload','5-1',/^下載處理結果.xlsx$/);
   const subset=page.locator('button.erc-risk-filter-btn[data-risk="fac_l1"]');await activate(subset);await page.waitForFunction(()=>window.table.getRows('active').length===1);
