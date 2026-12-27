@@ -29,6 +29,7 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  if(!captureDir||(process.env.SOP_CAPTURE_ONLY&&process.env.SOP_CAPTURE_ONLY!==name))return;
  const mark=page.locator(selector).first();
  await mark.scrollIntoViewIfNeeded({timeout:3500});
+ if(process.env.SOP_PUBLIC_TEMPLATE==='1'){await mark.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));}
  const proof=await mark.evaluate((e,{n,textOnly,desktop,fullContext})=>{
   const element=e.getBoundingClientRect(),w=innerWidth,h=innerHeight;
   let r=element;if(textOnly){const range=document.createRange(),node=[...e.childNodes].find(x=>x.nodeType===Node.TEXT_NODE&&x.textContent.trim());range.selectNodeContents(node??e);r=range.getBoundingClientRect();}
