@@ -1,213 +1,478 @@
 {
-  "schema": "construction-standalone-sop-synthetic-capture-v1",
-  "legacySourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
-  "appSha256": "08bc8397f2a5b63c5b547493de67b335870431090d5e4267028043bdddb54b13",
+  "schema": "construction-exact-action-capture-v2",
+  "device": "Desktop Chromium",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "appSha256": "260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08",
   "syntheticOnly": true,
   "externalRequestsAllowed": false,
   "images": [
     {
-      "filename": "step1-upload.png",
-      "sha256": "794395d2fba4ae6cdbac13ecf2ed343f3fa45c7d8b66a06345c3ac16d8a35cd5",
-      "width": 1440,
-      "height": 340,
-      "selector": "#file",
-      "sourceCaptureSha256": "794395d2fba4ae6cdbac13ecf2ed343f3fa45c7d8b66a06345c3ac16d8a35cd5",
-      "crop": null,
-      "outlineBounds": [
-        16,
-        82,
-        257,
-        120
-      ],
+      "name": "step1-upload.png",
+      "step": "1-1",
+      "sha256": "ee53d0310ccc7d8be70d27911089f31fd1d300f414599803a0592c5aad7963cf",
+      "width": 480,
+      "height": 240,
+      "selector": "label.uploader:has(#file) span",
+      "label": "拖曳或選擇 .xlsx 檔（上限 200MB）",
       "rect": {
         "x": 25,
         "y": 91,
         "width": 224.03125,
-        "height": 21
+        "height": 21,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
       },
-      "excludedRect": {
-        "x": 36,
-        "y": 157,
-        "width": 101.890625,
-        "height": 21
-      }
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
     },
     {
-      "filename": "step1-result.png",
-      "sha256": "e6d2f65b02f05817f23b3e92f45cf527059730df84e6ff2987b59edadb99dcab",
-      "width": 1440,
-      "height": 395,
-      "selector": "#table .tabulator-header + visible .tabulator-row",
-      "sourceCaptureSha256": "b27f4c00b7344266cb9c334673ee01327855cf47a78feea10e792039106c9359",
-      "crop": [
-        0,
-        175,
-        1440,
-        570
-      ],
-      "outlineBounds": [
-        23,
-        35,
-        1416,
-        362
-      ],
+      "name": "step1-result.png",
+      "step": "1-2",
+      "sha256": "775308209c401d6247a0a6b7f3179a51857a13d7db2e0a058b34b94f51e9d51e",
+      "width": 480,
+      "height": 240,
+      "selector": "#stats",
+      "label": "筆數: 2　欄位: 35　|　灰底偵測: 0 格",
       "rect": {
-        "x": 27,
-        "y": 39.1875,
-        "width": 1386,
-        "height": 320
+        "x": 25,
+        "y": 441.1875,
+        "width": 230.015625,
+        "height": 16,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
       },
-      "titleRects": [
-        {
-          "x": 424,
-          "y": 237.4375,
-          "width": 347,
-          "height": 17.5
-        },
-        {
-          "x": 424,
-          "y": 312.4375,
-          "width": 347,
-          "height": 17.5
-        }
-      ],
-      "rawRows": 2,
-      "parsedRows": 2,
-      "visibleRows": 2,
-      "statsColumns": 35
+      "clip": {
+        "x": 0,
+        "y": 329,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
     },
     {
-      "filename": "step2-pending.png",
-      "sha256": "79b125cefe18411fbaeaf849c58635e8a824584333243ea5ff8f740d809ca1d9",
-      "width": 1440,
-      "height": 578,
+      "name": "step1-result-row.png",
+      "step": "1-3",
+      "sha256": "d1551e684d567a8f5a0ae133d57af3f1e80a2ff50edb3023d2a61dadaa580e31",
+      "width": 480,
+      "height": 240,
+      "selector": "#table .tabulator-row:nth-child(2) [tabulator-field=\"Site\"]",
+      "label": "P2\nAuto中",
+      "rect": {
+        "x": 183,
+        "y": 428.1875,
+        "width": 180,
+        "height": 45,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 33,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step2-pending.png",
+      "step": "2-1",
+      "sha256": "bf5f71018fb5e1d10c7cdf14d3188fb5918d9aa173ac4132e65bb3e8db285bee",
+      "width": 480,
+      "height": 240,
       "selector": "#btnPendingCheck",
-      "sourceCaptureSha256": "322d5c702d2fd3f89ed6edcb0ffd52315b536eb17c30d4b672c2bdb277111013",
-      "crop": [
-        0,
-        72,
-        1440,
-        650
-      ],
-      "outlineBounds": [
-        1064,
-        72,
-        1141,
-        120
-      ],
+      "label": "待檢查",
       "rect": {
-        "x": 1069.703125,
-        "y": 78,
-        "width": 66,
-        "height": 37
+        "x": 1064.109375,
+        "y": 384,
+        "width": 65,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
       },
-      "headerBottom": -6,
-      "active": 1
-    },
-    {
-      "filename": "step3-site-batch.png",
-      "sha256": "67f2566a93226eccd47c260b638f59810dff66b7a54c840b361cbf81a3225665",
-      "width": 1100,
-      "height": 276,
-      "selector": "#ercSiteBatchModal > div",
-      "sourceCaptureSha256": "67f2566a93226eccd47c260b638f59810dff66b7a54c840b361cbf81a3225665",
-      "crop": null,
-      "outlineBounds": [
-        0,
-        0,
-        1099,
-        275
+      "clip": {
+        "x": 856,
+        "y": 282,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
       ]
     },
     {
-      "filename": "step3-site-rules.png",
-      "sha256": "4013f3dbf1008b4bc8e9558e5acba5fef3ddd82f2fe9992f5f2480bcf03ee328",
-      "width": 1390,
-      "height": 34,
-      "selector": ".ruleio",
-      "sourceCaptureSha256": "4013f3dbf1008b4bc8e9558e5acba5fef3ddd82f2fe9992f5f2480bcf03ee328",
-      "crop": null,
-      "outlineBounds": [
-        0,
-        0,
-        1389,
-        32
+      "name": "step2-edit.png",
+      "step": "2-2",
+      "sha256": "6fff3d27f6b361384c7025c757ea98d84df00000ba63159ad23c807f7657d8eb",
+      "width": 480,
+      "height": 241,
+      "selector": "#erc-overlay-editor",
+      "label": "P3",
+      "rect": {
+        "x": 183,
+        "y": 755.1875,
+        "width": 180,
+        "height": 71,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 33,
+        "y": 659,
+        "width": 480,
+        "height": 241
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
       ]
     },
     {
-      "filename": "step4-site-summary.png",
-      "sha256": "1be922c6c64b096611e718899998d82800efd90a9650c3048c7bf0e8cf787da0",
-      "width": 280,
-      "height": 160,
-      "selector": "#ercCatSummary",
-      "sourceCaptureSha256": "1be922c6c64b096611e718899998d82800efd90a9650c3048c7bf0e8cf787da0",
-      "crop": null,
-      "outlineBounds": [
-        0,
-        0,
-        279,
-        159
+      "name": "step3-site-rules.png",
+      "step": "3-1",
+      "sha256": "4040c667135d86fe99635662b9853bd22b3f856a4767ab68a047a634bd9690c0",
+      "width": 480,
+      "height": 240,
+      "selector": "#btnReviewPendingOverrides",
+      "label": "批次確認Site",
+      "rect": {
+        "x": 674.59375,
+        "y": 434.1875,
+        "width": 96.96875,
+        "height": 32,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 483,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
       ]
     },
     {
-      "filename": "step4-permit-menu.png",
-      "sha256": "683ba00dcd2b43df63fcf591d74971ac1af39b0b26a2433123f91a2c5ae02c71",
-      "width": 320,
-      "height": 301,
-      "selector": ".permit-menu:not(.hide)",
-      "sourceCaptureSha256": "683ba00dcd2b43df63fcf591d74971ac1af39b0b26a2433123f91a2c5ae02c71",
-      "crop": null,
-      "outlineBounds": [
-        0,
-        1,
-        319,
-        300
+      "name": "step3-site-row.png",
+      "step": "3-2",
+      "sha256": "f2ad0e171c23960170f77b9cb4e4a68e271364934a1072830a7892c7bbe093d7",
+      "width": 480,
+      "height": 240,
+      "selector": "#ercSiteBatchTbody tr td:nth-child(2)",
+      "label": "→ P3",
+      "rect": {
+        "x": 247,
+        "y": 460.75,
+        "width": 120,
+        "height": 52,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 67,
+        "y": 366,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
       ]
     },
     {
-      "filename": "step4-statistics.png",
-      "sha256": "88e0c7513671a8f237e421045f33eec0b099b5c3f9315262a75878daeb8d0951",
-      "width": 860,
-      "height": 817,
-      "selector": "#ercSummaryContainer .erc-summary-table",
-      "sourceCaptureSha256": "88e0c7513671a8f237e421045f33eec0b099b5c3f9315262a75878daeb8d0951",
-      "crop": null,
-      "outlineBounds": [
-        0,
-        1,
-        859,
-        815
+      "name": "step3-site-batch.png",
+      "step": "3-3",
+      "sha256": "3dd7734978d3927529da478fa111e8022d22ed50394a90b8a41b8aed399aa9dd",
+      "width": 480,
+      "height": 240,
+      "selector": "#ercSiteBatchModal button[onclick=\"ercConfirmSelectedPending()\"]",
+      "label": "確認並記憶",
+      "rect": {
+        "x": 1159,
+        "y": 539.25,
+        "width": 95,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 960,
+        "y": 437,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
       ]
     },
     {
-      "filename": "step5-export-controls.png",
-      "sha256": "e96da6681e2df2dbdfb745d147b9af8774dee2a9f9e833a5346eaee59d040d52",
-      "width": 1440,
-      "height": 230,
-      "selector": "#btnCopyPhaseToFire,#btnDownload,#btnDownloadFiltered",
-      "sourceCaptureSha256": "63f32b594e638ee36d249e3e5b711a03e1ecf7970d9fec5842cc66643ffd2117",
-      "crop": [
-        0,
-        95,
-        1440,
-        325
-      ],
-      "outlineBounds": [
-        19,
-        25,
-        1216,
-        207
+      "name": "step3-site-export.png",
+      "step": "3-4",
+      "sha256": "c878a854110f3bbecb1dd94d18a9ecb17b962980cc58cc6dd5524d5dc41dd494",
+      "width": 480,
+      "height": 240,
+      "selector": "#btnExportOverrides",
+      "label": "匯出 Site 覆寫規則(JSON)",
+      "rect": {
+        "x": 383.796875,
+        "y": 434.1875,
+        "width": 174.796875,
+        "height": 32,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 231,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step4-site-summary.png",
+      "step": "4-1",
+      "sha256": "b70ee5d36f8e564e11097e4b51201df63c4e0da56afb0d5759fde206f0f4bf33",
+      "width": 480,
+      "height": 240,
+      "selector": "#ercCatSummary summary",
+      "label": "Site 統計\n全部",
+      "rect": {
+        "x": 514,
+        "y": 13,
+        "width": 278,
+        "height": 31,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 413,
+        "y": 0,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step4-permit-menu.png",
+      "step": "4-2",
+      "sha256": "44567cfa80fdcf7129386e3e27733d51fb7b8d610780fee38b5a37a698ba1058",
+      "width": 480,
+      "height": 240,
+      "selector": ".permit-menu:not(.hide) .opt",
+      "label": "1.一般作業",
+      "rect": {
+        "x": 684,
+        "y": 170.6875,
+        "width": 306,
+        "height": 35.5,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 597,
+        "y": 68,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step4-statistics.png",
+      "step": "4-3",
+      "sha256": "41d3f9cd37839c6932d04aae85fa983bd09ba577b36395ebca799dd86310c540",
+      "width": 480,
+      "height": 240,
+      "selector": "#ercSummaryContainer .erc-summary-table th",
+      "label": "單位",
+      "rect": {
+        "x": 80.5,
+        "y": 437.15625,
+        "width": 56,
+        "height": 25.796875,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step5-export-controls.png",
+      "step": "5-1",
+      "sha256": "4c1f29bbafba10f7710657a66f7410b14a6c7a3ac5ab62df459ed947a3e88864",
+      "width": 480,
+      "height": 240,
+      "selector": "#btnDownload",
+      "label": "下載處理結果.xlsx",
+      "rect": {
+        "x": 25,
+        "y": 432.1875,
+        "width": 130.671875,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step5-filtered-export.png",
+      "step": "5-2",
+      "sha256": "ebad0e29bb000770a3b9fb214f3fdc56290f7a5c679e2f63316f61efc9b88b8e",
+      "width": 480,
+      "height": 240,
+      "selector": "#btnDownloadFiltered",
+      "label": "下載篩選處理結果.xlsx",
+      "rect": {
+        "x": 167.5625,
+        "y": 432.1875,
+        "width": 156.671875,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 5,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "step5-copy-control.png",
+      "step": "5-3",
+      "sha256": "844cd92ad65f8f8d01d6e8ce30ba7ee39bf96c317a6e9dd5ef4f50c25e822611",
+      "width": 480,
+      "height": 240,
+      "selector": "#btnCopyPhaseToFire",
+      "label": "複製 ISEP~消防中斷欄位",
+      "rect": {
+        "x": 1020.265625,
+        "y": 432.1875,
+        "width": 171.859375,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 866,
+        "y": 330,
+        "width": 480,
+        "height": 240
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
       ]
     }
   ],
-  "downloadEvidence": {
-    "emitted": true,
-    "contentVerification": "CI browser test reopens actual synthetic workbook and decodes ExcelJS richText"
-  },
-  "copyEvidence": {
-    "message": "已複製 2 筆（ISEP負責工程師 ~ 消防中斷/火警隔離，不含標題列；格式：ClipboardItem(HTML)）\n底色列統計（僅 Site~簽退時間）：L1=1、L2=0、NA+15=0、白底=1",
-    "sink": "isolated in-memory synthetic clipboard",
-    "bothTitles": true
-  },
-  "pageErrors": 0
+  "rawRows": 2,
+  "parsedRows": 2,
+  "visibleRows": 2,
+  "exportedBothTitles": true,
+  "isolatedCopyBothTitles": true,
+  "offlineMode": "loaded and imported exact single HTML then context offline filter",
+  "offlineFileOpenProof": false,
+  "siteRuleConfirmed": true,
+  "siteRuleExported": true,
+  "filteredExportOnlyL1": true,
+  "pageErrors": 0,
+  "sourceCommit": "5ceff720e81f113161948c6c467bc10cadaffa9c",
+  "captureRun": 52101985300,
+  "artifactDigest": "sha256:1bd7de9f194b5b32dc070e0e475549e1d283f348d72de827ca53f0640c926e13",
+  "originalReceiptSha256": "95a52a64eb9f390dd3da56e9fdcdf2459cdea067183005320c5aae88301c008b"
 }
