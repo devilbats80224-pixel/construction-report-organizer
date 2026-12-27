@@ -5335,8 +5335,8 @@ if(name === "施工位置"){
       }catch(err){ console.error("CellClick error:", err); }
     });
 
-    // 雙擊：開啟外掛編輯器
-    table.on("cellDblClick", function(e, cell){
+    // 雙擊／觸控雙點：共用外掛編輯器
+    const handleCellDoubleActivation = function(e, cell){
       try{
         // ★★★ 特殊需求：ISEP負責工程師若有黃底，雙擊視為已檢查，移除黃底 ★★★
         if(cell.getField() === "ISEP負責工程師"){
@@ -5379,7 +5379,9 @@ if(name === "施工位置"){
         window.ercActiveCell = cell;
         showOverlayEditor(cell);
       }catch(err){}
-    });
+    };
+    table.on("cellDblClick", handleCellDoubleActivation);
+    table.on("cellDblTap", handleCellDoubleActivation);
 
     // 同步 Row Checkbox（包含 range 選取）
     function syncRowCheckboxes(){
