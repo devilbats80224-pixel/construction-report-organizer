@@ -57,16 +57,16 @@ test('real overlay editor closes once even when saving re-enters blur',()=>{
 
 const exactActions=[
  ['step1-upload.png','1-1','label.uploader:has(#file) span',/拖曳或選擇 .xlsx 檔/],
- ['step1-result.png','1-2','#stats',/筆數:\s*2/],
- ['step1-result-row.png','1-3','#table .tabulator-row:nth-child(2) [tabulator-field="Site"]',/P2/],
+ ['step1-result.png','1-2','#stats',/筆數:\s*4/],
+ ['step1-result-row.png','1-3','#table .tabulator-row:first-child [tabulator-field="Site"]',/P1/],
  ['step2-pending.png','2-1','#btnPendingCheck',/待檢查/],
- ['step2-edit.png','2-2','#erc-overlay-editor',/^P[34]$/],
+ ['step2-edit.png','2-2','#erc-overlay-editor',/^P1$/],
  ['step3-site-rules.png','3-1','#btnReviewPendingOverrides',/^批次確認Site$/],
  ['step3-site-row.png','3-2','#ercSiteBatchTbody tr td:nth-child(2)',/P[34]/],
  ['step3-site-batch.png','3-3','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]',/^確認並記憶$/],
  ['step3-site-export.png','3-4','#btnExportOverrides',/匯出 Site 覆寫規則/],
  ['step4-site-summary.png','4-1','#ercCatSummary summary',/Site 統計/],
- ['step4-permit-menu.png','4-2','#ercCategorySelect',/\S/],
+ ['step4-permit-menu.png','4-2','#ercCategorySelect',/一般作業/],
  ['step4-statistics.png','4-3','#ercSummaryContainer .erc-summary-table th:nth-child(3)',/共計/],
  ['step4-statistics-level.png','4-4','#ercSummaryContainer .erc-summary-table th:nth-child(4)',/共計/],
  ['step5-export-controls.png','5-1','#btnDownload',/^下載處理結果.xlsx$/],
@@ -84,13 +84,16 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.match(restore,/if\(location\.protocol!=='file:'\)return;/);
 
  const screenshots=[];
- const desktopUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step3-site-batch.png", "step3-site-rules.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
- const mobileUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step2-edit.png", "step3-site-batch.png", "step3-site-rules.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step4-statistics-level.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
+ const desktopUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step3-site-rules.png", "step3-site-export.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
+ const mobileUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step2-edit.png", "step3-site-rules.png", "step3-site-export.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step4-statistics-level.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
  for(const [device,prefix,receiptFile,used] of [['desktop','','capture.json',desktopUsed],['mobile','mobile-','mobile-capture.json',mobileUsed]]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
-  assert.equal(r.schema,'construction-exact-action-capture-v2');assert.ok(r.appSha256===sha(read('index.html'))||r.appSha256===exactPriorApp,'unchanged daily workflow exact capture custody');
-  assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);assert.equal(r.siteRuleConfirmed,true);assert.equal(r.siteRuleExported,true);assert.equal(r.filteredExportOnlyL1,true);assert.equal(r.exportedBothTitles,true);assert.equal(r.isolatedCopyBothTitles,true);assert.equal(r.pageErrors,0);assert.equal(r.rawRows,2);assert.equal(r.parsedRows,2);assert.equal(r.visibleRows,2);
-  assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/^sha256:[0-9a-f]{64}$/);assert.equal(r.images.length,used.size);
+  assert.equal(r.schema,'construction-public-source-template-v1');assert.ok(r.appSha256===sha(read('index.html'))||r.appSha256===exactPriorApp);
+  assert.equal(r.sourceTemplateSha256,'008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6');assert.equal(r.sourceSheet,'處理結果');
+  assert.deepEqual(r.sourceRows,[4,17,18,57].map(sourceRow=>({sourceRow,site:'P1',risk:'L1',category:'1.一般作業'})));
+  assert.equal(r.rawRows,4);assert.equal(r.parsedRows,4);assert.equal(r.syntheticRows,false);assert.equal(r.privateFieldsBlank,true);assert.equal(r.publicSubsetOnly,true);assert.equal(r.externalRequestsAllowed,false);
+  assert.equal(r.sourceCommit,'7459ecb6fec57e786c30893d0006def90b668f04');assert.equal(r.captureRun,52132961594);assert.match(r.artifactDigest,/^sha256:[0-9a-f]{64}$/);assert.equal(r.images.length,used.size);
+  assert.equal(r.images.filter(i=>i.blankStartupRetained===true).length,1);
   for(const [name,step,selector,label] of exactActions.filter(x=>used.has(x[0]))){
    const im=r.images.find(x=>x.name===prefix+name);assert.ok(im,device+step);assert.equal(im.selector,selector);assert.equal(im.step,step);assert.match(im.label,label);assert.equal(im.geometryVerified,true);
    const {rect,clip}=im;assert.ok(rect.width>=12&&rect.height>=12&&rect.x>=clip.x&&rect.y>=clip.y&&rect.x+rect.width<=clip.x+clip.width+1&&rect.y+rect.height<=clip.y+clip.height+1);
@@ -117,9 +120,9 @@ test('original historical SOP title, every nonfigure instruction, entire origina
  assert.match(sop,/<title>施工管制表整理工具－使用教學 SOP<\/title>/);
  assert.deepEqual([...sop.matchAll(/<figcaption>圖 (\d+)：/g)].map(m=>Number(m[1])),Array.from({length:16},(_,i)=>i+1));
  const originalCaptions=["圖 1：工具主畫面（上傳區與下方工項表格區位置）", "圖 2：上傳解析成功後的實際畫面（含上傳區、篩選列與可編輯工項表格）", "圖 3：按「待檢查」後的真實工項結果（含完整篩選按鈕列與資料列），可逐筆盤點並直接編修", "圖 4：批次確認Site彈窗（真實有工項），可一次核定多筆待確認項目", "圖 5：Site 覆寫規則區（匯入/匯出/批次確認/撤銷未確認）", "圖 6：上方 Site 小表（P1~P4、L1/L2/設備、已巡檢件數）", "圖 7：展開申請類別下拉選單（切換後會聯動更新上下統計）", "圖 8：下方統計大表主表（放大檢核：施工件數、廠務/設備分佈、P1~P4 Level 統計）", "圖 9：下載與一鍵複製按鈕區（下載處理結果.xlsx / 下載篩選處理結果.xlsx / 複製 ISEP~消防中斷欄位）", "圖 10：按「複製 ISEP~消防中斷欄位」後的提示（含筆數與底色統計）", "圖 11：下載處理結果.xlsx 外觀（以實際下載檔開啟，放大截圖）", "圖 12：公版流程 Step 1（清空前；實際開啟公版施工報表）", "圖 13：公版流程 Step 2（清空資料列內容與底色，保留表頭欄位）", "圖 14：公版流程 Step 3（新增空白資料列，準備貼上整理結果）", "圖 15：公版流程 Step 4（貼上整理後工項內容，含底色）", "圖 16：公版流程 Step 5（貼上統計大表件數到公版統計區）"];
- const expectedCaptions=originalCaptions.map((cap,index)=>{const i=index+1;if(i===1)return cap;const corrected={"2": "圖 2：上傳解析成功後，先核對筆數與欄位，再檢查可編輯工項資料列（合成教學資料）", "3": "圖 3：按「待檢查」篩選工項，再逐筆盤點並直接編修（合成教學資料）", "7": "圖 7：選取申請類別後，上下統計與工項結果聯動更新（合成教學資料）", "8": "圖 8：下方統計大表的「共計(項)」欄；手機可橫向滑動核對 P1～P4 Level 統計（合成教學資料）", "10": "圖 10：「複製 ISEP~消防中斷欄位」按鈕與實際複製後的筆數、底色統計（合成教學資料）"};if(corrected[i])return corrected[i];if(i===11)return '圖 11：下載處理結果.xlsx 外觀（合成教學工作表示意）';if(i===12)return '圖 12：公版流程 Step 1（清空前；合成教學公版示意）';return cap+(i<=10?'（合成教學資料）':'（合成教學公版示意）');});
- assert.deepEqual([...sop.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(m=>m[1]),expectedCaptions,'original captions unchanged except explicit truthful synthetic privacy labels');
+ const expectedCaptions=["圖 1：工具主畫面（上傳區與下方工項表格區位置）", "圖 2：上傳原版公開範本去識別欄位後，實際解析 4 筆，再檢查資料列", "圖 3：「待檢查」篩選入口與 Site 資料列編修（公開範本，未更改原值）", "圖 4：「批次確認Site」入口；有待確認編修時才啟用", "圖 5：Site 覆寫規則區（匯入／匯出／批次確認／撤銷未確認）", "圖 6：上方 Site 小表（公開範本實際 P1 共 4 筆、L1 4 筆）", "圖 7：選取申請類別後，上下統計與工項結果聯動更新（公開範本：一般作業）", "圖 8：下方統計大表的「共計(項)」欄；手機橫向滑動核對 P1～P4 Level 統計", "圖 9：下載與一鍵複製按鈕區（下載處理結果.xlsx／下載篩選處理結果.xlsx／複製 ISEP~消防中斷欄位）", "圖 10：「複製 ISEP~消防中斷欄位」入口，複製完成後核對提示筆數與底色統計", "圖 11：處理結果公開範本欄位示意（非 Excel 實拍，私人欄位留空）", "圖 12：公版流程 Step 1（清空前；公開範本欄位示意）", "圖 13：公版流程 Step 2（清空資料列內容與底色，保留表頭欄位）", "圖 14：公版流程 Step 3（新增空白資料列，準備貼上整理結果）", "圖 15：公版流程 Step 4（貼上整理後工項內容，含底色；公開範本欄位示意）", "圖 16：公版流程 Step 5（貼上實際範本統計：P1 Level 1 共 4 筆）"];
+ assert.deepEqual([...sop.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(m=>m[1]),expectedCaptions,'original workflow and honest public-template captions');
  assert.equal((sop.match(/class="phone-example"/g)||[]).length,14);
- assert.equal((sop.match(/class="synthetic-sheet"/g)||[]).length,6);
+ assert.equal((sop.match(/class="synthetic-sheet"/g)||[]).length,6);assert.doesNotMatch(sop,/教學工程師|教學人員|教學範例工項|合成教學資料/);
  assert.doesNotMatch(sop,/id="appendix-controls"|A-\d\d|sop-original|figure-extra/,'original workflow only, no extra control gallery or external image links');
 });
