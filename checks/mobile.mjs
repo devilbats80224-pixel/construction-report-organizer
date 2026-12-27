@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -54,6 +54,7 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
  const redFrame=exactRedFrame(b,proof.rect,proof.clip);assert.deepEqual(redFrame,[true,true,true,true],'actual red frame must be visible on ALL four edges: '+name);
  mkdirSync(captureDir,{recursive:true});const filename=(desktop?'':'mobile-')+name;writeFileSync(resolve(captureDir,filename),b);
  captures.push({name:filename,step:number,sha256:hash(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),selector,label:proof.label,rect:proof.rect,clip:proof.clip,geometryVerified:true,redFrame});
+ if(appendixOnly)writeFileSync(resolve(captureDir,desktop?'partial-desktop.json':'partial-mobile.json'),JSON.stringify({appSha256:hash(app),syntheticOnly:true,images:captures},null,2));
 }
 async function appendix(page,name,labelOverride){
  if(!appendixOnly)return;
@@ -177,7 +178,8 @@ try{
     if(!await mapDetails.evaluate(e=>e.open))await activate(mapDetails.locator('summary'));
     for(const n of ['map-apply','map-reset'])await appendix(page,n);
     if(await mapDetails.evaluate(e=>e.open))await activate(mapDetails.locator('summary'));
-    for(const n of ['cut','copy','insert','delete','filter-config','commit','reset','risk-sort','site-sort','general-sort','gms','site-rules','permit-rules','undo','import-overrides','clear-overrides','legacy','show-columns','clear-search','fullscreen'])await appendix(page,n);
+    for(const n of ['cut','copy','insert','delete','filter-config','commit','reset','risk-sort','site-sort','general-sort','gms','site-rules','permit-rules','undo','import-overrides','clear-overrides','legacy','show-columns','fullscreen'])await appendix(page,n);
+    await appendix(page,'clear-search',/^清除$/);
     await page.locator('.tb-toolbar .tb-input').fill('教學範例');await appendix(page,'search',/教學範例/);
     await page.locator('.tb-toolbar .tb-input').press('Enter');await activate(page.locator('.tb-toolbar button:has-text("清除")'));
     await appendix(page,'row-select',/^on$/);await appendix(page,'row-drag',/^$/);
@@ -188,6 +190,15 @@ try{
     await appendix(page,'trace-stop');
     // Trace diagnostic remains isolated synthetic and does not leave a download.
     const trace=page.waitForEvent('download');await activate(page.locator('#btnErcTraceStop'));const traceDownload=await trace;await traceDownload.delete();
+    await activate(page.locator('#btnDeptFilterConfig'));await page.locator('#ercDeptFilterModal').waitFor({state:'visible'});
+    for(const n of ['modal-filter-add','modal-filter-buttons','modal-filter-export','modal-filter-import','modal-filter-reset','modal-filter-save'])await appendix(page,n);
+    await activate(page.locator('#ercDeptFilterCancel'));await page.locator('#ercDeptFilterModal').waitFor({state:'hidden'});
+    await activate(page.locator('#btnConfigRules'));await page.locator('#ruleModal').waitFor({state:'visible'});
+    for(const n of ['modal-site-person','modal-site-dept','modal-site-reset','modal-site-export','modal-site-import','modal-site-save'])await appendix(page,n);
+    await activate(page.locator('#ruleModal button[onclick="closeRuleEditor()"]'));await page.locator('#ruleModal').waitFor({state:'hidden'});
+    await activate(page.locator('#btnConfigPermitRules_Final'));await page.locator('#permitRuleModal_Final').waitFor({state:'visible'});
+    for(const n of ['modal-permit-add','modal-permit-reset','modal-permit-export','modal-permit-import','modal-permit-save'])await appendix(page,n);
+    await activate(page.locator('#permitRuleModal_Final button[onclick="closePermitRuleEditor_Final()"]'));await page.locator('#permitRuleModal_Final').waitFor({state:'hidden'});
     assert.equal(captures.length,process.env.SOP_CAPTURE_ONLY?1:appendixControls.length,'every selected supplemental control actually annotated');
   }
   assert.deepEqual(blocked,[],'unexpected external request');assert.deepEqual(errors,[],'uncaught browser error');
@@ -199,5 +210,6 @@ try{
   await activate(offlinePage.locator('#btnPendingCheck')); await offlinePage.waitForFunction(()=>window.table.getRows('active').length>0);
   assert.deepEqual(errors,[]);await offline.close();
   if(captureDir)writeFileSync(resolve(captureDir,appendixOnly?(desktop?'appendix-capture.json':'mobile-appendix-capture.json'):(desktop?'capture.json':'mobile-capture.json')),JSON.stringify({schema:'construction-exact-action-capture-v2',device:desktop?'Desktop Chromium':'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:device.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,rawRows:2,parsedRows:2,visibleRows:2,exportedBothTitles:true,isolatedCopyBothTitles:true,offlineMode:'loaded and imported exact single HTML then context offline filter',offlineFileOpenProof:false,siteRuleConfirmed:true,siteRuleExported:true,filteredExportOnlyL1:true,pageErrors:0},null,2)+'\n');
+  if(appendixOnly&&captureDir){const partial=resolve(captureDir,desktop?'partial-desktop.json':'partial-mobile.json');if(existsSync(partial))unlinkSync(partial);}
   console.log('Actual '+(desktop?'desktop Chromium':'iPhone WebKit')+' synthetic import, exact actions, edit, Site confirmation/export and copy regression PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

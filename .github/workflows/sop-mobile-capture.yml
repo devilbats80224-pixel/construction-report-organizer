@@ -47,7 +47,7 @@ jobs:
         if: inputs.responsive_only
         run: node checks/responsive.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !inputs.responsive_only }}
+        if: ${{ always() && !inputs.responsive_only }}
         with:
           name: construction-paired-exact-actions
           path: ${{ runner.temp }}/construction-mobile-capture

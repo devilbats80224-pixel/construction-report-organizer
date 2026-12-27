@@ -25,7 +25,7 @@ try{
    for(const detail of await page.locator('details.figure-extra').all()){await detail.locator('summary').click();assert.equal(await detail.evaluate(e=>e.open),true);}
    await page.waitForFunction(()=>Array.from(document.querySelectorAll('.device-screens img')).every(e=>e.complete&&e.naturalWidth>0));
    const proof=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,labels:[...document.querySelectorAll('.view-label')].map(e=>e.innerText),pairs:[...document.querySelectorAll('.device-screens')].map(box=>{const d=box.querySelector('.desktop'),m=box.querySelector('.mobile');const imgs=[d,m].map(p=>{const im=p.querySelector('img'),a=im.closest('a'),r=im.getBoundingClientRect();return {w:r.width,h:r.height,nw:im.naturalWidth,nh:im.naturalHeight,href:a.getAttribute('href'),src:im.getAttribute('src'),target:a.target};});return {desktop:d.getBoundingClientRect().top,mobile:m.getBoundingClientRect().top,imgs};})}));
-   assert.equal(proof.pairs.length,52);assert.equal(proof.labels.filter(t=>t.includes('手機操作')).length,52);assert.equal(proof.labels.filter(t=>t.includes('電腦操作')).length,52);assert.ok(!proof.labels.some(t=>t.includes('iPhone')));
+   assert.equal(proof.pairs.length,69);assert.equal(proof.labels.filter(t=>t.includes('手機操作')).length,69);assert.equal(proof.labels.filter(t=>t.includes('電腦操作')).length,69);assert.ok(!proof.labels.some(t=>t.includes('iPhone')));
    assert.ok(proof.scroll<=proof.width+2,'guide must not overflow device viewport');
    for(const pair of proof.pairs){
     for(const im of pair.imgs){assert.ok(im.w>0&&im.h>0);assert.ok(Math.abs(im.w/im.h-im.nw/im.nh)<0.015,'viewer must retain original image aspect ratio');assert.equal(im.href,im.src);assert.equal(im.target,'_blank');}
@@ -34,7 +34,7 @@ try{
    const target=page.locator('.device-screen.'+(name!=='desktop'?'mobile':'desktop')+' img[src$="step3-site-rules.png"]');await target.scrollIntoViewIfNeeded();
    const rect=await target.boundingBox();assert.ok(rect&&rect.width>=270,'actual rendered Step 3 screenshot sufficiently wide');
    const output=process.env.SOP_VIEWER_CAPTURE_DIR;if(output&&['desktop','mobile-390','android-390'].includes(name)){mkdirSync(output,{recursive:true});await page.screenshot({path:resolve(output,name+'-step3-guide.png'),animations:'disabled',scale:'css'});}
-   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);await context.close();console.log(name+' rendered guide: 15 original workflow + 37 supplemental paired actual images, exact labels, no overflow, readable geometry PASS');
+   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);await context.close();console.log(name+' rendered guide: 15 original workflow + 54 supplemental paired actual images, exact labels, no overflow, readable geometry PASS');
   }finally{await browser.close();}
  }
 }finally{await new Promise(r=>server.close(r));}

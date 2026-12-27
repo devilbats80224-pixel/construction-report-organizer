@@ -133,7 +133,7 @@ test('restore authored six-step workflow and complete original sixteen figure pu
 
 test('every remaining control has original purpose, timing, operation/result and exact actual paired red frame',()=>{
  const tasks=JSON.parse(fs.readFileSync(new URL('./appendix-controls.json',import.meta.url),'utf8'));
- assert.equal(tasks.length,37);
+ assert.equal(tasks.length,54);
  const appendix=sop.match(/<section id="appendix-controls"[\s\S]*?<\/section>/)?.[0];assert.ok(appendix);
  assert.ok(sop.indexOf('id="appendix-controls"')>sop.indexOf('id="daily"'));
  const figures=[...appendix.matchAll(/data-control-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(figures,tasks.map(x=>x[0]));

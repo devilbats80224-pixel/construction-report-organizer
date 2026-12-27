@@ -294,5 +294,141 @@
     ".permit-menu:not(.hide) .opt",
     "人工確認某一工項的申請類別",
     "點工項許可欄位，從標準選項選擇或在輸入框加入既有文字；人工確認後核對該列及上下統計。這與 Step 4 全表類別篩選不同。"
+  ],
+  [
+    "A-38",
+    "新增按鈕",
+    "modal-filter-add",
+    "#ercAddDeptGroupBtn",
+    "需要新增一個可重複使用的自訂篩選群組",
+    "在篩選設定新增按鈕，填名稱並選欄位與條件；用實際匹配工項驗證後才儲存。"
+  ],
+  [
+    "A-39",
+    "還原預設按鈕",
+    "modal-filter-buttons",
+    "#ercResetDeptGroupBtn",
+    "自訂篩選按鈕排列或群組已不再適用",
+    "先匯出目前設定再還原預設按鈕；核對既定群組，避免誤清仍需要的自訂群組。"
+  ],
+  [
+    "A-40",
+    "匯出 (JSON)",
+    "modal-filter-export",
+    "#ercExportDeptGroupBtn",
+    "要備份或跨裝置沿用目前篩選按鈕設定",
+    "匯出本機 JSON，保存於授權位置；下次匯入前核對來源與版本。"
+  ],
+  [
+    "A-41",
+    "匯入 (JSON)",
+    "modal-filter-import",
+    "#ercImportDeptGroupBtn",
+    "已有經驗證的自訂篩選群組備份",
+    "選授權 JSON，核對進入畫面的群組名稱、欄位與條件再儲存。"
+  ],
+  [
+    "A-42",
+    "還原全部預設條件",
+    "modal-filter-reset",
+    "#ercResetFilterRulesBtn",
+    "篩選自訂條件已混亂且確認需重來",
+    "先備份，再還原全部預設條件；這比還原按鈕範圍廣，需重新驗證各群組篩選結果。"
+  ],
+  [
+    "A-43",
+    "儲存",
+    "modal-filter-save",
+    "#ercDeptFilterSave",
+    "已完成並核對篩選設定",
+    "儲存後新規則立即接到篩選按鈕；用已知工項驗證，取消則不提交本次編修。"
+  ],
+  [
+    "A-44",
+    "新增 Site",
+    "modal-site-person",
+    "#ruleModal button[onclick=\"addPersonSite()\"]",
+    "需新增個別人員對應 Site 的通用規則",
+    "在人員對應區新增 Site，輸入適用條件；與單次工項覆寫區分，確認後儲存。"
+  ],
+  [
+    "A-45",
+    "新增 Site",
+    "modal-site-dept",
+    "#ruleModal button[onclick=\"addDeptSite()\"]",
+    "需新增課別對應 Site 的通用規則",
+    "在課別對應區新增 Site，核對課別名稱與對應區域；同一課別應沒有互斥規則。"
+  ],
+  [
+    "A-46",
+    "還原預設值",
+    "modal-site-reset",
+    "#ruleModal button[onclick=\"resetRulesDefault()\"]",
+    "通用 Site 規則確認需要恢復預設",
+    "先匯出目前有效規則再還原；此處是通用規則，不等同主流程的工項覆寫記憶。"
+  ],
+  [
+    "A-47",
+    "匯出 (JSON)",
+    "modal-site-export",
+    "#ruleModal button[onclick=\"exportSiteRules()\"]",
+    "需要保存已確認的通用 Site 判別規則",
+    "匯出本機 JSON，與工項覆寫 JSON 分開管理，以便換裝置或回復。"
+  ],
+  [
+    "A-48",
+    "匯入 (JSON)",
+    "modal-site-import",
+    "#ruleModal button[onclick=\"triggerImportSiteRules()\"]",
+    "有已確認的通用 Site 判別規則備份",
+    "匯入授權 JSON，核對人員/課別對應再儲存；勿把不同用途的覆寫檔混用。"
+  ],
+  [
+    "A-49",
+    "儲存並重新載入",
+    "modal-site-save",
+    "#ruleModal button[onclick=\"saveRuleEditor()\"]",
+    "通用 Site 對應已完成修正",
+    "確認後儲存並重新載入，重新核對自動判別結果；不確定則取消。"
+  ],
+  [
+    "A-50",
+    "新增",
+    "modal-permit-add",
+    "#permitRuleModal_Final button[onclick=\"addPermitRule_Final()\"]",
+    "既有許可類別需增加適用的辨識關鍵字",
+    "在指定類別新增規則，確認命中條件與相鄰分類不衝突；此處只整理報表分類，不核發許可。"
+  ],
+  [
+    "A-51",
+    "還原預設值",
+    "modal-permit-reset",
+    "#permitRuleModal_Final button[onclick=\"resetPermitRulesDefault_Final()\"]",
+    "許可自訂分類規則已確認需要還原",
+    "先匯出有效規則再還原預設，重新核對表示分類的欄位。"
+  ],
+  [
+    "A-52",
+    "匯出 (JSON)",
+    "modal-permit-export",
+    "#permitRuleModal_Final button[onclick=\"exportPermitRules_Final()\"]",
+    "需要備份已確認的許可類別判別設定",
+    "匯出本機 JSON，保留用途與版本，不與 Site 或篩選設定混用。"
+  ],
+  [
+    "A-53",
+    "匯入 (JSON)",
+    "modal-permit-import",
+    "#permitRuleModal_Final button[onclick=\"triggerImportPermitRules_Final()\"]",
+    "已有經核對的許可分類規則備份",
+    "選擇授權 JSON，核對類別與關鍵字後再保存，不把匯入當作人工核准。"
+  ],
+  [
+    "A-54",
+    "儲存並重新載入",
+    "modal-permit-save",
+    "#permitRuleModal_Final button[onclick=\"savePermitRuleEditor_Final()\"]",
+    "許可辨識規則已完成校對",
+    "儲存並重新載入資料，核對分類及統計是否同步；不確定則取消。"
   ]
 ]
