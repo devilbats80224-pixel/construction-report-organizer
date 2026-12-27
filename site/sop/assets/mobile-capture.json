@@ -40,36 +40,6 @@
       ]
     },
     {
-      "name": "mobile-step1-result.png",
-      "step": "1-2",
-      "sha256": "7cbca8831f90e1c56b5b58f7f7d6e186185223378d5bd5494df4e69f62eda1a1",
-      "width": 390,
-      "height": 664,
-      "selector": "#stats",
-      "label": "筆數: 2　欄位: 35　|　灰底偵測: 0 格",
-      "rect": {
-        "x": 17,
-        "y": 273.5625,
-        "width": 230.0087890625,
-        "height": 16,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      },
-      "clip": {
-        "x": 0,
-        "y": 0,
-        "width": 390,
-        "height": 664
-      },
-      "geometryVerified": true,
-      "redFrame": [
-        true,
-        true,
-        true,
-        true
-      ]
-    },
-    {
       "name": "mobile-step1-result-row.png",
       "step": "1-3",
       "sha256": "bf52a2c27c12a47c77ffc91aff0f77bacb1bf4e0d499f2ded58487224e496441",
@@ -190,36 +160,6 @@
       ]
     },
     {
-      "name": "mobile-step3-site-row.png",
-      "step": "3-2",
-      "sha256": "9524d6e5f946befed0bef2763d9b7cdaa0a09321783514fb9516b1c4732e2cf5",
-      "width": 390,
-      "height": 664,
-      "selector": "#ercSiteBatchTbody tr td:nth-child(2)",
-      "label": "→ P3",
-      "rect": {
-        "x": 92.59375,
-        "y": 343.171875,
-        "width": 120,
-        "height": 65.65625,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      },
-      "clip": {
-        "x": 0,
-        "y": 0,
-        "width": 390,
-        "height": 664
-      },
-      "geometryVerified": true,
-      "redFrame": [
-        true,
-        true,
-        true,
-        true
-      ]
-    },
-    {
       "name": "mobile-step3-site-batch.png",
       "step": "3-3",
       "sha256": "e24ca361c3140704584a22f7f3193deb7ab5cec54f374f4870e31a2076ba3861",
@@ -232,36 +172,6 @@
         "y": 482.15625,
         "width": 110,
         "height": 39,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      },
-      "clip": {
-        "x": 0,
-        "y": 0,
-        "width": 390,
-        "height": 664
-      },
-      "geometryVerified": true,
-      "redFrame": [
-        true,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "mobile-step3-site-export.png",
-      "step": "3-4",
-      "sha256": "b5f5c90ed91b787d8da754c7c8f25478db3d27865b9a0b06bd8691104d9007c7",
-      "width": 390,
-      "height": 664,
-      "selector": "#btnExportOverrides",
-      "label": "匯出 Site 覆寫規則(JSON)",
-      "rect": {
-        "x": 17,
-        "y": 221.5625,
-        "width": 210.8125,
-        "height": 35,
         "viewportWidth": 390,
         "viewportHeight": 664
       },
@@ -385,36 +295,6 @@
         "x": 17,
         "y": 262.5625,
         "width": 158.8125,
-        "height": 39,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      },
-      "clip": {
-        "x": 0,
-        "y": 0,
-        "width": 390,
-        "height": 664
-      },
-      "geometryVerified": true,
-      "redFrame": [
-        true,
-        true,
-        true,
-        true
-      ]
-    },
-    {
-      "name": "mobile-step5-filtered-export.png",
-      "step": "5-2",
-      "sha256": "6bc051bc9fc37adeb37c62bf19071f426657564705df1d50808738e1a2cc488a",
-      "width": 390,
-      "height": 664,
-      "selector": "#btnDownloadFiltered",
-      "label": "下載篩選處理結果.xlsx",
-      "rect": {
-        "x": 25,
-        "y": 262.5625,
-        "width": 190.8125,
         "height": 39,
         "viewportWidth": 390,
         "viewportHeight": 664

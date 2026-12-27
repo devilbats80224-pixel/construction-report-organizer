@@ -96,8 +96,6 @@
       overflow:hidden;
       background:#fff;
     }
-    .teaching-example{padding:12px;overflow-x:auto}
-    .teaching-example .sample-l1 td{background:#f7c7ac}
     figure img{
       width:100%;
       display:block;
@@ -138,39 +136,35 @@
       .no-print-break{break-inside:avoid-page;page-break-inside:avoid}
       a{color:inherit;text-decoration:none}
     }
-    .device-screens{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start;padding:6px}
-    .device-screen{min-width:0;background:#fff;border-radius:8px;overflow:hidden}
-    .device-screen .view-label{padding:6px 8px;font-weight:700;color:#243047;font-size:14px}
-    .view-label b{display:inline-block;background:#b91c1c;color:white;border-radius:5px;padding:2px 7px;margin-right:5px}
-    .sop-original{display:block;width:100%;text-decoration:none}
-    .device-screen img{width:100%;height:auto;max-height:none;object-fit:contain;display:block;margin:auto}
-    .device-screen.desktop img{max-width:720px}
-    .device-screen.mobile img{max-width:390px}
-    @media(max-width:760px), (max-width:900px) and (pointer:coarse){.wrap{margin:8px auto;padding:0 6px 20px}.hero{padding:14px}.hero h1{font-size:26px}.meta{grid-template-columns:minmax(0,1fr)}.panel{padding:8px}.step{padding:6px}.device-screens{grid-template-columns:1fr;gap:12px;padding:2px}.device-screen.mobile{order:-1}.device-screen.mobile img{width:100%;max-width:390px}.step>table{display:block;max-width:100%;overflow-x:auto}.device-screen .view-label{font-size:15px}code{overflow-wrap:anywhere}}
-    .original-caption{font-weight:700;font-size:15px;color:var(--ink);border-top:0;border-bottom:1px solid var(--line);padding:12px}
-    .figure-detail{font-size:14px;color:var(--muted);margin:4px 12px 12px}
-    .figure-extra{margin:10px;border:1px solid var(--line);border-radius:8px}
-    .figure-extra summary{padding:10px;color:var(--brand);cursor:pointer;font-weight:600}
-    .device-screens{grid-template-columns:minmax(0,1fr)}
-    .device-screen.desktop img{max-width:none}
-    .device-screen.mobile{max-width:390px;margin:0 auto;width:100%}
-    @media print{.device-screen img{max-height:105mm}.device-screens{grid-template-columns:1.2fr 1fr}.figure-extra{display:none}}
 
+    /* 僅補手機操作圖與不含原工作紀錄的合成工作表示意 */
+    .device-label{padding:8px 10px;font-size:14px;font-weight:700;color:var(--muted)}
+    .phone-example{max-width:390px;margin:12px auto 0}
+    .phone-example img{width:100%;height:auto;max-height:none}
+    .synthetic-sheet{overflow-x:auto;padding:10px;background:#fff}
+    .sheet-title{font-weight:700;text-align:center;padding:8px;background:#f8fafc}
+    .sheet-grid{min-width:1050px;table-layout:auto;font-size:12px;margin:0;border-collapse:collapse}
+    .sheet-grid th{background:#ccc;white-space:normal;text-align:center}
+    .sheet-grid td{min-width:48px;height:32px;white-space:nowrap;border:1px solid #999}
+    .sheet-grid .sheet-colored{background:#f7c7ac}
+    .sheet-summary{min-width:340px;max-width:620px;margin:auto}
+    .synthetic-prompt{margin:12px;padding:12px;border:2px solid #d40000;background:#fff;font-size:14px;border-radius:6px}
+    @media(max-width:760px),(max-width:900px) and (pointer:coarse){.wrap{margin:8px auto;padding:0 6px 24px}.hero{padding:14px}.hero h1{font-size:26px}.meta{grid-template-columns:minmax(0,1fr)}.panel{padding:8px}.step{padding:6px}figure{display:flex;flex-direction:column}.phone-example{order:0}.desktop-example{order:1;overflow-x:auto}.synthetic-prompt{order:2}figcaption{order:3}.desktop-example img{min-width:620px;max-height:none;height:auto}.phone-example{margin:8px auto}.phone-example img{max-width:390px;width:100%;max-height:none}.step>table{display:block;max-width:100%;overflow-x:auto}.synthetic-sheet{max-width:100%}code{overflow-wrap:anywhere}}
+    @media print{.phone-example img{max-height:110mm}.desktop-example img{max-height:105mm;min-width:0}.synthetic-sheet{overflow:visible}.sheet-grid{min-width:0;width:100%;font-size:6pt}.sheet-grid th,.sheet-grid td{min-width:0;white-space:normal;padding:2px}.desktop-example,.phone-example,.synthetic-prompt{break-inside:avoid}}
   </style>
 </head>
 <body>
-  <div class="wrap" data-layout="authored-workflow">
+  <div class="wrap">
     <section class="hero">
       <h1>施工管制表整理工具<br>使用教學 SOP（依實際工作流）</h1>
       <div class="meta">
-        <div><strong>版本日期：</strong>2026-12-27（獨立版・合成教學圖例）</div>
+        <div><strong>版本日期：</strong>2026-04-17</div>
         <div><strong>目的：</strong>每日上傳報表後，快速盤點、校正、匯出並貼回公版</div>
         <div><strong>本版重點：</strong>移除「合併新報表 / 套用整理功能」主流程，改成待檢查與批次確認 Site 為核心</div>
       </div>
     </section>
 
     <section class="panel toc no-print-break">
-      <p><a href="../index.html">開啟工具</a> · <a href="../index.html" download="施工報表整理工具.html">下載單一 HTML（可離線使用）</a></p>
       <h2>目錄</h2>
       <ol>
         <li><a href="#prep">前置說明與本版範圍</a></li>
@@ -185,18 +179,13 @@
       <ul>
         <li>本 SOP 依你目前日常流程撰寫：<strong>上傳 → 待檢查盤點 → 批次確認Site → 全表複檢 → 下載/複製 → 貼回公版</strong>。</li>
         <li>「合併新報表（增量更新）」與「套用整理功能按鈕」不列入主流程（可保留在工具中，但本 SOP 不當成每日必做）。</li>
-        <li>下方所有操作圖都用紅框與中文步驟字標示重點操作區。完整畫面呈現工作區及上下文，補充操作圖可視需要展開。</li>
-        <li>下方網頁圖均由獨立版工具匯入完全合成的兩筆教學資料後實際擷取，提供電腦 Chromium 及手機 WebKit 操作畫面（iPhone 13 尺寸裝置模擬，非實體手機截圖），每張圖的紅框只標示實際指定動作或核對值，編號對應步驟；點圖片可開原圖放大；公版 Excel 步驟另用合成教學表格示意，並非正式紀錄或實拍公版。</li>
+        <li>下方所有圖都用紅框與中文步驟字標示重點操作區。</li>
       </ul>
-      <div class="tip">建議先用同一份來源檔試跑一遍，確認欄位、底色與公版貼值一致，再投入正式班別資料。請使用合成或已授權的來源檔。獨立版不預載個別申請人資料；可在「設定Site判別規則」自行新增或匯入本機私人規則。</div>
-
-      <figure class="fig-large original-figure" data-original-figure="1">
-          <figcaption class="original-caption">圖 1：工具主畫面（上傳區與下方工項表格區位置）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>1-1</b> 電腦操作</div><a class="sop-original" href="assets/step1-upload.png" target="_blank" rel="noopener" aria-label="放大電腦操作：拖曳或選擇 .xlsx 檔"><img src="assets/step1-upload.png" alt="電腦操作：紅框標示拖曳或選擇 .xlsx 檔" /></a></div><div class="device-screen mobile"><div class="view-label"><b>1-1</b> 手機操作</div><a class="sop-original" href="assets/mobile-step1-upload.png" target="_blank" rel="noopener" aria-label="放大手機操作：拖曳或選擇 .xlsx 檔"><img src="assets/mobile-step1-upload.png" alt="手機操作：紅框標示拖曳或選擇 .xlsx 檔" /></a></div></div>
-
-        <p class="figure-detail">紅框是「拖曳或選擇 .xlsx 檔（上限 200MB）」的主上傳控制項，不是合併新報表。</p></div>
-        </figure>
+      <div class="tip">建議先用同一份來源檔試跑一遍，確認欄位、底色與公版貼值一致，再投入正式班別資料。</div>
+      <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作</div><img src="assets/step1-upload.png" alt="工具初始畫面" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step1-upload.png" alt="工具初始畫面－手機操作" /></div>
+        <figcaption>圖 1：工具主畫面（上傳區與下方工項表格區位置）</figcaption>
+      </figure>
     </section>
 
     <section id="workflow" class="panel">
@@ -206,21 +195,14 @@
         <div class="tag">Step 1</div>
         <h3>上傳來源報表並確認解析成功</h3>
         <ol>
-          <li>在上傳區放入 ESP 匯出的施工報表。點選最上方「拖曳或選擇 .xlsx 檔（上限 200MB）」紅框中的文字，或拖曳到這個區域；不要點下方的「合併新報表 .xlsx」。</li>
-          <li>確認畫面已載入資料列與欄位數。選擇含「施工報表管理」工作表的原始來源檔；讀取成功後，下方可編輯工項表格應出現資料列。</li>
-          <li>先看是否有明顯異常（例如筆數明顯不對）。確認實際筆數與欄位數符合來源；若沒有資料列或筆數明顯不符，先檢查來源檔及欄位對應，不要繼續下一步。</li>
+          <li>在上傳區放入 ESP 匯出的施工報表。</li>
+          <li>確認畫面已載入資料列與欄位數。</li>
+          <li>先看是否有明顯異常（例如筆數明顯不對）。</li>
         </ol>
-        <figure class="fig-large original-figure" data-original-figure="2">
-          <figcaption class="original-caption">圖 2：上傳解析成功後的實際畫面（含上傳區、篩選列與可編輯工項表格）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>1-3</b> 電腦操作</div><a class="sop-original" href="assets/step1-result-row.png" target="_blank" rel="noopener" aria-label="放大電腦操作：實際第二筆 Site P2 欄"><img src="assets/step1-result-row.png" alt="電腦操作：紅框標示實際第二筆 Site P2 欄" /></a></div><div class="device-screen mobile"><div class="view-label"><b>1-3</b> 手機操作</div><a class="sop-original" href="assets/mobile-step1-result-row.png" target="_blank" rel="noopener" aria-label="放大手機操作：實際第二筆 Site P2 欄"><img src="assets/mobile-step1-result-row.png" alt="手機操作：紅框標示實際第二筆 Site P2 欄" /></a></div></div>
-
-        <p class="figure-detail">紅框指出實際解析後第二筆合成工項的 Site P2 欄；兩筆工項已讀入，可橫向捲動核對工程名稱及全部欄位。</p></div>
-          <details class="figure-extra"><summary>補充操作圖 1：紅框是實際解析後的筆數（2 筆合成教學資料）。工項表格中兩筆原始教學標題也須完整顯示。</summary><div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>1-2</b> 電腦操作</div><a class="sop-original" href="assets/step1-result.png" target="_blank" rel="noopener" aria-label="放大電腦操作：實際筆數 2"><img src="assets/step1-result.png" alt="電腦操作：紅框標示實際筆數 2" /></a></div><div class="device-screen mobile"><div class="view-label"><b>1-2</b> 手機操作</div><a class="sop-original" href="assets/mobile-step1-result.png" target="_blank" rel="noopener" aria-label="放大手機操作：實際筆數 2"><img src="assets/mobile-step1-result.png" alt="手機操作：紅框標示實際筆數 2" /></a></div></div>
-
-        <p class="figure-detail">紅框是實際解析後的筆數（2 筆合成教學資料）。工項表格中兩筆原始教學標題也須完整顯示。</p></div></details>
-        </figure>
+        <figure class="fig-large">
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step1-result-row.png" alt="上傳解析成功（實際有工項）" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step1-result-row.png" alt="上傳解析成功（實際有工項）－手機操作" /></div>
+        <figcaption>圖 2：上傳解析成功後的實際畫面（含上傳區、篩選列與可編輯工項表格）（合成教學資料）</figcaption>
+      </figure>
       </article>
 
       <article class="step">
@@ -255,17 +237,10 @@
             <tr><td>已巡檢 / 未巡檢</td><td><code>巡檢人員</code> 有值且非 NA / 空值或 NA。</td></tr>
           </tbody>
         </table>
-        <figure class="fig-large original-figure" data-original-figure="3">
-          <figcaption class="original-caption">圖 3：按「待檢查」後的工項結果（含篩選按鈕列與資料列），可逐筆盤點並直接編修</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>2-1</b> 電腦操作</div><a class="sop-original" href="assets/step2-pending.png" target="_blank" rel="noopener" aria-label="放大電腦操作：待檢查"><img src="assets/step2-pending.png" alt="電腦操作：紅框標示待檢查" /></a></div><div class="device-screen mobile"><div class="view-label"><b>2-1</b> 手機操作</div><a class="sop-original" href="assets/mobile-step2-pending.png" target="_blank" rel="noopener" aria-label="放大手機操作：待檢查"><img src="assets/mobile-step2-pending.png" alt="手機操作：紅框標示待檢查" /></a></div></div>
-
-        <p class="figure-detail">紅框是「待檢查」按鈕；按下後僅顯示需要人工確認的工項。</p></div>
-          <details class="figure-extra"><summary>補充操作圖 1：在 Site 欄雙擊（手機快速點兩下），紅框輸入欄改為實際 Site，再按 Enter 確認。</summary><div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>2-2</b> 電腦操作</div><a class="sop-original" href="assets/step2-edit.png" target="_blank" rel="noopener" aria-label="放大電腦操作：Site 編輯輸入欄"><img src="assets/step2-edit.png" alt="電腦操作：紅框標示Site 編輯輸入欄" /></a></div><div class="device-screen mobile"><div class="view-label"><b>2-2</b> 手機操作</div><a class="sop-original" href="assets/mobile-step2-edit.png" target="_blank" rel="noopener" aria-label="放大手機操作：Site 編輯輸入欄"><img src="assets/mobile-step2-edit.png" alt="手機操作：紅框標示Site 編輯輸入欄" /></a></div></div>
-
-        <p class="figure-detail">在 Site 欄雙擊（手機快速點兩下），紅框輸入欄改為實際 Site，再按 Enter 確認。</p></div></details>
-        </figure>
+        <figure class="fig-large">
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step2-pending.png" alt="待檢查篩選結果（有工項）" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step2-pending.png" alt="待檢查篩選結果（有工項）－手機操作" /></div><div class="phone-example"><div class="device-label">手機操作（逐筆編修）</div><img src="assets/mobile-step2-edit.png" alt="待檢查工項逐筆編修－手機操作" /></div>
+        <figcaption>圖 3：按「待檢查」後的真實工項結果（含完整篩選按鈕列與資料列），可逐筆盤點並直接編修（合成教學資料）</figcaption>
+      </figure>
       </article>
 
       <article class="step">
@@ -278,28 +253,14 @@
           <li>此機制目的：<strong>遇到同工程名稱 + 施工位置的重複工項時，不必每天重改 Site</strong>。</li>
         </ol>
         <div class="tip">Site 覆寫規則是你的「經驗庫」。同樣條件再次出現時可直接沿用，縮短每日整理時間。</div>
-        <figure class="fig-large original-figure" data-original-figure="4">
-          <figcaption class="original-caption">圖 4：批次確認Site彈窗（有工項），可一次核定多筆待確認項目</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>3-2</b> 電腦操作</div><a class="sop-original" href="assets/step3-site-row.png" target="_blank" rel="noopener" aria-label="放大電腦操作：批次確認實際舊 → 新 Site 欄"><img src="assets/step3-site-row.png" alt="電腦操作：紅框標示批次確認實際舊 → 新 Site 欄" /></a></div><div class="device-screen mobile"><div class="view-label"><b>3-2</b> 手機操作</div><a class="sop-original" href="assets/mobile-step3-site-row.png" target="_blank" rel="noopener" aria-label="放大手機操作：批次確認實際舊 → 新 Site 欄"><img src="assets/mobile-step3-site-row.png" alt="手機操作：紅框標示批次確認實際舊 → 新 Site 欄" /></a></div></div>
-
-        <p class="figure-detail">紅框指出實際待核定工項的舊 → 新 Site 值，確認正確後再送出。</p></div>
-          <details class="figure-extra"><summary>補充操作圖 1：實際 Site 批次確認彈窗，核對合成教學工項更正後，按紅框「確認並記憶」。</summary><div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>3-3</b> 電腦操作</div><a class="sop-original" href="assets/step3-site-batch.png" target="_blank" rel="noopener" aria-label="放大電腦操作：確認並記憶"><img src="assets/step3-site-batch.png" alt="電腦操作：紅框標示確認並記憶" /></a></div><div class="device-screen mobile"><div class="view-label"><b>3-3</b> 手機操作</div><a class="sop-original" href="assets/mobile-step3-site-batch.png" target="_blank" rel="noopener" aria-label="放大手機操作：確認並記憶"><img src="assets/mobile-step3-site-batch.png" alt="手機操作：紅框標示確認並記憶" /></a></div></div>
-
-        <p class="figure-detail">實際 Site 批次確認彈窗，核對合成教學工項更正後，按紅框「確認並記憶」。</p></div></details>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="5">
-          <figcaption class="original-caption">圖 5：Site 覆寫規則區（匯入／匯出／批次確認／撤銷未確認）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>3-1</b> 電腦操作</div><a class="sop-original" href="assets/step3-site-rules.png" target="_blank" rel="noopener" aria-label="放大電腦操作：批次確認Site"><img src="assets/step3-site-rules.png" alt="電腦操作：紅框標示批次確認Site" /></a></div><div class="device-screen mobile"><div class="view-label"><b>3-1</b> 手機操作</div><a class="sop-original" href="assets/mobile-step3-site-rules.png" target="_blank" rel="noopener" aria-label="放大手機操作：批次確認Site"><img src="assets/mobile-step3-site-rules.png" alt="手機操作：紅框標示批次確認Site" /></a></div></div>
-
-        <p class="figure-detail">紅框只標示「批次確認Site」按鈕。完成 Site 編輯後按這一個按鈕。</p></div>
-          <details class="figure-extra"><summary>補充操作圖 1：紅框是「匯出 Site 覆寫規則(JSON)」，另存已確認的本機覆寫規則。</summary><div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>3-4</b> 電腦操作</div><a class="sop-original" href="assets/step3-site-export.png" target="_blank" rel="noopener" aria-label="放大電腦操作：匯出 Site 覆寫規則(JSON)"><img src="assets/step3-site-export.png" alt="電腦操作：紅框標示匯出 Site 覆寫規則(JSON)" /></a></div><div class="device-screen mobile"><div class="view-label"><b>3-4</b> 手機操作</div><a class="sop-original" href="assets/mobile-step3-site-export.png" target="_blank" rel="noopener" aria-label="放大手機操作：匯出 Site 覆寫規則(JSON)"><img src="assets/mobile-step3-site-export.png" alt="手機操作：紅框標示匯出 Site 覆寫規則(JSON)" /></a></div></div>
-
-        <p class="figure-detail">紅框是「匯出 Site 覆寫規則(JSON)」，另存已確認的本機覆寫規則。</p></div></details>
-        </figure>
+        <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step3-site-batch.png" alt="批次確認Site彈窗（有工項）" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step3-site-batch.png" alt="批次確認Site彈窗（有工項）－手機操作" /></div>
+        <figcaption>圖 4：批次確認Site彈窗（真實有工項），可一次核定多筆待確認項目（合成教學資料）</figcaption>
+      </figure>
+        <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step3-site-rules.png" alt="Site覆寫規則按鈕區" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step3-site-rules.png" alt="Site覆寫規則按鈕區－手機操作" /></div>
+        <figcaption>圖 5：Site 覆寫規則區（匯入/匯出/批次確認/撤銷未確認）（合成教學資料）</figcaption>
+      </figure>
       </article>
 
       <article class="step">
@@ -310,27 +271,18 @@
           <li>下方大表：施工件數統計 + 日/夜巡檢 + 單位統計。</li>
           <li>若你手動改了申請類別或其他關鍵欄位，上下統計大小表都會同步聯動變化。</li>
         </ol>
-        <figure class="fig-large original-figure" data-original-figure="6">
-          <figcaption class="original-caption">圖 6：上方 Site 小表（P1~P4、L1/L2/設備、已巡檢件數）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>4-1</b> 電腦操作</div><a class="sop-original" href="assets/step4-site-summary.png" target="_blank" rel="noopener" aria-label="放大電腦操作：Site 統計"><img src="assets/step4-site-summary.png" alt="電腦操作：紅框標示Site 統計" /></a></div><div class="device-screen mobile"><div class="view-label"><b>4-1</b> 手機操作</div><a class="sop-original" href="assets/mobile-step4-site-summary.png" target="_blank" rel="noopener" aria-label="放大手機操作：Site 統計"><img src="assets/mobile-step4-site-summary.png" alt="手機操作：紅框標示Site 統計" /></a></div></div>
-
-        <p class="figure-detail">紅框是上方「Site 統計」標題；展開後核對 P1~P4、L1/L2/設備、已巡檢件數。</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="7">
-          <figcaption class="original-caption">圖 7：上方申請類別下拉選單（切換後會聯動更新上下統計）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>4-2</b> 電腦操作</div><a class="sop-original" href="assets/step4-permit-menu.png" target="_blank" rel="noopener" aria-label="放大電腦操作：上方申請類別篩選選單"><img src="assets/step4-permit-menu.png" alt="電腦操作：紅框標示上方申請類別篩選選單" /></a></div><div class="device-screen mobile"><div class="view-label"><b>4-2</b> 手機操作</div><a class="sop-original" href="assets/mobile-step4-permit-menu.png" target="_blank" rel="noopener" aria-label="放大手機操作：上方申請類別篩選選單"><img src="assets/mobile-step4-permit-menu.png" alt="手機操作：紅框標示上方申請類別篩選選單" /></a></div></div>
-
-        <p class="figure-detail">上方申請類別下拉選單，紅框為目前選取的類別；切換後會統計目前篩選結果。需要單獨修改工項時才使用資料列的許可證編輯器。</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="8">
-          <figcaption class="original-caption">圖 8：下方統計大表主表（放大檢核：施工件數、廠務/設備分佈、P1~P4 Level 統計）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>4-3</b> 電腦操作</div><a class="sop-original" href="assets/step4-statistics.png" target="_blank" rel="noopener" aria-label="放大電腦操作：統計大表的單位欄"><img src="assets/step4-statistics.png" alt="電腦操作：紅框標示統計大表的單位欄" /></a></div><div class="device-screen mobile"><div class="view-label"><b>4-3</b> 手機操作</div><a class="sop-original" href="assets/mobile-step4-statistics.png" target="_blank" rel="noopener" aria-label="放大手機操作：統計大表的單位欄"><img src="assets/mobile-step4-statistics.png" alt="手機操作：紅框標示統計大表的單位欄" /></a></div></div>
-
-        <p class="figure-detail">紅框指出下方統計大表的「單位」欄；其餘統計與多欄資料可往下及橫向捲動核對。</p></div>
-        </figure>
+        <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step4-site-summary.png" alt="Site小表" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step4-site-summary.png" alt="Site小表－手機操作" /></div>
+        <figcaption>圖 6：上方 Site 小表（P1~P4、L1/L2/設備、已巡檢件數）（合成教學資料）</figcaption>
+      </figure>
+        <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作</div><img src="assets/original-figure-07.png" alt="申請類別下拉展開" /></div><div class="phone-example"><div class="device-label">手機操作（選取申請類別）</div><img src="assets/mobile-step4-permit-menu.png" alt="申請類別下拉展開－手機操作" /></div>
+        <figcaption>圖 7：展開申請類別下拉選單（切換後會聯動更新上下統計）</figcaption>
+      </figure>
+        <figure class="fig-large">
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step4-statistics.png" alt="統計大表主表（放大檢核）" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step4-statistics.png" alt="統計大表主表（放大檢核）－手機操作" /></div>
+        <figcaption>圖 8：下方統計大表主表（放大檢核：施工件數、廠務/設備分佈、P1~P4 Level 統計）（合成教學資料）</figcaption>
+      </figure>
       </article>
 
       <article class="step">
@@ -341,29 +293,18 @@
           <li>若只需目前篩選群組，可用 <code>下載篩選處理結果.xlsx</code>。</li>
           <li>需要貼回公版時，可用 <code>複製 ISEP~消防中斷欄位</code>，並搭配下方統計大表件數一起貼回。</li>
         </ol>
-        <figure class="fig-large original-figure" data-original-figure="9">
-          <figcaption class="original-caption">圖 9：下載與一鍵複製按鈕區（下載處理結果.xlsx／下載篩選處理結果.xlsx／複製 ISEP~消防中斷欄位）</figcaption>
-          <div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>5-1</b> 電腦操作</div><a class="sop-original" href="assets/step5-export-controls.png" target="_blank" rel="noopener" aria-label="放大電腦操作：下載處理結果.xlsx"><img src="assets/step5-export-controls.png" alt="電腦操作：紅框標示下載處理結果.xlsx" /></a></div><div class="device-screen mobile"><div class="view-label"><b>5-1</b> 手機操作</div><a class="sop-original" href="assets/mobile-step5-export-controls.png" target="_blank" rel="noopener" aria-label="放大手機操作：下載處理結果.xlsx"><img src="assets/mobile-step5-export-controls.png" alt="手機操作：紅框標示下載處理結果.xlsx" /></a></div></div>
-
-        <p class="figure-detail">紅框是「下載處理結果.xlsx」，下載完整整理結果。</p></div>
-          <details class="figure-extra"><summary>補充操作圖 1：先選定篩選群組，再按紅框「下載篩選處理結果.xlsx」，只輸出目前篩選工項。</summary><div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>5-2</b> 電腦操作</div><a class="sop-original" href="assets/step5-filtered-export.png" target="_blank" rel="noopener" aria-label="放大電腦操作：下載篩選處理結果.xlsx"><img src="assets/step5-filtered-export.png" alt="電腦操作：紅框標示下載篩選處理結果.xlsx" /></a></div><div class="device-screen mobile"><div class="view-label"><b>5-2</b> 手機操作</div><a class="sop-original" href="assets/mobile-step5-filtered-export.png" target="_blank" rel="noopener" aria-label="放大手機操作：下載篩選處理結果.xlsx"><img src="assets/mobile-step5-filtered-export.png" alt="手機操作：紅框標示下載篩選處理結果.xlsx" /></a></div></div>
-
-        <p class="figure-detail">先選定篩選群組，再按紅框「下載篩選處理結果.xlsx」，只輸出目前篩選工項。</p></div></details>
-          <details class="figure-extra"><summary>補充操作圖 2：紅框是「複製 ISEP~消防中斷欄位」，用於貼回公版。</summary><div class="figure-view">
-          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>5-3</b> 電腦操作</div><a class="sop-original" href="assets/step5-copy-control.png" target="_blank" rel="noopener" aria-label="放大電腦操作：複製 ISEP~消防中斷欄位"><img src="assets/step5-copy-control.png" alt="電腦操作：紅框標示複製 ISEP~消防中斷欄位" /></a></div><div class="device-screen mobile"><div class="view-label"><b>5-3</b> 手機操作</div><a class="sop-original" href="assets/mobile-step5-copy-control.png" target="_blank" rel="noopener" aria-label="放大手機操作：複製 ISEP~消防中斷欄位"><img src="assets/mobile-step5-copy-control.png" alt="手機操作：紅框標示複製 ISEP~消防中斷欄位" /></a></div></div>
-
-        <p class="figure-detail">紅框是「複製 ISEP~消防中斷欄位」，用於貼回公版。</p></div></details>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="10">
-          <figcaption class="original-caption">圖 10：按「複製 ISEP~消防中斷欄位」後的提示（含筆數與底色統計）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>實際瀏覽器回傳的合成教學複製提示</strong><p>已複製 2 筆（ISEP負責工程師 ~ 消防中斷/火警隔離，不含標題列；格式：ClipboardItem(HTML)）</p><p>底色列統計（僅 Site~簽退時間）：L1=1、L2=0、NA+15=0、白底=1</p></div><p class="figure-detail">實際複製提示文字；測試使用隔離的教學資料剪貼簿，不是現場紀錄。</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="11">
-          <figcaption class="original-caption">圖 11：下載處理結果.xlsx 外觀（合成教學欄位示意）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>施工位置</th></tr></thead><tbody><tr class="sample-l1"><td>教學工程師</td><td>P3</td><td>廠務L1</td><td>教學範例工項 A</td><td>教學區域 A</td></tr><tr><td>教學工程師</td><td>P2</td><td>一般作業</td><td>教學範例工項 B</td><td>教學區域 B</td></tr></tbody></table></div><p class="figure-detail">下載整理結果的對應欄位示意（節錄欄位；以實際下載檔為準）</p></div>
-        </figure>
+        <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step5-export-controls.png" alt="下載與一鍵複製按鈕區（全量/篩選/複製 ISEP~消防中斷欄位）" /></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step5-export-controls.png" alt="下載與一鍵複製按鈕區（全量/篩選/複製 ISEP~消防中斷欄位）－手機操作" /></div>
+        <figcaption>圖 9：下載與一鍵複製按鈕區（下載處理結果.xlsx / 下載篩選處理結果.xlsx / 複製 ISEP~消防中斷欄位）（合成教學資料）</figcaption>
+      </figure>
+        <figure>
+        <div class="desktop-example"><div class="device-label">電腦操作（合成教學資料實際畫面）</div><img src="assets/step5-copy-control.png" alt="一鍵複製提示視窗（筆數與底色統計）" /></div><div class="synthetic-prompt"><strong>合成教學資料實際複製提示</strong><p>已複製 2 筆（ISEP負責工程師 ~ 消防中斷/火警隔離，不含標題列；格式：ClipboardItem(HTML)）</p><p>底色列統計（僅 Site~簽退時間）：L1=1、L2=0、NA+15=0、白底=1</p></div><div class="phone-example"><div class="device-label">手機操作</div><img src="assets/mobile-step5-copy-control.png" alt="一鍵複製提示視窗（筆數與底色統計）－手機操作" /></div>
+        <figcaption>圖 10：按「複製 ISEP~消防中斷欄位」後的提示（含筆數與底色統計）（合成教學資料）</figcaption>
+      </figure>
+        <figure class="fig-large">
+        <div class="synthetic-sheet" role="group" aria-label="下載處理結果.xlsx（合成教學）"><div class="sheet-title">下載處理結果.xlsx（合成教學）</div><table class="sheet-grid"><thead><tr><th>編碼</th><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>課別</th><th>工程申請人</th><th>電話</th><th>施工廠商</th><th>出工人數</th><th>施工位置</th><th>危險性作業施工許可</th><th>簽到時間</th><th>簽退時間</th><th>消防中斷/火警隔離</th><th>實際巡檢人員</th><th>日期</th></tr></thead><tbody><tr><td>1</td><td>教學工程師</td><td class="sheet-colored">P3</td><td class="sheet-colored">廠務L1</td><td class="sheet-colored">教學範例工項 A</td><td class="sheet-colored">教學單位</td><td class="sheet-colored">教學人員</td><td class="sheet-colored">—</td><td class="sheet-colored">教學廠商</td><td class="sheet-colored">2</td><td class="sheet-colored">教學區域 A</td><td class="sheet-colored">待確認類別</td><td class="sheet-colored">08:00</td><td class="sheet-colored">17:00</td><td> </td><td> </td><td> </td></tr><tr><td>2</td><td>教學工程師</td><td>P2</td><td>一般作業</td><td>教學範例工項 B</td><td>教學單位</td><td>教學人員</td><td>—</td><td>教學廠商</td><td>1</td><td>教學區域 B</td><td>1.一般作業</td><td>08:30</td><td>17:00</td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr></tbody></table></div>
+        <figcaption>圖 11：下載處理結果.xlsx 外觀（合成教學工作表示意）</figcaption>
+      </figure>
       </article>
 
       <article class="step">
@@ -377,26 +318,26 @@
           <li>再貼上網頁統計大表對應件數到公版統計區。</li>
         </ol>
         <div class="warn">若已手動改申請類別，請務必用最新統計結果覆蓋公版統計區，不要沿用舊件數。</div>
-        <figure class="fig-large original-figure" data-original-figure="12">
-          <figcaption class="original-caption">圖 12：公版流程 Step 1（清空前；合成教學示意）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>施工位置</th></tr></thead><tbody><tr class="sample-l1"><td>舊教學值</td><td>P1</td><td>廠務L1</td><td>舊教學工項</td><td>教學區域</td></tr></tbody></table></div><p class="figure-detail">清空前：保留表頭，辨識舊資料列與舊底色</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="13">
-          <figcaption class="original-caption">圖 13：公版流程 Step 2（清空資料列內容與底色，保留表頭欄位）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>施工位置</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p class="figure-detail">清空舊資料列內容與底色，保留表頭欄位</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="14">
-          <figcaption class="original-caption">圖 14：公版流程 Step 3（新增空白資料列，準備貼上整理結果）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>施工位置</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p class="figure-detail">新增足夠空白資料列，準備貼上整理結果</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="15">
-          <figcaption class="original-caption">圖 15：公版流程 Step 4（貼上整理後工項內容，含底色）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>施工位置</th></tr></thead><tbody><tr class="sample-l1"><td>教學工程師</td><td>P3</td><td>廠務L1</td><td>教學範例工項 A</td><td>教學區域 A</td></tr><tr><td>教學工程師</td><td>P2</td><td>一般作業</td><td>教學範例工項 B</td><td>教學區域 B</td></tr></tbody></table></div><p class="figure-detail">貼上兩筆整理後合成工項（含底色）</p></div>
-        </figure>
-        <figure class="fig-large original-figure" data-original-figure="16">
-          <figcaption class="original-caption">圖 16：公版流程 Step 5（貼上統計大表件數到公版統計區）</figcaption>
-          <div class="figure-view"><div class="teaching-example"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>項目</th><th>教學件數</th></tr></thead><tbody><tr><td>預計施工項目</td><td>2</td></tr><tr><td>新增施工項目</td><td>0</td></tr><tr><td>取消施工項目</td><td>0</td></tr><tr><td>實際施工項目</td><td>2</td></tr></tbody></table></div><p class="figure-detail">將最新統計件數貼回對應位置</p></div>
-        </figure>
+        <figure class="fig-large">
+        <div class="synthetic-sheet" role="group" aria-label="施工管制表（合成教學）"><div class="sheet-title">施工管制表（合成教學）</div><table class="sheet-grid"><thead><tr><th>編碼</th><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>課別</th><th>工程申請人</th><th>電話</th><th>施工廠商</th><th>出工人數</th><th>施工位置</th><th>危險性作業施工許可</th><th>簽到時間</th><th>簽退時間</th><th>消防中斷/火警隔離</th><th>實際巡檢人員</th><th>日期</th></tr></thead><tbody><tr><td>1</td><td>教學工程師</td><td class="sheet-colored">P1</td><td class="sheet-colored">廠務L1</td><td class="sheet-colored">舊教學工項</td><td class="sheet-colored">教學單位</td><td class="sheet-colored">教學人員</td><td class="sheet-colored">—</td><td class="sheet-colored">教學廠商</td><td class="sheet-colored">2</td><td class="sheet-colored">教學區域</td><td class="sheet-colored">待確認類別</td><td class="sheet-colored">08:00</td><td class="sheet-colored">17:00</td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr></tbody></table></div>
+        <figcaption>圖 12：公版流程 Step 1（清空前；合成教學公版示意）</figcaption>
+      </figure>
+        <figure class="fig-large">
+        <div class="synthetic-sheet" role="group" aria-label="施工管制表（合成教學）"><div class="sheet-title">施工管制表（合成教學）</div><table class="sheet-grid"><thead><tr><th>編碼</th><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>課別</th><th>工程申請人</th><th>電話</th><th>施工廠商</th><th>出工人數</th><th>施工位置</th><th>危險性作業施工許可</th><th>簽到時間</th><th>簽退時間</th><th>消防中斷/火警隔離</th><th>實際巡檢人員</th><th>日期</th></tr></thead><tbody><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr></tbody></table></div>
+        <figcaption>圖 13：公版流程 Step 2（清空資料列內容與底色，保留表頭欄位）（合成教學公版示意）</figcaption>
+      </figure>
+        <figure class="fig-large">
+        <div class="synthetic-sheet" role="group" aria-label="施工管制表（合成教學）"><div class="sheet-title">施工管制表（合成教學）</div><table class="sheet-grid"><thead><tr><th>編碼</th><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>課別</th><th>工程申請人</th><th>電話</th><th>施工廠商</th><th>出工人數</th><th>施工位置</th><th>危險性作業施工許可</th><th>簽到時間</th><th>簽退時間</th><th>消防中斷/火警隔離</th><th>實際巡檢人員</th><th>日期</th></tr></thead><tbody><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr></tbody></table></div>
+        <figcaption>圖 14：公版流程 Step 3（新增空白資料列，準備貼上整理結果）（合成教學公版示意）</figcaption>
+      </figure>
+        <figure class="fig-large">
+        <div class="synthetic-sheet" role="group" aria-label="施工管制表（合成教學）"><div class="sheet-title">施工管制表（合成教學）</div><table class="sheet-grid"><thead><tr><th>編碼</th><th>ISEP負責工程師</th><th>Site</th><th>高風險作業</th><th>工程名稱及內容</th><th>課別</th><th>工程申請人</th><th>電話</th><th>施工廠商</th><th>出工人數</th><th>施工位置</th><th>危險性作業施工許可</th><th>簽到時間</th><th>簽退時間</th><th>消防中斷/火警隔離</th><th>實際巡檢人員</th><th>日期</th></tr></thead><tbody><tr><td>1</td><td>教學工程師</td><td class="sheet-colored">P3</td><td class="sheet-colored">廠務L1</td><td class="sheet-colored">教學範例工項 A</td><td class="sheet-colored">教學單位</td><td class="sheet-colored">教學人員</td><td class="sheet-colored">—</td><td class="sheet-colored">教學廠商</td><td class="sheet-colored">2</td><td class="sheet-colored">教學區域 A</td><td class="sheet-colored">待確認類別</td><td class="sheet-colored">08:00</td><td class="sheet-colored">17:00</td><td> </td><td> </td><td> </td></tr><tr><td>2</td><td>教學工程師</td><td>P2</td><td>一般作業</td><td>教學範例工項 B</td><td>教學單位</td><td>教學人員</td><td>—</td><td>教學廠商</td><td>1</td><td>教學區域 B</td><td>1.一般作業</td><td>08:30</td><td>17:00</td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td></tr></tbody></table></div>
+        <figcaption>圖 15：公版流程 Step 4（貼上整理後工項內容，含底色）（合成教學公版示意）</figcaption>
+      </figure>
+        <figure class="fig-large">
+        <div class="synthetic-sheet" role="group" aria-label="公版統計區（合成教學）"><div class="sheet-title">施工件數統計（合成教學）</div><table class="sheet-grid sheet-summary"><thead><tr><th>項目</th><th>教學件數</th><th>Site</th><th>Level 1</th><th>Level 2</th></tr></thead><tbody><tr><td>預計施工項目</td><td>2</td><td>P3</td><td>1</td><td>0</td></tr><tr><td>新增施工項目</td><td>0</td><td>P2</td><td>0</td><td>0</td></tr><tr><td>取消施工項目</td><td>0</td><td>P1</td><td>0</td><td>0</td></tr><tr><td>實際施工項目</td><td>2</td><td>P4</td><td>0</td><td>0</td></tr></tbody></table></div>
+        <figcaption>圖 16：公版流程 Step 5（貼上統計大表件數到公版統計區）（合成教學公版示意）</figcaption>
+      </figure>
       </article>
     </section>
 
