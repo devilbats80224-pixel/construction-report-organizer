@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
-  const assets={'/app/':'index.html','/app/index.html':'index.html','/app/migration/':'migration/index.html','/app/migration/index.html':'migration/index.html','/app/migration/page.mjs':'migration/page.mjs','/app/migration/restore.mjs':'migration/restore.mjs','/app/migration/style.css':'migration/style.css'};
+  const assets={'/app/':'index.html','/app/index.html':'index.html','/app/migration/':'migration/index.html','/app/migration/index.html':'migration/index.html','/app/migration/page.mjs':'migration/page.mjs','/app/migration/ready.mjs':'migration/ready.mjs','/app/migration/restore.mjs':'migration/restore.mjs','/app/migration/style.css':'migration/style.css'};
   const asset=assets[path];if(!asset){res.writeHead(404);res.end();return;}
   res.setHeader('content-type',asset.endsWith('.mjs')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');
   res.end(readFileSync(resolve(site,asset)));
@@ -86,12 +86,12 @@ try{
   const values=[['erc_filter_logic_rules_v1',JSON.stringify({'site:P2':{mode:'all',conditions:[{field:'Site',op:'equals',value:'P2'}]}})],['erc_filter_button_order_v1',JSON.stringify(['site:P2','site:P1'])],['erc_dept_filter_groups_v1',JSON.stringify([{id:'demo',label:'教學示範',values:['TEST']}])]];
   const before=await restorePage.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),values.map(x=>x[0]));
   assert.deepEqual(before,[null,null,null],'Fresh homepage must not persist generated defaults before explicit restore');
-  await restorePage.locator('#legacySettingsRestore').click();await restorePage.locator('#backup').waitFor();
+  await restorePage.locator('#legacySettingsRestore').click();await restorePage.locator('#backup').waitFor();await restorePage.waitForFunction(()=>!document.getElementById('backup').disabled);
   await restorePage.locator('#backup').setInputFiles({name:'synthetic-restore.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'construction-legacy-settings-v1',entries:values.map(([key,value])=>({key,value}))}))});
   await restorePage.locator('#restore').waitFor();await restorePage.waitForFunction(()=>!document.getElementById('restore').disabled);
   await restorePage.locator('#restore').click();await restorePage.waitForFunction(()=>document.getElementById('status').textContent.includes('已讀回確認'));
   assert.deepEqual(await restorePage.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),values.map(x=>x[0])),values.map(x=>x[1]));
-  await restorePage.reload();await restorePage.locator('#backup').setInputFiles({name:'synthetic-conflict.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'construction-legacy-settings-v1',entries:[{key:values[0][0],value:'{}'},{key:'erc_zoom_pct',value:'125'}]}))});
+  await restorePage.reload();await restorePage.waitForFunction(()=>!document.getElementById('backup').disabled);await restorePage.locator('#backup').setInputFiles({name:'synthetic-conflict.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'construction-legacy-settings-v1',entries:[{key:values[0][0],value:'{}'},{key:'erc_zoom_pct',value:'125'}]}))});
   await restorePage.waitForFunction(()=>document.getElementById('status').textContent.includes('不同的新版設定'));
   assert.equal(await restorePage.locator('#restore').isDisabled(),true);assert.equal(await restorePage.evaluate(()=>localStorage.getItem('erc_zoom_pct')),null);
   assert.deepEqual(await restorePage.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),values.map(x=>x[0])),values.map(x=>x[1]));

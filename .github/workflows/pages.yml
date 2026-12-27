@@ -31,6 +31,14 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install exact Chromium and mobile WebKit
         run: npx playwright install --with-deps chromium webkit
+      - name: Actual delayed migration module readiness
+        run: |
+          set -o pipefail
+          node checks/migration-ready.mjs 2>&1 | tee "$RUNNER_TEMP/migration-ready.log" || {
+            printf '### Migration input readiness failed\nExpected: exact old race reproduced and current actual local restore/readback.\nActual / first failing case:\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/migration-ready.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
       - name: Actual hosted and single-file browser regression
         run: |
           set -o pipefail
