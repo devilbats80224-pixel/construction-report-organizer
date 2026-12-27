@@ -14683,6 +14683,11 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
     return out;
   }
 
+  // Reading generated defaults on first open must not occupy legacy restore keys.
+  function hasStoredFilterSetting(key){
+    try{ return localStorage.getItem(key) !== null; }catch(_){ return false; }
+  }
+
   function saveFilterRules(map){
     try{ localStorage.setItem(ERC_FILTER_RULES_KEY, JSON.stringify(map || {})); }catch(_){}
   }
@@ -14752,7 +14757,7 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
     var nextOrder = orderedKeys.join("\u0001");
     if(prevOrder !== nextOrder){
       FILTER_BUTTON_ORDER = orderedKeys.slice();
-      saveFilterButtonOrder(FILTER_BUTTON_ORDER);
+      if(hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)) saveFilterButtonOrder(FILTER_BUTTON_ORDER);
     }
     var orderMap = new Map();
     orderedKeys.forEach(function(key, idx){
@@ -15374,7 +15379,7 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
       }
     }
     var defaults = cloneDeptGroups(DEFAULT_DEPT_GROUPS);
-    if(applyDeptGroupMigrations(defaults)) saveDeptGroups(defaults);
+    applyDeptGroupMigrations(defaults);
     return defaults;
   }
 
@@ -15406,14 +15411,14 @@ window.__ercFixHeaderOverlap = fixHeaderOverlap;
     var prevStr = JSON.stringify(FILTER_RULES || {});
     var nextStr = JSON.stringify(nextRules || {});
     FILTER_RULES = nextRules;
-    if(prevStr !== nextStr){
+    if(prevStr !== nextStr && hasStoredFilterSetting(ERC_FILTER_RULES_KEY)){
       saveFilterRules(FILTER_RULES);
     }
     var nextOrder = normalizeFilterButtonOrderByDefs(defs, FILTER_BUTTON_ORDER);
     var prevOrder = Array.isArray(FILTER_BUTTON_ORDER) ? FILTER_BUTTON_ORDER.join("\u0001") : "";
     var nextOrderStr = nextOrder.join("\u0001");
     FILTER_BUTTON_ORDER = nextOrder;
-    if(prevOrder !== nextOrderStr){
+    if(prevOrder !== nextOrderStr && hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)){
       saveFilterButtonOrder(FILTER_BUTTON_ORDER);
     }
   })();
