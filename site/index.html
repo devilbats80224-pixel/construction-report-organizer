@@ -19193,5 +19193,58 @@ function importPermitRules_Final(input){
   }, 900);
 })();
 </script>
+<!-- BEGIN exact local file-only restore -->
+<style id="offline-legacy-restore-style">#offline-legacy-restore-dialog:not([open]){display:none!important}#offline-legacy-restore-dialog{max-width:min(90vw,560px);padding:20px;border:1px solid #94a3b8;border-radius:12px}#offline-legacy-restore-dialog label,#offline-legacy-restore-dialog input{display:block;margin:12px 0}#offline-legacy-restore-dialog::backdrop{background:#0008}</style>
+<dialog id="offline-legacy-restore-dialog"><h2>舊版完整設定還原（離線）</h2><p>選取舊版備份，僅處理這份離線檔案的本機設定，不上傳也不覆蓋不同的既有值。</p><label>選擇舊版設定備份 <input id="offline-legacy-backup" type="file" accept=".json,application/json"></label><p id="offline-legacy-status" role="status">尚未選取檔案。</p><button id="offline-legacy-restore" type="button" disabled>確認還原完整設定</button><button id="offline-legacy-close" type="button">關閉</button><p>還原確認後，關閉本頁並重新開啟同一份 HTML，核對設定。</p></dialog>
+<script id="offline-legacy-restore-script">
+(function(){
+if(location.protocol!=='file:')return;
+// BEGIN exact shared restore core
+const CONSTRUCTION_KEYS=Object.freeze(['erc_column_mapping_v1','erc_site_overrides_v1','erc_site_overrides','erc_filter_logic_rules_v1','erc_filter_button_order_v1','erc_dept_filter_groups_v1','erc_site_rules_v4','erc_header_height_px','erc_header_height_user','erc_zoom_pct','erc_gap_debug',...Array.from({length:8},(_,i)=>'erc_permit_rules_v'+(i+1))]);
+const scalars=new Set(['erc_header_height_px','erc_header_height_user','erc_zoom_pct','erc_gap_debug']);
+function readConstructionBackup(input){
+ if(!input||input.schema!=='construction-legacy-settings-v1'||!Array.isArray(input.entries)||input.entries.length<1||input.entries.length>CONSTRUCTION_KEYS.length)throw Error('不是舊版施工設定備份');
+ const seen=new Set();let length=0;
+ return Object.freeze(input.entries.map(e=>{
+  if(!e||Object.keys(e).length!==2||!CONSTRUCTION_KEYS.includes(e.key)||seen.has(e.key)||typeof e.value!=='string')throw Error('備份含未知或重複的設定');
+  seen.add(e.key);length+=e.value.length;if(length>8*1024*1024)throw Error('備份太大');
+  if(scalars.has(e.key)){if(!/^(?:true|false|[0-9]+(?:[.][0-9]+)?)$/u.test(e.value))throw Error('舊版數值設定格式不符');}
+  else{let v;try{v=JSON.parse(e.value);}catch{throw Error('舊版 JSON 設定格式不符');}if(!v||typeof v!=='object')throw Error('舊版設定格式不符');}
+  return Object.freeze({key:e.key,value:e.value});
+ }));
+}
+function previewConstructionRestore(input,storage){
+ const entries=readConstructionBackup(input),missing=[],same=[],conflicts=[];
+ for(const e of entries){const v=storage.getItem(e.key);if(v===null)missing.push(e);else if(v===e.value)same.push(e);else conflicts.push(e.key);}
+ return Object.freeze({entries,missing:Object.freeze(missing),same:Object.freeze(same),conflicts:Object.freeze(conflicts)});
+}
+function restoreConstructionBackup(input,storage){
+ const plan=previewConstructionRestore(input,storage);
+ if(plan.conflicts.length)return {applied:false,conflicts:plan.conflicts.length,added:0,same:plan.same.length};
+ const inserted=[];
+ try{
+  for(const e of plan.entries){const current=storage.getItem(e.key);if(current===e.value)continue;if(current!==null)throw Error('設定已變更');
+   storage.setItem(e.key,e.value);inserted.push(e);if(storage.getItem(e.key)!==e.value)throw Error('讀回不符');}
+  if(plan.entries.some(e=>storage.getItem(e.key)!==e.value))throw Error('讀回不符');
+  return {applied:true,conflicts:0,added:inserted.length,same:plan.entries.length-inserted.length};
+ }catch{
+  let rollbackHeld=0;
+  for(const e of inserted.reverse()){try{if(storage.getItem(e.key)===e.value)storage.removeItem(e.key);else rollbackHeld++;}catch{rollbackHeld++;}}
+  return {applied:false,conflicts:0,added:0,same:plan.same.length,rollbackHeld};
+ }
+}
+// END exact shared restore core
+// BEGIN exact shared restore UI
+const file=document.getElementById('offline-legacy-backup'),status=document.getElementById('offline-legacy-status'),button=document.getElementById('offline-legacy-restore');let pending=null,generation=0;
+file.addEventListener('change',async()=>{const g=++generation;pending=null;button.disabled=true;const f=file.files?.[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('檔案太大');const input=JSON.parse(await f.text());if(g!==generation)return;const p=previewConstructionRestore(input,localStorage);status.textContent=p.conflicts.length?'發現 '+p.conflicts.length+' 項不同的新版設定，未寫入任何資料。':'找到 '+p.entries.length+' 項設定：可新增 '+p.missing.length+' 項、已相同 '+p.same.length+' 項。';if(!p.conflicts.length){pending=input;button.disabled=false;}}catch{if(g===generation)status.textContent='無法完整確認備份，未寫入任何資料。';}});
+button.addEventListener('click',()=>{if(!pending)return;button.disabled=true;try{const r=restoreConstructionBackup(pending,localStorage);status.textContent=r.applied?'已讀回確認：新增 '+r.added+' 項、相同 '+r.same+' 項。請返回新版核對。':'還原未完成或有衝突；未覆蓋既有設定，請保留備份並核對。';}catch{status.textContent='還原未完成，請保留備份。';}finally{pending=null;}});
+// END exact shared restore UI
+const dialog=document.getElementById('offline-legacy-restore-dialog'),closeButton=document.getElementById('offline-legacy-close');
+document.getElementById('legacySettingsRestore').addEventListener('click',e=>{e.preventDefault();dialog.showModal();});
+closeButton.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{generation++;pending=null;button.disabled=true;file.value='';status.textContent='尚未選取檔案。';});
+})();
+</script>
+<!-- END exact local file-only restore -->
 </body>
 </html>

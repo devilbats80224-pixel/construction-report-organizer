@@ -99,6 +99,19 @@ try{
   const offline=await browser.newContext({offline:true,viewport:{width:1440,height:1000},serviceWorkers:'block'});
   const offlinePage=await offline.newPage();offlinePage.on('pageerror',()=>errors.push('offline pageerror'));
   await offlinePage.goto(pathToFileURL(resolve(site,'index.html')).href);
+  const offlineURL=offlinePage.url();await offlinePage.locator('#legacySettingsRestore').click();await offlinePage.locator('#offline-legacy-restore-dialog[open]').waitFor();
+  assert.equal(offlinePage.url(),offlineURL,'downloaded single HTML stays on the exact offline file');
+  const offlineFile=offlinePage.locator('#offline-legacy-backup');
+  await offlineFile.setInputFiles({name:'synthetic-restore.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'construction-legacy-settings-v1',entries:values.map(([key,value])=>({key,value}))}))});
+  await offlinePage.waitForFunction(()=>!document.getElementById('offline-legacy-restore').disabled);
+  await offlinePage.locator('#offline-legacy-restore').click();await offlinePage.waitForFunction(()=>document.getElementById('offline-legacy-status').textContent.includes('已讀回確認'));
+  assert.deepEqual(await offlinePage.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),values.map(x=>x[0])),values.map(x=>x[1]));
+  await offlineFile.setInputFiles({name:'synthetic-conflict.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'construction-legacy-settings-v1',entries:[{key:values[0][0],value:'{}'},{key:'erc_zoom_pct',value:'125'}]}))});
+  await offlinePage.waitForFunction(()=>document.getElementById('offline-legacy-status').textContent.includes('不同的新版設定'));
+  assert.equal(await offlinePage.locator('#offline-legacy-restore').isDisabled(),true);assert.equal(await offlinePage.evaluate(()=>localStorage.getItem('erc_zoom_pct')),null);
+  assert.deepEqual(await offlinePage.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),values.map(x=>x[0])),values.map(x=>x[1]));
+  await offlinePage.locator('#offline-legacy-close').click();await offlinePage.locator('#offline-legacy-restore-dialog').waitFor({state:'hidden'});
+
   await importSynthetic(offlinePage);
   assert.deepEqual(errors,[]);await offline.close();
   console.log('Actual hosted and local single-file synthetic import, pending edit, export regression PASS');

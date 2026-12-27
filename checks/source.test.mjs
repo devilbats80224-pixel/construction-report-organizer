@@ -55,12 +55,20 @@ test('correct actual upload geometry, current synthetic screenshots and no produ
  // entrance was inserted; every original application byte must still match.
  const restoreLink='\n      <a href="./migration/" id="legacySettingsRestore">舊版完整設定還原（本機）</a>';
  assert.equal(app.split(restoreLink).length,2,'exact sole compatibility link');
- let captureApp=app.replace(restoreLink,'');
+ const localRestore=app.match(/<!-- BEGIN exact local file-only restore -->[\s\S]*?<!-- END exact local file-only restore -->\n/)?.[0];
+ assert.ok(localRestore,'single file actual restore module exists');
+ const sharedCore=read('migration/restore.mjs').toString('utf8').replaceAll('export ','');
+ const sharedPage=read('migration/page.mjs').toString('utf8').split('\n').slice(1).join('\n').replace(/getElementById\('(backup|status|restore)'\)/g,(_m,id)=>"getElementById('offline-legacy-"+id+"')");
+ assert.ok(localRestore.includes('// BEGIN exact shared restore core\n'+sharedCore+'// END exact shared restore core'));
+ assert.ok(localRestore.includes('// BEGIN exact shared restore UI\n'+sharedPage+'// END exact shared restore UI'));
+ assert.match(localRestore,/if\(location\.protocol!=='file:'\)return;/);
+ const hostedCaptureApp=app.replace(localRestore,'');
+ let captureApp=hostedCaptureApp.replace(restoreLink,'');
  // Only exact changes to lazy persistence of fresh generated defaults may be
  // reversed for the historical desktop screenshot; tested separately below.
  const lazyChanges=[["      if(hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)) saveFilterButtonOrder(FILTER_BUTTON_ORDER);\n    }\n    var orderMap", "      saveFilterButtonOrder(FILTER_BUTTON_ORDER);\n    }\n    var orderMap"], ["  // Reading generated defaults on first open must not occupy legacy restore keys.\n  function hasStoredFilterSetting(key){\n    try{ return localStorage.getItem(key) !== null; }catch(_){ return false; }\n  }\n\n  function saveFilterRules(map){", "  function saveFilterRules(map){"], ["    applyDeptGroupMigrations(defaults);", "    if(applyDeptGroupMigrations(defaults)) saveDeptGroups(defaults);"], ["    if(prevStr !== nextStr && hasStoredFilterSetting(ERC_FILTER_RULES_KEY)){\n      saveFilterRules(FILTER_RULES);", "    if(prevStr !== nextStr){\n      saveFilterRules(FILTER_RULES);"], ["    if(prevOrder !== nextOrderStr && hasStoredFilterSetting(ERC_FILTER_BUTTON_ORDER_KEY)){\n      saveFilterButtonOrder(FILTER_BUTTON_ORDER);", "    if(prevOrder !== nextOrderStr){\n      saveFilterButtonOrder(FILTER_BUTTON_ORDER);"]];
  for(const [current,previous] of lazyChanges){assert.equal(captureApp.split(current).length,2);captureApp=captureApp.replace(current,previous);}
- let mobileSource=app;for(const [current,previous] of lazyChanges){assert.equal(mobileSource.split(current).length,2);mobileSource=mobileSource.replace(current,previous);}
+ let mobileSource=hostedCaptureApp;for(const [current,previous] of lazyChanges){assert.equal(mobileSource.split(current).length,2);mobileSource=mobileSource.replace(current,previous);}
  const desktop=captureApp.replace(/<style id="construction-mobile-sop">[\s\S]*?<\/style>\n/,'')
  .replace('    // 雙擊／觸控雙點：共用外掛編輯器\n    const handleCellDoubleActivation = function(e, cell){','    // 雙擊：開啟外掛編輯器\n    table.on("cellDblClick", function(e, cell){')
  .replace('        showOverlayEditor(cell);\n      }catch(err){}\n    };\n    table.on("cellDblClick", handleCellDoubleActivation);\n    table.on("cellDblTap", handleCellDoubleActivation);\n\n    // 同步 Row Checkbox','        showOverlayEditor(cell);\n      }catch(err){}\n    });\n\n    // 同步 Row Checkbox')
