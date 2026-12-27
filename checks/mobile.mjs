@@ -127,6 +127,8 @@ try{
   // The authored Step 4 means the TOP category filter, not an editable permit cell.
   const category=page.locator('#ercCategorySelect');
   await category.scrollIntoViewIfNeeded();
+  // App schedules category options asynchronously after table/permit events.
+  await page.waitForFunction(()=>[...document.querySelector('#ercCategorySelect').options].some(o=>o.value),{},{timeout:4000});
   const available=await category.locator('option').evaluateAll(nodes=>nodes.map(e=>({value:e.value,label:e.textContent.trim()})).filter(x=>x.value));
   assert.ok(available.length,'actual parsed report must populate category filter');
   await category.selectOption(available[0].value);
