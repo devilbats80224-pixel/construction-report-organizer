@@ -59,7 +59,7 @@ const exactActions=[
  ['step3-site-batch.png','3-3','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]',/^確認並記憶$/],
  ['step3-site-export.png','3-4','#btnExportOverrides',/匯出 Site 覆寫規則/],
  ['step4-site-summary.png','4-1','#ercCatSummary summary',/Site 統計/],
- ['step4-permit-menu.png','4-2','#ercCategorySelect',/全部/],
+ ['step4-permit-menu.png','4-2','#ercCategorySelect',/\S/],
  ['step4-statistics.png','4-3','#ercSummaryContainer .erc-summary-table th',/單位/],
  ['step5-export-controls.png','5-1','#btnDownload',/^下載處理結果.xlsx$/],
  ['step5-filtered-export.png','5-2','#btnDownloadFiltered',/^下載篩選處理結果.xlsx$/],

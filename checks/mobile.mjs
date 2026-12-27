@@ -41,7 +41,7 @@ async function image(page,name,selector,number,expected,{textOnly=false}={}){
   const height=desktop&&!fullContext?Math.min(h,Math.max(240,Math.ceil(r.height+170))):h;
   const x=desktop?Math.floor(Math.max(0,Math.min(w-width,r.x+r.width/2-width/2))):0;
   const y=desktop?Math.floor(Math.max(0,Math.min(h-height,r.y+r.height/2-height/2))):0;
-  const label=((e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement)?e.value:(e.innerText??e.textContent??'')).trim();
+  const label=(e instanceof HTMLSelectElement?[...e.selectedOptions].map(o=>o.textContent.trim()).join(' / '):(e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement)?e.value:(e.innerText??e.textContent??'')).trim();
   return {rect:{x:r.x,y:r.y,width:r.width,height:r.height,viewportWidth:w,viewportHeight:h},clip:{x,y,width,height},label};
  },{n:number,textOnly,desktop,fullContext:!name.startsWith("appendix-")});
  assert.match(proof.label,expected,'exact visible action label for '+selector);
@@ -131,7 +131,8 @@ try{
   assert.ok(available.length,'actual parsed report must populate category filter');
   await category.selectOption(available[0].value);
   await page.waitForFunction(()=>window.table.getRows('active').length>0&&window.table.getRows('active').length<=2);
-  await image(page,'step4-permit-menu.png','#ercCategorySelect','4-2',/全部/);
+  assert.equal(await category.evaluate(e=>e.selectedOptions[0].textContent.trim()),available[0].label);
+  await image(page,'step4-permit-menu.png','#ercCategorySelect','4-2',/\S/);
   await category.selectOption('');await page.waitForFunction(()=>window.table.getRows('active').length===2);
   await image(page,'step4-statistics.png','#ercSummaryContainer .erc-summary-table th','4-3',/單位/);
   await image(page,'step5-export-controls.png','#btnDownload','5-1',/^下載處理結果.xlsx$/);
