@@ -935,6 +935,7 @@ body{
     <div class="ruleio">
       <input type="file" id="overrideFile" accept="application/json" style="display:none;">
       <button id="btnImportOverrides" type="button" onclick="ercTriggerOverrideImport()">匯入 Site 覆寫規則(JSON)</button>
+      <a href="./migration/" id="legacySettingsRestore">舊版完整設定還原（本機）</a>
       <button id="btnExportOverrides" type="button" onclick="ercExportOverridesToJson()">匯出 Site 覆寫規則(JSON)</button>
       <button id="btnClearOverrides" type="button" title="清除本機 Site 覆寫" onclick="ercClearOverridesLocal()">清除本機覆寫</button>
       <button id="btnReviewPendingOverrides" type="button" onclick="ercOpenSiteBatchModal()" disabled>批次確認Site</button>
