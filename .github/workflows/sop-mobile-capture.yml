@@ -2,6 +2,10 @@ name: Exact desktop and mobile synthetic SOP capture
 on:
   workflow_dispatch:
     inputs:
+      original_guide_only:
+        description: Actual restored historical original guide with inline phone figures and print
+        type: boolean
+        default: false
       settings_fit_only:
         description: Actual old versus new mobile rule settings dialogs
         type: boolean
@@ -30,7 +34,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
       - name: Actual desktop Chromium and mobile WebKit exact action capture
-        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only }}
+        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only }}
         env:
           SOP_CAPTURE_DIR: ${{ runner.temp }}/construction-mobile-capture
           SOP_CAPTURE_ONLY: ${{ inputs.only_action }}
@@ -43,13 +47,25 @@ jobs:
             exit 1
           }
       - name: Actual Android Chromium and iOS WebKit viewport matrix
-        if: inputs.responsive_only && !inputs.settings_fit_only
+        if: inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only
         run: node checks/responsive.mjs
       - name: Actual exact previous versus current mobile settings layout
         if: inputs.settings_fit_only
         run: node checks/rule-settings-responsive.mjs
+      - name: Actual original guide desktop and phone visual proof and print
+        if: inputs.original_guide_only
+        env:
+          SOP_VIEWER_CAPTURE_DIR: ${{ runner.temp }}/original-guide-visual
+        run: node checks/sop-viewer.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only }}
+        if: inputs.original_guide_only
+        with:
+          name: original-guide-visual-proof
+          path: ${{ runner.temp }}/original-guide-visual
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only }}
         with:
           name: construction-paired-exact-actions
           path: ${{ runner.temp }}/construction-mobile-capture

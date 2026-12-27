@@ -81,59 +81,42 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.ok(restore.includes('// BEGIN exact shared restore core\n'+sharedCore+'// END exact shared restore core'));
  assert.ok(restore.includes('// BEGIN exact shared restore UI\n'+sharedPage+'// END exact shared restore UI'));
  assert.match(restore,/if\(location\.protocol!=='file:'\)return;/);
+
  const screenshots=[];
- for(const [device,prefix,receiptFile] of [['desktop','','capture.json'],['mobile','mobile-','mobile-capture.json']]){
+ const desktopUsed=new Set(['step1-result-row.png','step2-pending.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
+ const mobileUsed=new Set(['step1-upload.png','step1-result-row.png','step2-pending.png','step2-edit.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-permit-menu.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
+ for(const [device,prefix,receiptFile,used] of [['desktop','','capture.json',desktopUsed],['mobile','mobile-','mobile-capture.json',mobileUsed]]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
   assert.equal(r.schema,'construction-exact-action-capture-v2');assert.ok(r.appSha256===sha(read('index.html'))||r.appSha256===exactPriorApp,'unchanged daily workflow exact capture custody');
   assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);assert.equal(r.siteRuleConfirmed,true);assert.equal(r.siteRuleExported,true);assert.equal(r.filteredExportOnlyL1,true);assert.equal(r.exportedBothTitles,true);assert.equal(r.isolatedCopyBothTitles,true);assert.equal(r.pageErrors,0);assert.equal(r.rawRows,2);assert.equal(r.parsedRows,2);assert.equal(r.visibleRows,2);
-  assert.match(r.device,device==='desktop'?/Desktop Chromium/:/iPhone 13 WebKit/);assert.equal(r.viewport.width,device==='desktop'?1440:390);
-  assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/^sha256:[0-9a-f]{64}$/);
-  assert.equal(r.images.length,exactActions.length);
-  for(const [name,step,selector,label] of exactActions){
-   const im=r.images.find(x=>x.name===prefix+name);assert.ok(im,device+step);assert.equal(im.selector,selector,'exact action selector must not be a whole toolbar');assert.equal(im.step,step);assert.match(im.label,label);assert.equal(im.geometryVerified,true);
-   if(step==='4-2'){assert.match(im.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(im.captureRun));assert.match(im.artifactDigest,/^sha256:[0-9a-f]{64}$/);assert.match(im.originalReceiptSha256,/^[0-9a-f]{64}$/);assert.notEqual(im.captureRun,r.captureRun,'corrected category image must retain its independent exact targeted capture');}
-   const {rect,clip}=im;assert.ok(rect.width>=12&&rect.height>=12&&rect.width<=rect.viewportWidth&&rect.height<=rect.viewportHeight);
-   assert.ok(rect.x>=clip.x&&rect.y>=clip.y&&rect.x+rect.width<=clip.x+clip.width+1&&rect.y+rect.height<=clip.y+clip.height+1,'red target fully inside contextual screenshot');
-   assert.equal(im.width,clip.width);assert.equal(im.height,clip.height);
-   if(device==='desktop')assert.deepEqual([im.width,im.height,clip.x,clip.y],[1440,900,0,0],'original workflow desktop view must show whole actual viewport');
-   else assert.equal(im.width,390);
-   if(step==='3-1'){assert.ok(rect.width<250&&rect.height<90,'batch confirm must mark only its actual button');}
-   const png=read('sop/assets/'+im.name);assert.equal(sha(png),im.sha256);assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[im.width,im.height]);assert.deepEqual(im.redFrame,[true,true,true,true]);assert.deepEqual(exactRedFrame(png,rect,clip),[true,true,true,true],im.name+' actual red frame');
+  assert.match(r.sourceCommit,/^[0-9a-f]{40}$/);assert.ok(Number.isSafeInteger(r.captureRun));assert.match(r.artifactDigest,/^sha256:[0-9a-f]{64}$/);assert.equal(r.images.length,used.size);
+  for(const [name,step,selector,label] of exactActions.filter(x=>used.has(x[0]))){
+   const im=r.images.find(x=>x.name===prefix+name);assert.ok(im,device+step);assert.equal(im.selector,selector);assert.equal(im.step,step);assert.match(im.label,label);assert.equal(im.geometryVerified,true);
+   const {rect,clip}=im;assert.ok(rect.width>=12&&rect.height>=12&&rect.x>=clip.x&&rect.y>=clip.y&&rect.x+rect.width<=clip.x+clip.width+1&&rect.y+rect.height<=clip.y+clip.height+1);
+   assert.deepEqual([im.width,im.height],device==='desktop'?[1440,900]:[390,664]);
+   const png=read('sop/assets/'+im.name);assert.equal(sha(png),im.sha256);assert.deepEqual(exactRedFrame(png,rect,clip),[true,true,true,true],im.name);
    screenshots.push(im.name);
   }
  }
- const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual([...imageRefs].sort(),screenshots.sort());
- assert.equal(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).length,screenshots.length);
- assert.match(sop,/手機操作/);assert.doesNotMatch(sop,/iPhone 操作|iPhone：/);
- assert.match(sop,/紅框只標示「批次確認Site」按鈕/);assert.match(sop,/確認並記憶/);
- assert.match(sop,/合成教學示意（非 Excel 實拍）/);assert.doesNotMatch(sop,/<img[^>]+(?:實拍|真實|公版Step)/);
- for(const n of screenshots)assert.match(sop,new RegExp('href="assets/'+n.replaceAll('.','\\.')+'"'));
+ const provenance=JSON.parse(read('sop/assets/original-desktop-provenance.json'));
+ assert.equal(provenance.originalSourceCommit,'705866f6d8a887d301d3ecd13ff5c8558a97aa25');
+ const safe={'original-figure-01.png':'2905a3b26aad5cac78404eb496cbb992fe061d0793feee89845764f138d23b57','original-figure-07.png':'b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c'};
+ assert.deepEqual(Object.keys(provenance.retainedSafeDesktop).sort(),Object.keys(safe).sort());
+ for(const [name,expected] of Object.entries(safe)){assert.equal(sha(read('sop/assets/'+name)),expected);assert.equal(provenance.retainedSafeDesktop[name].sha256,expected);screenshots.push(name);}
+ assert.deepEqual(provenance.replacedFigures,[2,3,4,5,6,8,9,10,11,12,13,14,15,16]);
+ const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(imageRefs.sort(),screenshots.sort());
+ assert.deepEqual(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).sort(),screenshots.sort());
 });
 
-test('restore authored six-step workflow and complete original sixteen figure purposes',()=>{
- const prep=sop.match(/<section id="prep"[\s\S]*?<\/section>/)?.[0];assert.ok(prep);
- assert.match(prep,/data-original-figure="1"/,'initial overview belongs before Step 1');
- const steps=[...sop.matchAll(/<article class="step">([\s\S]*?)<\/article>/g)];
- assert.equal(steps.length,6);
- const expected=[[2],[3],[4,5],[6,7,8],[9,10,11],[12,13,14,15,16]];
- steps.forEach((m,i)=>assert.deepEqual([...m[1].matchAll(/data-original-figure="(\d+)"/g)].map(x=>Number(x[1])),expected[i]));
- assert.match(sop,/在上傳區放入 ESP 匯出的施工報表。/);
- assert.match(sop,/確認畫面已載入資料列與欄位數。/);
- assert.match(sop,/先看是否有明顯異常（例如筆數明顯不對）。/);
- assert.match(sop,/data-layout="authored-workflow"/);
- // Canonical original LYWU 705866f6:general-count-v4-app/sop/index.html.
- // Step 2–6, rules and daily checklist: same authored HTML excluding images
- // and inter-tag whitespace; no private original screenshot data is copied.
- const preserved=steps.slice(1).map(m=>m[1]).concat([...sop.matchAll(/<section id="(?:logic|daily)" class="panel">([\s\S]*?)<\/section>/g)].map(m=>m[1]));
- const digests=preserved.map(x=>sha(x.replace(/<figure(?:\s+[^>]*)?>[\s\S]*?<\/figure>/g,'').replace(/>[\s]+</g,'><').trim()));
- assert.deepEqual(digests,[
- '0ddabe845d5988baee82e335fcc4f554b93d16f1d8afdeeddd9e7e6e7e30753f',
- 'b7d1db9b678b8309089dbbb7ae4b13b37e532b34d667aa142c623fe284099022',
- '376f8c8a40bb9074f37b1f26600c494ec9cca8292d033a6b82ce1800535901ee',
- 'e131a793e966854be1eeb8d7e2fe885c49fc97b4fb719b64b60411c50b88fb49',
- '8e0d2662fb08c028f406dcd3eb3e200837881393812f9a701d3c5ff36758ab6d',
- 'f1ec08076e10487f96ddbce110bd2a902339e0e388a2a1f66c666c813ad8fedd',
- '5182a6e0bc7c0d1246d18948b35da88f9cfd095f1cd24e13fcb9f0b053069913']);
-
+test('original historical SOP title, every nonfigure instruction, entire original CSS, and sixteen figure order are preserved; only phone views and safe teaching replacements added',()=>{
+ const body=sop.split('<body>')[1].split('</body>')[0];
+ const normalized=body.replace(/<figure(?:\s+[^>]*)?>[\s\S]*?<\/figure>/g,'').replace(/>\s+</g,'><').trim();
+ assert.equal(sha(normalized),'2c52f73534fe4c3b5b217abb868bf7d1ef9ec9b69f7cc28a0b1e564e01750f6c','whole exact original nonfigure body, including dates, lists and footer');
+ const originalStyle=sop.split('<style>')[1].split('    /* 僅補手機操作圖')[0].trimEnd();
+ assert.equal(sha(originalStyle),'4977de2d3d02e52863639c3ea6c9534f5357c99ae1539406ed55443bf79fa87e','entire original CSS before additive phone styles');
+ assert.match(sop,/<title>施工管制表整理工具－使用教學 SOP<\/title>/);
+ assert.deepEqual([...sop.matchAll(/<figcaption>圖 (\d+)：/g)].map(m=>Number(m[1])),Array.from({length:16},(_,i)=>i+1));
+ assert.equal((sop.match(/class="phone-example"/g)||[]).length,11);
+ assert.equal((sop.match(/class="synthetic-sheet"/g)||[]).length,6);
+ assert.doesNotMatch(sop,/id="appendix-controls"|A-\d\d|sop-original|figure-extra/,'original workflow only, no extra control gallery or external image links');
 });

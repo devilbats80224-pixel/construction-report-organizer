@@ -1,0 +1,33 @@
+{
+  "originalSourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
+  "originalSourcePath": "general-count-v4-app/sop/index.html",
+  "retainedSafeDesktop": {
+    "original-figure-01.png": {
+      "sourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
+      "sourcePath": "general-count-v4-app/sop/assets/01_初始畫面.png",
+      "sha256": "2905a3b26aad5cac78404eb496cbb992fe061d0793feee89845764f138d23b57"
+    },
+    "original-figure-07.png": {
+      "sourceCommit": "705866f6d8a887d301d3ecd13ff5c8558a97aa25",
+      "sourcePath": "general-count-v4-app/sop/assets/66_申請類別下拉展開.png",
+      "sha256": "b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c"
+    }
+  },
+  "replacedFigures": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "reason": "Original figures contain actual work rows, applicant identifiers, operational counts or company-specific workbook/template; use verified synthetic current operations instead of republishing work records."
+}
