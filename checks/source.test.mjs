@@ -87,7 +87,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
    const {rect,clip}=im;assert.ok(rect.width>=12&&rect.height>=12&&rect.width<=rect.viewportWidth&&rect.height<=rect.viewportHeight);
    assert.ok(rect.x>=clip.x&&rect.y>=clip.y&&rect.x+rect.width<=clip.x+clip.width+1&&rect.y+rect.height<=clip.y+clip.height+1,'red target fully inside contextual screenshot');
    assert.equal(im.width,clip.width);assert.equal(im.height,clip.height);
-   if(device==='desktop')assert.ok(im.width>=480&&im.width<=800&&im.height>=240&&im.height<=600,'contextual not stretched or thin desktop crop');
+   if(device==='desktop')assert.deepEqual([im.width,im.height,clip.x,clip.y],[1440,900,0,0],'original workflow desktop view must show whole actual viewport');
    else assert.equal(im.width,390);
    if(step==='3-1'){assert.ok(rect.width<250&&rect.height<90,'batch confirm must mark only its actual button');}
    const png=read('sop/assets/'+im.name);assert.equal(sha(png),im.sha256);assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[im.width,im.height]);assert.deepEqual(im.redFrame,[true,true,true,true]);assert.deepEqual(exactRedFrame(png,rect,clip),[true,true,true,true],im.name+' actual red frame');
@@ -101,4 +101,17 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.match(sop,/紅框只標示「批次確認Site」按鈕/);assert.match(sop,/確認並記憶/);
  assert.match(sop,/合成教學示意（非 Excel 實拍）/);assert.doesNotMatch(sop,/<img[^>]+(?:實拍|真實|公版Step)/);
  for(const n of screenshots)assert.match(sop,new RegExp('href="assets/'+n.replaceAll('.','\\.')+'"'));
+});
+
+test('restore authored six-step workflow and complete original sixteen figure purposes',()=>{
+ const prep=sop.match(/<section id="prep"[\s\S]*?<\/section>/)?.[0];assert.ok(prep);
+ assert.match(prep,/data-original-figure="1"/,'initial overview belongs before Step 1');
+ const steps=[...sop.matchAll(/<article class="step">([\s\S]*?)<\/article>/g)];
+ assert.equal(steps.length,6);
+ const expected=[[2],[3],[4,5],[6,7,8],[9,10,11],[12,13,14,15,16]];
+ steps.forEach((m,i)=>assert.deepEqual([...m[1].matchAll(/data-original-figure="(\d+)"/g)].map(x=>Number(x[1])),expected[i]));
+ assert.match(sop,/在上傳區放入 ESP 匯出的施工報表。/);
+ assert.match(sop,/確認畫面已載入資料列與欄位數。/);
+ assert.match(sop,/先看是否有明顯異常（例如筆數明顯不對）。/);
+ assert.match(sop,/data-layout="authored-workflow"/);
 });

@@ -21,6 +21,8 @@ try{
    const context=await browser.newContext({...device,serviceWorkers:'block'});const unexpected=[];await context.route('**/*',r=>{if(!r.request().url().startsWith(url)){unexpected.push('unexpected external request');return r.abort();}return r.continue();});
    const page=await context.newPage();const errors=[];page.on('pageerror',()=>errors.push('page error'));
    await page.goto(url);await page.locator('.device-screens img').first().waitFor();
+   assert.equal(await page.locator('figure[data-original-figure]').count(),16);
+   for(const detail of await page.locator('details.figure-extra').all()){await detail.locator('summary').click();assert.equal(await detail.evaluate(e=>e.open),true);}
    await page.waitForFunction(()=>Array.from(document.querySelectorAll('.device-screens img')).every(e=>e.complete&&e.naturalWidth>0));
    const proof=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,labels:[...document.querySelectorAll('.view-label')].map(e=>e.innerText),pairs:[...document.querySelectorAll('.device-screens')].map(box=>{const d=box.querySelector('.desktop'),m=box.querySelector('.mobile');const imgs=[d,m].map(p=>{const im=p.querySelector('img'),a=im.closest('a'),r=im.getBoundingClientRect();return {w:r.width,h:r.height,nw:im.naturalWidth,nh:im.naturalHeight,href:a.getAttribute('href'),src:im.getAttribute('src'),target:a.target};});return {desktop:d.getBoundingClientRect().top,mobile:m.getBoundingClientRect().top,imgs};})}));
    assert.equal(proof.pairs.length,15);assert.equal(proof.labels.filter(t=>t.includes('手機操作')).length,15);assert.equal(proof.labels.filter(t=>t.includes('電腦操作')).length,15);assert.ok(!proof.labels.some(t=>t.includes('iPhone')));
