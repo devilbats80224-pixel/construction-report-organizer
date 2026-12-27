@@ -67,7 +67,8 @@ const exactActions=[
  ['step3-site-export.png','3-4','#btnExportOverrides',/匯出 Site 覆寫規則/],
  ['step4-site-summary.png','4-1','#ercCatSummary summary',/Site 統計/],
  ['step4-permit-menu.png','4-2','#ercCategorySelect',/\S/],
- ['step4-statistics.png','4-3','#ercSummaryContainer .erc-summary-table th',/單位/],
+ ['step4-statistics.png','4-3','#ercSummaryContainer .erc-summary-table th:nth-child(3)',/共計/],
+ ['step4-statistics-level.png','4-4','#ercSummaryContainer .erc-summary-table th:nth-child(4)',/共計/],
  ['step5-export-controls.png','5-1','#btnDownload',/^下載處理結果.xlsx$/],
  ['step5-filtered-export.png','5-2','#btnDownloadFiltered',/^下載篩選處理結果.xlsx$/],
  ['step5-copy-control.png','5-3','#btnCopyPhaseToFire',/複製 ISEP~消防中斷欄位/],
@@ -83,8 +84,8 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  assert.match(restore,/if\(location\.protocol!=='file:'\)return;/);
 
  const screenshots=[];
- const desktopUsed=new Set(['step1-upload.png','step1-result-row.png','step2-pending.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
- const mobileUsed=new Set(['step1-upload.png','step1-result-row.png','step2-pending.png','step2-edit.png','step3-site-batch.png','step3-site-rules.png','step4-site-summary.png','step4-permit-menu.png','step4-statistics.png','step5-export-controls.png','step5-copy-control.png']);
+ const desktopUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step3-site-batch.png", "step3-site-rules.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
+ const mobileUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step2-edit.png", "step3-site-batch.png", "step3-site-rules.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step4-statistics-level.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
  for(const [device,prefix,receiptFile,used] of [['desktop','','capture.json',desktopUsed],['mobile','mobile-','mobile-capture.json',mobileUsed]]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
   assert.equal(r.schema,'construction-exact-action-capture-v2');assert.ok(r.appSha256===sha(read('index.html'))||r.appSha256===exactPriorApp,'unchanged daily workflow exact capture custody');
@@ -100,10 +101,9 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  }
  const provenance=JSON.parse(read('sop/assets/original-desktop-provenance.json'));
  assert.equal(provenance.originalSourceCommit,'705866f6d8a887d301d3ecd13ff5c8558a97aa25');
- const safe={'original-figure-07.png':'b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c'};
- assert.deepEqual(Object.keys(provenance.retainedSafeDesktop).sort(),Object.keys(safe).sort());
- for(const [name,expected] of Object.entries(safe)){assert.equal(sha(read('sop/assets/'+name)),expected);assert.equal(provenance.retainedSafeDesktop[name].sha256,expected);screenshots.push(name);}
- assert.deepEqual(provenance.replacedFigures,[1,2,3,4,5,6,8,9,10,11,12,13,14,15,16]);
+ assert.deepEqual(provenance.retainedSafeDesktop,{});
+ assert.equal(provenance.replacedHistoricalDesktop['original-figure-07.png'].sha256,'b32704bd2fab58d6a13f927f93873682d60c76176cb9c35b467211740ebb4e8c');
+ assert.deepEqual(provenance.replacedFigures,Array.from({length:16},(_,i)=>i+1));
  const imageRefs=[...sop.matchAll(/<img[^>]+src="assets\/([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(imageRefs.sort(),screenshots.sort());
  assert.deepEqual(fs.readdirSync(path.join(site,'sop/assets')).filter(n=>n.endsWith('.png')).sort(),screenshots.sort());
 });
@@ -117,9 +117,9 @@ test('original historical SOP title, every nonfigure instruction, entire origina
  assert.match(sop,/<title>施工管制表整理工具－使用教學 SOP<\/title>/);
  assert.deepEqual([...sop.matchAll(/<figcaption>圖 (\d+)：/g)].map(m=>Number(m[1])),Array.from({length:16},(_,i)=>i+1));
  const originalCaptions=["圖 1：工具主畫面（上傳區與下方工項表格區位置）", "圖 2：上傳解析成功後的實際畫面（含上傳區、篩選列與可編輯工項表格）", "圖 3：按「待檢查」後的真實工項結果（含完整篩選按鈕列與資料列），可逐筆盤點並直接編修", "圖 4：批次確認Site彈窗（真實有工項），可一次核定多筆待確認項目", "圖 5：Site 覆寫規則區（匯入/匯出/批次確認/撤銷未確認）", "圖 6：上方 Site 小表（P1~P4、L1/L2/設備、已巡檢件數）", "圖 7：展開申請類別下拉選單（切換後會聯動更新上下統計）", "圖 8：下方統計大表主表（放大檢核：施工件數、廠務/設備分佈、P1~P4 Level 統計）", "圖 9：下載與一鍵複製按鈕區（下載處理結果.xlsx / 下載篩選處理結果.xlsx / 複製 ISEP~消防中斷欄位）", "圖 10：按「複製 ISEP~消防中斷欄位」後的提示（含筆數與底色統計）", "圖 11：下載處理結果.xlsx 外觀（以實際下載檔開啟，放大截圖）", "圖 12：公版流程 Step 1（清空前；實際開啟公版施工報表）", "圖 13：公版流程 Step 2（清空資料列內容與底色，保留表頭欄位）", "圖 14：公版流程 Step 3（新增空白資料列，準備貼上整理結果）", "圖 15：公版流程 Step 4（貼上整理後工項內容，含底色）", "圖 16：公版流程 Step 5（貼上統計大表件數到公版統計區）"];
- const expectedCaptions=originalCaptions.map((cap,index)=>{const i=index+1;if(i===1||i===7)return cap;if(i===11)return '圖 11：下載處理結果.xlsx 外觀（合成教學工作表示意）';if(i===12)return '圖 12：公版流程 Step 1（清空前；合成教學公版示意）';return cap+(i<=10?'（合成教學資料）':'（合成教學公版示意）');});
+ const expectedCaptions=originalCaptions.map((cap,index)=>{const i=index+1;if(i===1)return cap;const corrected={"2": "圖 2：上傳解析成功後，先核對筆數與欄位，再檢查可編輯工項資料列（合成教學資料）", "3": "圖 3：按「待檢查」篩選工項，再逐筆盤點並直接編修（合成教學資料）", "7": "圖 7：選取申請類別後，上下統計與工項結果聯動更新（合成教學資料）", "8": "圖 8：下方統計大表的「共計(項)」欄；手機可橫向滑動核對 P1～P4 Level 統計（合成教學資料）", "10": "圖 10：「複製 ISEP~消防中斷欄位」按鈕與實際複製後的筆數、底色統計（合成教學資料）"};if(corrected[i])return corrected[i];if(i===11)return '圖 11：下載處理結果.xlsx 外觀（合成教學工作表示意）';if(i===12)return '圖 12：公版流程 Step 1（清空前；合成教學公版示意）';return cap+(i<=10?'（合成教學資料）':'（合成教學公版示意）');});
  assert.deepEqual([...sop.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(m=>m[1]),expectedCaptions,'original captions unchanged except explicit truthful synthetic privacy labels');
- assert.equal((sop.match(/class="phone-example"/g)||[]).length,11);
+ assert.equal((sop.match(/class="phone-example"/g)||[]).length,14);
  assert.equal((sop.match(/class="synthetic-sheet"/g)||[]).length,6);
  assert.doesNotMatch(sop,/id="appendix-controls"|A-\d\d|sop-original|figure-extra/,'original workflow only, no extra control gallery or external image links');
 });
