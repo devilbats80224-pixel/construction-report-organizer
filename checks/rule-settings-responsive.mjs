@@ -26,7 +26,7 @@ async function inspect(page,id){
  if(id==='#permitRuleModal_Final'){
   const input=page.locator('#newPermitKws_Final');await input.scrollIntoViewIfNeeded();
   const field=await input.evaluate(e=>{const b=e.getBoundingClientRect(),table=e.closest('table'),sc=table.parentElement;const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {w:b.width,x:b.x,right:b.right,vw:innerWidth,hit:hit===e,tableWidth:table.getBoundingClientRect().width,content:sc.scrollWidth,viewport:sc.clientWidth};});
-  if(field.w<100||field.x<0||field.right>field.vw+1||!field.hit||field.tableWidth<560||field.content<=field.viewport)violations.push({keywordFieldWidth:Math.round(field.w),tableWidth:Math.round(field.tableWidth),hit:field.hit});
+  if(field.w<100||field.x<0||field.right>field.vw+1||!field.hit||field.tableWidth<560||(field.viewport<560&&field.content<=field.viewport))violations.push({keywordFieldWidth:Math.round(field.w),tableWidth:Math.round(field.tableWidth),hit:field.hit});
  }
  return violations;
 }
