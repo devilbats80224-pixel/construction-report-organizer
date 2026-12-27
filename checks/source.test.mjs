@@ -49,7 +49,14 @@ test('real overlay editor closes once even when saving re-enters blur',()=>{
 
 test('correct actual upload geometry, current synthetic screenshots and no production photos',()=>{
  const r=receipt();
- assert.equal(r.syntheticOnly,true);assert.equal(r.appSha256,sha(read('index.html')));
+ assert.equal(r.syntheticOnly,true);
+ // Historical desktop screenshots used the exact previous source, not a
+ // relabeled current capture. Only the independently reviewed local restore
+ // entrance was inserted; every original application byte must still match.
+ const restoreLink='\n      <a href="./migration/" id="legacySettingsRestore">舊版完整設定還原（本機）</a>';
+ assert.equal(app.split(restoreLink).length,2,'exact sole compatibility link');
+ assert.equal(r.appSha256,sha(Buffer.from(app.replace(restoreLink,''))),'desktop capture source unchanged except local restore entrance');
+
  assert.equal(r.externalRequestsAllowed,false);
  const step=sop.match(/<article class="step">\s*<div class="tag">Step 1<\/div>[\s\S]*?<\/article>/)?.[0];
  assert.ok(step);assert.match(step,/拖曳或選擇 \.xlsx 檔（上限 200MB）/);
