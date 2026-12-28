@@ -1,3 +1,4 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,14 +20,14 @@ const receipt=()=>JSON.parse(read('sop/assets/capture.json'));
 // dialogs. Reuse their exact prior capture only for this immutable CSS-only
 // change confined to those closed dialog IDs on narrow/touch screens.
 const mobileRuleStyle=app.match(/<style id="rule-settings-mobile-fit">[\s\S]*?<\/style>\n/)?.[0];
-const exactPriorApp=mobileRuleStyle&&sha(mobileRuleStyle)==='a664ac7239b3180a431b7aef2fb3499f265afbc851caf982b1585c126212c6a3'?sha(app.replace(mobileRuleStyle,'')):null;
+const exactPriorApp=mobileRuleStyle&&sha(mobileRuleStyle)==='a664ac7239b3180a431b7aef2fb3499f265afbc851caf982b1585c126212c6a3'?sha(fabhubPriorHtml(app,'index.html').replace(mobileRuleStyle,'')):null;
 assert.equal(exactPriorApp,'260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08');
 
 
 test('standalone single HTML is self-contained; no private seed or destructive foreign storage cleanup',()=>{
  assert.ok(app.length>1_000_000);
  assert.doesNotMatch(app,/<script[^>]+src\s*=/i);
- assert.doesNotMatch(app,/<link[^>]+href\s*=/i);
+ assert.doesNotMatch(fabhubPriorHtml(app,"index.html"),/<link[^>]+href\s*=/i);
  assert.doesNotMatch(app,/localStorage\.clear\s*\(/);
  assert.doesNotMatch(app,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/);
  assert.doesNotMatch(app,/\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,})/);
@@ -138,5 +139,4 @@ test('optional workflows use exact public four-row capture and preserve original
 
 
 // FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
-function fabhubPriorHtml(value,entry){const edits={"index.html":[["\n<!-- FabHub home icon v1 -->\n<link rel=\"manifest\" href=\"./manifest.webmanifest\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./fabhub-icon-180.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"./fabhub-icon-192.png\">\n<!-- /FabHub home icon v1 -->\n",""]]}[entry];let s=Buffer.isBuffer(value)?value.toString("utf8"):String(value);if(!edits)throw Error("unknown FabHub entry");for(const [after,before] of [...edits].reverse()){if(s.split(after).length!==2)throw Error("FabHub metadata not exact");s=s.replace(after,before);}return s;}
 test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"16080f642da3db4c81c9aab0dd3c1d951b9efd47f63d98d15e1a522996e1342b"},spec={"180":{"path":"fabhub-icon-180.png","sha":"177386b751e9c96ec6ef887d801ec9540a87a11d0c65a34c12bbf11122d5200c","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"24a6e51a8ab73af563f3be5c88f3f6410c681f150036d0242c7794eb45632823","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"c877ce013d1e2481b89d98eca1264bbfbec416169fd96920cf3c42edf736d2a3","purpose":"any maskable"}},expectedIdentity={"name":"施工報表整理","short_name":"施工報表","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
