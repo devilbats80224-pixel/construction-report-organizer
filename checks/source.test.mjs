@@ -1,3 +1,4 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,14 +20,14 @@ const receipt=()=>JSON.parse(read('sop/assets/capture.json'));
 // dialogs. Reuse their exact prior capture only for this immutable CSS-only
 // change confined to those closed dialog IDs on narrow/touch screens.
 const mobileRuleStyle=app.match(/<style id="rule-settings-mobile-fit">[\s\S]*?<\/style>\n/)?.[0];
-const exactPriorApp=mobileRuleStyle&&sha(mobileRuleStyle)==='a664ac7239b3180a431b7aef2fb3499f265afbc851caf982b1585c126212c6a3'?sha(app.replace(mobileRuleStyle,'')):null;
+const exactPriorApp=mobileRuleStyle&&sha(mobileRuleStyle)==='a664ac7239b3180a431b7aef2fb3499f265afbc851caf982b1585c126212c6a3'?sha(fabhubPriorHtml(app,'index.html').replace(mobileRuleStyle,'')):null;
 assert.equal(exactPriorApp,'260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08');
 
 
 test('standalone single HTML is self-contained; no private seed or destructive foreign storage cleanup',()=>{
  assert.ok(app.length>1_000_000);
  assert.doesNotMatch(app,/<script[^>]+src\s*=/i);
- assert.doesNotMatch(app,/<link[^>]+href\s*=/i);
+ assert.doesNotMatch(fabhubPriorHtml(app,"index.html"),/<link[^>]+href\s*=/i);
  assert.doesNotMatch(app,/localStorage\.clear\s*\(/);
  assert.doesNotMatch(app,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/);
  assert.doesNotMatch(app,/\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,})/);
@@ -89,7 +90,7 @@ test('exact current paired screenshots: actual target not generic toolbar, usabl
  const mobileUsed=new Set(["step1-upload.png", "step1-result.png", "step1-result-row.png", "step2-pending.png", "step2-edit.png", "step3-site-rules.png", "step3-site-export.png", "step4-site-summary.png", "step4-permit-menu.png", "step4-statistics.png", "step4-statistics-level.png", "step5-export-controls.png", "step5-filtered-export.png", "step5-copy-control.png"]);
  for(const [device,prefix,receiptFile,used] of [['desktop','','capture.json',desktopUsed],['mobile','mobile-','mobile-capture.json',mobileUsed]]){
   const r=JSON.parse(read('sop/assets/'+receiptFile));
-  assert.equal(r.schema,'construction-public-source-template-v1');assert.ok(r.appSha256===sha(read('index.html'))||r.appSha256===exactPriorApp);
+  assert.equal(r.schema,'construction-public-source-template-v1');assert.ok(r.appSha256===sha(fabhubPriorHtml(read('index.html'),'index.html'))||r.appSha256===exactPriorApp);
   assert.equal(r.sourceTemplateSha256,'008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6');assert.equal(r.sourceSheet,'處理結果');
   assert.deepEqual(r.sourceRows,[4,17,18,57].map(sourceRow=>({sourceRow,site:'P1',risk:'L1',category:'1.一般作業'})));
   assert.equal(r.rawRows,4);assert.equal(r.parsedRows,4);assert.equal(r.syntheticRows,false);assert.equal(r.privateFieldsBlank,true);assert.equal(r.publicSubsetOnly,true);assert.equal(r.externalRequestsAllowed,false);
@@ -131,7 +132,11 @@ test('original historical SOP title, every nonfigure instruction, entire origina
 test('optional workflows use exact public four-row capture and preserve original body/order',()=>{
  const r=JSON.parse(fs.readFileSync(new URL('./sop-intent-receipt.json',import.meta.url),'utf8'));assert.equal(r.sourceCommit,'4d3a0081b9fba2ef29fe0e04e777a5ddd6d103fd');assert.equal(r.captureRun,52143450576);
  const refs=[...appendix.matchAll(/src="assets\/([^"]+)"/g)].map(x=>x[1]),expected=[];
- for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,sha(read('index.html')));assert.equal(v.rawRows,4);assert.equal(v.parsedRows,4);assert.equal(v.publicSubsetOnly,true);assert.equal(v.privateFieldsBlank,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,4);for(const i of v.images){expected.push(i.name);const b=read('sop/assets/'+i.name);assert.equal(sha(b),i.sha256);assert.equal(i.geometryVerified,true);assert.deepEqual(exactRedFrame(b,i.rect,i.clip),[true,true,true,true]);}}
+ for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,sha(fabhubPriorHtml(read('index.html'),'index.html')));assert.equal(v.rawRows,4);assert.equal(v.parsedRows,4);assert.equal(v.publicSubsetOnly,true);assert.equal(v.privateFieldsBlank,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,4);for(const i of v.images){expected.push(i.name);const b=read('sop/assets/'+i.name);assert.equal(sha(b),i.sha256);assert.equal(i.geometryVerified,true);assert.deepEqual(exactRedFrame(b,i.rect,i.clip),[true,true,true,true]);}}
  assert.deepEqual(refs.sort(),expected.sort());assert.equal(new Set(refs).size,8);for(const x of ['尚未合併','套用欄位順序到畫面','清除自訂對應','未套用或變更規則'])assert.ok(appendix.includes(x));
  assert.ok(fullSop.indexOf('id="daily"')<fullSop.indexOf('id="sop-intent-appendix"'));
 });
+
+
+// FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
+test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"16080f642da3db4c81c9aab0dd3c1d951b9efd47f63d98d15e1a522996e1342b"},spec={"180":{"path":"fabhub-icon-180.png","sha":"177386b751e9c96ec6ef887d801ec9540a87a11d0c65a34c12bbf11122d5200c","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"24a6e51a8ab73af563f3be5c88f3f6410c681f150036d0242c7794eb45632823","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"c877ce013d1e2481b89d98eca1264bbfbec416169fd96920cf3c42edf736d2a3","purpose":"any maskable"}},expectedIdentity={"name":"施工報表整理","short_name":"施工報表","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
