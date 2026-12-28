@@ -1,3 +1,4 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
@@ -5,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {chromium,webkit,devices} from 'playwright';
 const src=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
 const block=src.match(/<style id="rule-settings-mobile-fit">[\s\S]*?<\/style>\n/)?.[0];assert.ok(block);
-const old=src.replace(block,'');
+const old=fabhubPriorHtml(src,'index.html').replace(block,'');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 assert.equal(hash(old),'260f2535f0bf3b26d9f5c712be6d44445c6b1f1960202815d599372597f64d08','exact previous app, not simulated old UI');
 const server=createServer((req,res)=>{const path=new URL(req.url,'http://127.0.0.1').pathname;if(path!=='/old/'&&path!=='/new/'){res.writeHead(404);res.end();return;}res.setHeader('content-type','text/html; charset=utf-8');res.end(path==='/old/'?old:src);});
