@@ -1,0 +1,375 @@
+{
+  "run": 52689404497,
+  "artifact": 18215317484,
+  "artifactSHA": "d84889fd39923622b6ddcacf28eddfa4b489f2a57d1c14245f7b555013cd3cdf",
+  "sourceCommit": "0a0b652",
+  "realPublicTemplate": true,
+  "privateFieldsBlank": true,
+  "confirmed": true,
+  "pendingAfter": 0,
+  "parsedRows": 4,
+  "sourceTemplateSHA": "008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6",
+  "appSHA": "2969262943ee59ff00b01fe298a1325d4ad3b3dceec183c3d0a0376915377bc3",
+  "images": [
+    {
+      "name": "actual-site-edit.png",
+      "step": "2-2",
+      "sha256": "e8579976e6559a838898ac5cb4507d1a29caf94a156e611f683d109732094dff",
+      "width": 1440,
+      "height": 900,
+      "selector": "#erc-overlay-editor",
+      "label": "P2",
+      "rect": {
+        "x": 183,
+        "y": 755.1875,
+        "width": 180,
+        "height": 71,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "actual-site-pending.png",
+      "step": "3-1",
+      "sha256": "92d4520b0d42212b5b717770067f4ab2a26861812d6d80ce3cb89fcae739c04a",
+      "width": 1440,
+      "height": 900,
+      "selector": "#btnReviewPendingOverrides",
+      "label": "批次確認Site",
+      "rect": {
+        "x": 674.59375,
+        "y": 434.1875,
+        "width": 96.96875,
+        "height": 32,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "actual-site-row.png",
+      "step": "3-2",
+      "sha256": "10995cf54405e3ac640de0bb56165b8c5e2df03fad1c1f19ebb64f5170e94913",
+      "width": 1440,
+      "height": 900,
+      "selector": "#ercSiteBatchTbody tr td:nth-child(2)",
+      "label": "P1 → P2",
+      "rect": {
+        "x": 247,
+        "y": 456.75,
+        "width": 120,
+        "height": 60,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "actual-site-reason.png",
+      "step": "3-3",
+      "sha256": "7ef9112012014e7bcf634e13bb93d65856963a03669eca95471abbffdc95ea9c",
+      "width": 1440,
+      "height": 900,
+      "selector": "#ercBatchOverrideReasonType",
+      "label": "依施工位置",
+      "rect": {
+        "x": 322,
+        "y": 370.75,
+        "width": 220,
+        "height": 35,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "actual-site-confirm.png",
+      "step": "3-4",
+      "sha256": "afb3b5e7476e3b8aedc567e89dc03e5f058bc674a7065aaceb9bb70b48d5e6c7",
+      "width": 1440,
+      "height": 900,
+      "selector": "#ercSiteBatchModal button[onclick=\"ercConfirmSelectedPending()\"]",
+      "label": "確認並記憶",
+      "rect": {
+        "x": 1159,
+        "y": 543.25,
+        "width": 95,
+        "height": 36,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "actual-site-result.png",
+      "step": "3-5",
+      "sha256": "86a439291127d613c0f24a522a56739f247021de6b412742ad7dd988299fa973",
+      "width": 1440,
+      "height": 900,
+      "selector": "#table .tabulator-row:first-child [tabulator-field=\"Site\"]",
+      "label": "P2\n手動",
+      "rect": {
+        "x": 183,
+        "y": 414.1875,
+        "width": 180,
+        "height": 71,
+        "viewportWidth": 1440,
+        "viewportHeight": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-actual-site-edit.png",
+      "step": "2-2",
+      "sha256": "879d7336e042b6e7feb1e69d345d5ee0aba07761bfb94318dee54f7a4485144b",
+      "width": 390,
+      "height": 664,
+      "selector": "#erc-overlay-editor",
+      "label": "P2",
+      "rect": {
+        "x": 175,
+        "y": 246.5625,
+        "width": 180,
+        "height": 71,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-actual-site-pending.png",
+      "step": "3-1",
+      "sha256": "5a5ae9e4086102c5371dbf76409ebf7b685aa8e56fb498bb3ddffa917af2784c",
+      "width": 390,
+      "height": 664,
+      "selector": "#btnReviewPendingOverrides",
+      "label": "批次確認Site",
+      "rect": {
+        "x": 17,
+        "y": 263.5625,
+        "width": 116.71875,
+        "height": 35,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-actual-site-row.png",
+      "step": "3-2",
+      "sha256": "b1f0f121341f5838b526e9cd36f11cc92416fa969b1c0aa0dd4da7cad042b802",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercSiteBatchTbody tr td:nth-child(2)",
+      "label": "P1 → P2",
+      "rect": {
+        "x": 92.59375,
+        "y": 343.171875,
+        "width": 120,
+        "height": 65.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-actual-site-reason.png",
+      "step": "3-3",
+      "sha256": "dc0eb8c663d419aaca878bcf4ea3b4ad4e25dde641e3ccb26a38fead7f0ea097",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercBatchOverrideReasonType",
+      "label": "依施工位置",
+      "rect": {
+        "x": 167.59375,
+        "y": 196.84375,
+        "width": 190,
+        "height": 49,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-actual-site-confirm.png",
+      "step": "3-4",
+      "sha256": "6dc25f1eb56f810ad9a3909982c666e0a54130ec90619b309de6ced2b8597b05",
+      "width": 390,
+      "height": 664,
+      "selector": "#ercSiteBatchModal button[onclick=\"ercConfirmSelectedPending()\"]",
+      "label": "確認並記憶",
+      "rect": {
+        "x": 248.390625,
+        "y": 482.15625,
+        "width": 110,
+        "height": 39,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mobile-actual-site-result.png",
+      "step": "3-5",
+      "sha256": "2c02a0dbe261e09d5097194e39d6e41f8e7d8a01557ca4b055b14b903f1f9931",
+      "width": 390,
+      "height": 664,
+      "selector": "#table .tabulator-row:first-child [tabulator-field=\"Site\"]",
+      "label": "P2\n手動",
+      "rect": {
+        "x": 175,
+        "y": 245.5625,
+        "width": 180,
+        "height": 71,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 664
+      },
+      "geometryVerified": true,
+      "redFrame": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

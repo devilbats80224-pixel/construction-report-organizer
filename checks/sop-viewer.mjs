@@ -29,8 +29,8 @@ try{
     headings:[...document.querySelectorAll('h1,h2,h3')].map(e=>e.textContent.trim())
    }));
    assert.equal(proof.title,'施工管制表整理工具－使用教學 SOP');
-   assert.equal(proof.captions.length,16);assert.deepEqual(proof.captions.map(t=>Number(t.match(/^圖 (\d+)/)[1])),Array.from({length:16},(_,i)=>i+1));
-   assert.equal(proof.images.length,35);assert.equal(proof.phones.length,18);assert.equal(proof.sheets.length,6);
+   assert.equal(proof.captions.length,24);assert.deepEqual(proof.captions.filter(t=>/^圖 /.test(t)).map(t=>Number(t.match(/^圖 (\d+)/)[1])),Array.from({length:16},(_,i)=>i+1));assert.equal(proof.captions.filter(t=>/^步驟 1-2/.test(t)).length,2);assert.equal(proof.captions.filter(t=>/^實際批次步驟 /.test(t)).length,6);
+   assert.equal(proof.images.length,49);assert.equal(proof.phones.length,24);assert.equal(proof.sheets.length,6);
    assert.ok(proof.images.every(i=>i.visible&&i.fit==='contain'&&!i.link),'original desktop and phone operation illustrations must all appear directly, no tiny-image link');
    assert.ok(proof.scroll<=proof.width+2,'no document horizontal overflow');
    for(const im of proof.phones){assert.ok(Math.abs(im.w/im.h-im.nw/im.nh)<0.015,'phone original aspect');assert.ok(im.w>=Math.min(389,proof.width*.76),'phone image readable inline');if(name!=='desktop')assert.ok(im.top<im.desktopTop,'phone first on actual phone');}
@@ -40,10 +40,10 @@ try{
    if(name==='desktop'){
     await page.emulateMedia({media:'print'});
     const printed=await page.evaluate(()=>({images:[...document.querySelectorAll('figure img')].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height,shown:getComputedStyle(e).display!=='none'};}),sheets:document.querySelectorAll('.synthetic-sheet').length}));
-    assert.equal(printed.images.length,35);assert.ok(printed.images.every(i=>i.shown&&i.w>0&&i.h>0));assert.equal(printed.sheets,6);
+    assert.equal(printed.images.length,49);assert.ok(printed.images.every(i=>i.shown&&i.w>0&&i.h>0));assert.equal(printed.sheets,6);
     const pdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});const raw=pdf.toString('latin1');
     const pages=(raw.match(/\/Type\s*\/Page\b/g)||[]).length,images=(raw.match(/\/Subtype\s*\/Image\b/g)||[]).length;
-    assert.ok(raw.startsWith('%PDF-')&&pages>=6&&images>=35,'actual print must include each operation image and complete pages: '+JSON.stringify({pages,images}));
+    assert.ok(raw.startsWith('%PDF-')&&pages>=6&&images>=49,'actual print must include each operation image and complete pages: '+JSON.stringify({pages,images}));
     console.log('Actual single-source PDF: '+JSON.stringify({pages,images,operationViews:printed.images.length,teachingSheets:printed.sheets,bytes:pdf.length}));
     await page.emulateMedia({media:'screen'});
    }

@@ -1,0 +1,57 @@
+{
+  "run": 52689080475,
+  "artifact": 18213714892,
+  "artifactSHA": "f48b06fdb40d9af314b01e9943ecd227419e8c5ca617a95e14e91ae3e9d51d84",
+  "receiptArtifact": 18213909511,
+  "receiptSHA": "6f87eb922f99406f8a6000593337840129898a89aa1149647ce56bdeee34fcfa",
+  "sourceCommit": "af9b522529971de104b81c5a55ad1f559823a34d",
+  "appSHA": "2969262943ee59ff00b01fe298a1325d4ad3b3dceec183c3d0a0376915377bc3",
+  "templateSHA": "008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6",
+  "subsetSHA": "f767fce1d2876e88996b83ad14f8e9aa49fa68e6d8d33b76676ea59608d6a084",
+  "realNativeChooser": true,
+  "isolatedHome": true,
+  "noPrivateFiles": true,
+  "publicSubsetOnly": true,
+  "privateFieldsBlank": true,
+  "publicRows": 4,
+  "constructionSelected": true,
+  "images": [
+    {
+      "name": "construction-native-file.png",
+      "sha256": "3b4477ecaff1deaf03a666b45534a91e081f8718ca476abbec70f465e7eaf60a",
+      "width": 1440,
+      "height": 1000,
+      "rects": [
+        {
+          "x": 321,
+          "y": 103,
+          "width": 954,
+          "height": 34,
+          "label": "1-2a 選擇本次施工報表 .xlsx"
+        },
+        {
+          "x": 1190,
+          "y": 880,
+          "width": 85,
+          "height": 34,
+          "label": "1-2b 點選「開啟」"
+        }
+      ]
+    },
+    {
+      "name": "construction-native-selected.png",
+      "sha256": "e1dcc75dcd6befdcdf2f18b4b2e93290645e252749ff17d791d4b27da652819d",
+      "width": 1431,
+      "height": 908,
+      "rects": [
+        {
+          "x": 182,
+          "y": 754,
+          "width": 236,
+          "height": 71,
+          "label": "1-2c 匯入後看到工項"
+        }
+      ]
+    }
+  ]
+}

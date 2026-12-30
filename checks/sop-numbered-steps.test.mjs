@@ -7,3 +7,11 @@ test('Every original operation screenshot provides an on-image step number and a
  assert.ok(imgs.length>=35);
  for(const im of imgs){const before=h.slice(Math.max(0,im.index-450),im.index);const after=h.slice(im.index,im.index+2500);assert.match(before,/class="annotated-frame"[^>]*data-step="[^"]+"/);assert.match(after,/class="step-callout"[^>]*>/);assert.match(after,/<text[^>]*>[^<]+<\/text>/);assert.match(after,/class="image-instruction"[^>]*>/);}
 });
+test('Actual native file chooser with selected workbook and import result, required proximity and source proof',()=>{
+ const root=new URL('../site/sop/assets/',import.meta.url);
+ const receipt=JSON.parse(fs.readFileSync(new URL('native-picker-capture.json',root),'utf8'));
+ assert.equal(receipt.run,52689080475);assert.equal(receipt.realNativeChooser,true);assert.equal(receipt.constructionSelected,true);assert.equal(receipt.publicRows,4);assert.equal(receipt.privateFieldsBlank,true);
+ assert.deepEqual(receipt.images.map(x=>x.name),['construction-native-file.png','construction-native-selected.png']);
+ for(const item of receipt.images){const b=fs.readFileSync(new URL(item.name,root));assert.equal(b.readUInt32BE(16),item.width);assert.equal(b.readUInt32BE(20),item.height);assert.ok(h.includes(item.name));assert.match(h,new RegExp('class="annotated-frame"[^>]*data-source="'+item.name+'"'));}
+ assert.ok(h.indexOf('step1-upload.png')<h.indexOf('construction-native-file.png')&&h.indexOf('construction-native-file.png')<h.indexOf('construction-native-selected.png')&&h.indexOf('construction-native-selected.png')<h.indexOf('step1-result.png'));
+});
