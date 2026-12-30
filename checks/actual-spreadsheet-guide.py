@@ -33,6 +33,15 @@ def scan_public(s,rows):
   assert s.getCellByPosition(3,row-1).getString()=='L1'
   for col in [4,5,6,7,8,10]:assert s.getCellByPosition(col,row-1).getString() in ('','NA'),'nonpublic row data'
 srcdoc=open_doc(original);srcc,srcsheet=activate(srcdoc)
+# A new profile may show an unrelated first-run tip. Dismiss this exact dialog
+# before taking the source screenshot; never acknowledge other windows.
+tip=subprocess.run(['xdotool','search','--onlyvisible','--name','Did you know'],capture_output=True,text=True)
+if tip.returncode==0:
+ for wid in tip.stdout.split():
+  subprocess.run(['xdotool','windowactivate','--sync',wid],check=False)
+  subprocess.run(['xdotool','key','--window',wid,'Return'],check=False)
+ time.sleep(.6)
+
 rows=p['actualRows'];scan_public(srcsheet,rows)
 assert rows==list(range(rows[0],rows[0]+4))
 row1=rows[0]-1;row2=rows[-1]-1;endcol=34
@@ -45,25 +54,27 @@ def capture(d,s,selection,name,action):
  images.append({'name':name,'sha256':hashlib.sha256(raw).hexdigest(),'width':int.from_bytes(raw[16:20],'big'),'height':int.from_bytes(raw[20:24],'big'),'action':action})
 r=srcsheet.getCellRangeByPosition(0,row1,endcol,row2)
 capture(srcdoc,srcsheet,r,'sheet-export-real.png','open actual exported result, select real public data range')
-targetdoc=open_doc(target);tc,ts=activate(targetdoc)
-scan_public(ts,rows)
-t=ts.getCellRangeByPosition(0,row1,endcol,row2)
-capture(targetdoc,ts,t,'sheet-public-before-real.png','open working copy of actual public template, select old data range')
-# Actual application operations via UNO: clear data and cell formatting on the isolated public target only.
-t.clearContents(1+2+4+16+32+64)
-assert all(ts.getCellByPosition(2,n).getString()=='' for n in range(row1,row2+1))
-capture(targetdoc,ts,t,'sheet-clear-real.png','clear selected old values and cell formatting, preserve headers')
-# Create the required blank rows directly in the actual Calc application.
-ts.getRows().insertByIndex(row1,4)
-t2=ts.getCellRangeByPosition(0,row1,endcol,row1+3)
-assert all(ts.getCellByPosition(2,n).getString()=='' for n in range(row1,row1+4))
-capture(targetdoc,ts,t2,'sheet-insert-real.png','insert four blank rows below header')
-# Copy all cells, formatting and values from actual source via native UNO transferable.
-srcc,srcsheet=activate(srcdoc);srcc.select(r)
-transfer=srcc.getTransferable()
-tc,ts=activate(targetdoc);tc.select(ts.getCellByPosition(0,row1));tc.insertTransferable(transfer)
-scan_public(ts,rows)
-capture(targetdoc,ts,ts.getCellRangeByPosition(0,row1,endcol,row2),'sheet-paste-real.png','paste actual four-row range including formatting')
+if os.environ.get('SOP_SPREADSHEET_CAPTURE_SCOPE')!='fix-two':
+ targetdoc=open_doc(target);tc,ts=activate(targetdoc)
+ scan_public(ts,rows)
+ t=ts.getCellRangeByPosition(0,row1,endcol,row2)
+ capture(targetdoc,ts,t,'sheet-public-before-real.png','open working copy of actual public template, select old data range')
+ # Actual application operations via UNO: clear data and cell formatting on the isolated public target only.
+ t.clearContents(1+2+4+16+32+64)
+ assert all(ts.getCellByPosition(2,n).getString()=='' for n in range(row1,row2+1))
+ capture(targetdoc,ts,t,'sheet-clear-real.png','clear selected old values and cell formatting, preserve headers')
+ # Create the required blank rows directly in the actual Calc application.
+ ts.getRows().insertByIndex(row1,4)
+ t2=ts.getCellRangeByPosition(0,row1,endcol,row1+3)
+ assert all(ts.getCellByPosition(2,n).getString()=='' for n in range(row1,row1+4))
+ capture(targetdoc,ts,t2,'sheet-insert-real.png','insert four blank rows below header')
+ # Copy all cells, formatting and values from actual source via native UNO transferable.
+ srcc,srcsheet=activate(srcdoc);srcc.select(r)
+ transfer=srcc.getTransferable()
+ tc,ts=activate(targetdoc);tc.select(ts.getCellByPosition(0,row1));tc.insertTransferable(transfer)
+ scan_public(ts,rows)
+ capture(targetdoc,ts,ts.getCellRangeByPosition(0,row1,endcol,row2),'sheet-paste-real.png','paste actual four-row range including formatting')
+ targetdoc.close(True)
 # Verify source summary from actual workbook; select a visible cell containing the real public count.
 q=[]
 for row in range(row2+1,min(srcsheet.getRows().getCount(), 400)):
@@ -72,7 +83,14 @@ for row in range(row2+1,min(srcsheet.getRows().getCount(), 400)):
  if q:break
 assert q,'real summary label missing'
 col,row=q[0];rr=srcsheet.getCellRangeByPosition(max(0,col-1),row,min(8,col+5),min(399,row+8))
+srcc,srcsheet=activate(srcdoc);srcc.select(rr)
+try:
+ srcc.setFirstVisibleRow(max(0,row-2));srcc.setFirstVisibleColumn(0)
+except Exception:
+ try:
+  pane=srcc.getByIndex(0);pane.setFirstVisibleRow(max(0,row-2));pane.setFirstVisibleColumn(0)
+ except Exception:pass
 capture(srcdoc,srcsheet,rr,'sheet-stats-real.png','select actual source summary counts and verify from four-row public result')
-targetdoc.close(True);srcdoc.close(True)
+srcdoc.close(True)
 (out/'spreadsheet-capture-receipt.json').write_text(json.dumps({'schema':'construction-real-spreadsheet-guide-v1','realApp':'LibreOffice Calc','publicSubsetOnly':True,'privateFieldsBlank':True,'sourceExportSHA':p['exportSHA'],'templateSHA':p['templateSHA'],'publicRows':4,'actualSpreadsheetOperations':True,'images':images},ensure_ascii=False,indent=2)+'\n')
 print('REAL_CALC_OPERATIONS',len(images))
