@@ -41,6 +41,12 @@ if tip.returncode==0:
   subprocess.run(['xdotool','windowactivate','--sync',wid],check=False)
   subprocess.run(['xdotool','key','--window',wid,'Return'],check=False)
  time.sleep(.6)
+# Gtk/gen embeds its first-run tip in the document window without a distinct
+# X11 title. The actual 1440x1000 prior captures show the OK control at
+# x889..973/y567..596. This isolated public document has no other user windows;
+# if the tip is absent the click merely selects a cell, followed by selection.
+subprocess.run(['xdotool','mousemove','932','581','click','1'],check=True)
+time.sleep(.5)
 
 rows=p['actualRows'];scan_public(srcsheet,rows)
 assert rows==list(range(rows[0],rows[0]+4))
