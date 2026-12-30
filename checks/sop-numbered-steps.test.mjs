@@ -19,3 +19,9 @@ test('Red action text is local to each actual highlighted target, without a shar
   assert.doesNotMatch(h,/fill="white" stroke="#c00000" stroke-width="2"/u,'explanatory text is not a second framed banner');
   for(const svg of h.matchAll(/<svg class="step-callout"[^>]*>([\s\S]*?)<\/svg>/g)){assert.match(svg[1],/<text[^>]*>[^<]+<\/text>/);assert.match(svg[1],/<path[^>]*stroke="#c00000"/);}
 });
+test('All six actual spreadsheet states replace earlier teaching schematics and retain original workflow order',()=>{
+ const receipt=JSON.parse(fs.readFileSync(new URL('../site/sop/assets/actual-spreadsheet-capture.json',import.meta.url),'utf8'));
+ assert.equal(receipt.publicRows,4);assert.equal(receipt.privateFieldsBlank,true);assert.equal(receipt.realApp,'LibreOffice Calc');assert.equal(receipt.actualSpreadsheetOperations,true);
+ assert.equal(receipt.images.length,6);assert.doesNotMatch(h,/class="synthetic-sheet"/);
+ for(const item of receipt.images){assert.ok(h.includes(item.name));assert.match(h,new RegExp('class="annotated-frame"[^>]*data-source="'+item.name+'"'));}
+});

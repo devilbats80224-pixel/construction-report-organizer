@@ -1,0 +1,107 @@
+{
+  "schema": "construction-actual-spreadsheet-capture-v1",
+  "realApp": "LibreOffice Calc",
+  "publicSubsetOnly": true,
+  "privateFieldsBlank": true,
+  "publicRows": 4,
+  "actualSpreadsheetOperations": true,
+  "templateSHA": "008335ac208929106945724c5dcfb9efa09262f69146dcb34add655a670797f6",
+  "originalRun": 52690304386,
+  "originalArtifact": 18215966465,
+  "originalArtifactSHA": "c59c1faee89d340fd26e05cc79a89d5f53ba49c6d1b58db1d39a835710d99e5e",
+  "twoOnlyRetakeRun": 52691246159,
+  "twoOnlyRetakeArtifact": 18216252817,
+  "twoOnlyRetakeArtifactSHA": "155fa5c373e61b435a8a3d77bb50f94c89f07167769ba8fb679bc536774df1f3",
+  "images": [
+    {
+      "name": "sheet-export-real.png",
+      "sha256": "0151defa8c4df5b14ff32ebffe374d26ba346c38eff0131a204d7d209e728ba5",
+      "width": 1440,
+      "height": 1000,
+      "action": "open actual exported result, select real public data range",
+      "sourceRun": 52691246159,
+      "sourceExportSHA": "e6b0d19616ac0e1c5a088d8244847f948314c3dd601d17e431c9b01e93dbf57f",
+      "rect": {
+        "x": 36,
+        "y": 291,
+        "width": 1342,
+        "height": 348
+      }
+    },
+    {
+      "name": "sheet-public-before-real.png",
+      "sha256": "3fe4ebb9063a3cb2d654c9619ee8b6953c34e3911a8d3ccb1b1a06c300946ea7",
+      "width": 1440,
+      "height": 1000,
+      "action": "open working copy of actual public template, select old data range",
+      "sourceRun": 52690304386,
+      "sourceExportSHA": "1af406e553dc0b08f7d806775e6aa1d7223f3ed0f939329acf96208d82d9cc4b",
+      "rect": {
+        "x": 36,
+        "y": 253,
+        "width": 1342,
+        "height": 348
+      }
+    },
+    {
+      "name": "sheet-clear-real.png",
+      "sha256": "a76c6c8e8b55af5e7c2d271bd8185d097410526fbf10bab618b51ae7f12569ea",
+      "width": 1440,
+      "height": 1000,
+      "action": "clear selected old values and cell formatting, preserve headers",
+      "sourceRun": 52690304386,
+      "sourceExportSHA": "1af406e553dc0b08f7d806775e6aa1d7223f3ed0f939329acf96208d82d9cc4b",
+      "rect": {
+        "x": 36,
+        "y": 253,
+        "width": 1342,
+        "height": 348
+      }
+    },
+    {
+      "name": "sheet-insert-real.png",
+      "sha256": "1447593fd6287fadf1f0aee2dc77719135853e5dc2e8a5580b9681a3ee1c4116",
+      "width": 1440,
+      "height": 1000,
+      "action": "insert four blank rows below header",
+      "sourceRun": 52690304386,
+      "sourceExportSHA": "1af406e553dc0b08f7d806775e6aa1d7223f3ed0f939329acf96208d82d9cc4b",
+      "rect": {
+        "x": 36,
+        "y": 253,
+        "width": 1342,
+        "height": 188
+      }
+    },
+    {
+      "name": "sheet-paste-real.png",
+      "sha256": "54ab9e4eda35f0d16a5e7a3b871be8e6d648e9911799623becd7bd54e31a7464",
+      "width": 1440,
+      "height": 1000,
+      "action": "paste actual four-row range including formatting",
+      "sourceRun": 52690304386,
+      "sourceExportSHA": "1af406e553dc0b08f7d806775e6aa1d7223f3ed0f939329acf96208d82d9cc4b",
+      "rect": {
+        "x": 36,
+        "y": 253,
+        "width": 1342,
+        "height": 188
+      }
+    },
+    {
+      "name": "sheet-stats-real.png",
+      "sha256": "e1043d64a7993a788b9121433e258c8b0edb88d3d99eb5ca39e14b04b2219bff",
+      "width": 1440,
+      "height": 1000,
+      "action": "select actual source summary counts and verify from four-row public result",
+      "sourceRun": 52691246159,
+      "sourceExportSHA": "e6b0d19616ac0e1c5a088d8244847f948314c3dd601d17e431c9b01e93dbf57f",
+      "rect": {
+        "x": 112,
+        "y": 271,
+        "width": 535,
+        "height": 126
+      }
+    }
+  ]
+}
