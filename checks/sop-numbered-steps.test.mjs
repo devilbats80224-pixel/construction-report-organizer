@@ -25,3 +25,5 @@ test('All six actual spreadsheet states replace earlier teaching schematics and 
  assert.equal(receipt.images.length,6);assert.doesNotMatch(h,/class="synthetic-sheet"/);
  for(const item of receipt.images){assert.ok(h.includes(item.name));assert.match(h,new RegExp('class="annotated-frame"[^>]*data-source="'+item.name+'"'));}
 });
+
+test('red action annotations state actual operation purpose',async()=>{const redHTML=(await import('node:fs/promises')).readFile;const red=await redHTML(new URL('../site/sop/index.html',import.meta.url),'utf8');assert.ok(red.includes(">1-2b  開啟所選報表<"));assert.ok(!red.includes(">1-2b  點選「開啟」<"));});
