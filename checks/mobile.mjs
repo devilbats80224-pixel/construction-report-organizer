@@ -112,7 +112,16 @@ try{
     await page.waitForFunction(()=>window.parsedRows?.length===4&&document.querySelectorAll('#table .tabulator-row').length===4);
     const raw=await page.evaluate(()=>window.rawRows.map(r=>Object.entries(r).filter(([,v])=>String(v??'').trim()!=='')));
     assert.equal(raw.length,4);assert.ok(raw.every(r=>r.every(([k])=>['Site','Phase','高風險作業','危險性作業施工許可','申請類別'].includes(k))));
-    if(process.env.SOP_PUBLIC_BATCH_CONFIRM==='1'){
+    if(process.env.SOP_PUBLIC_WORKBOOK_CAPTURE==='1'){
+      assert.ok(desktop);const dir=process.env.SOP_WORKBOOK_DIR;assert.ok(dir);mkdirSync(dir,{recursive:true,mode:0o700});
+      const [download]=await Promise.all([page.waitForEvent('download'),activate(page.locator('#btnDownload'))]);
+      const actual=readFileSync(await download.path());await download.delete();assert.ok(actual.length>500&&actual.length<2_000_000);
+      const proof=await page.evaluate(async b=>{const wb=new ExcelJS.Workbook();await wb.xlsx.load(new Uint8Array(b));const s=wb.getWorksheet('處理結果'),rows=[];if(!s)throw Error('download missing real sheet');for(let i=3;i<=s.rowCount;i++){const p=String(s.getCell('C'+i).value??'').trim(),l=String(s.getCell('D'+i).value??'').trim();if(p==='P1'&&l==='L1')rows.push(i);}return{rows,mainSheet:s.name,firstFourPrivacy:rows.every(i=>['E','F','G','H','I','K'].every(c=>{const v=String(s.getCell(c+i).value??'').trim();return !v||v==='NA';}))};},Array.from(actual));
+      assert.equal(proof.rows.length,4);assert.equal(proof.firstFourPrivacy,true);
+      writeFileSync(resolve(dir,'public-actual-export.xlsx'),actual,{mode:0o600});
+      writeFileSync(resolve(dir,'workbook-proof.json'),JSON.stringify({schema:'construction-real-public-workbook-export-v1',appSHA:hash(app),templateSHA:hash(template),sourceRows:source.sourceRows,publicSubsetOnly:true,privateFieldsBlank:true,exportSHA:hash(actual),actualRows:proof.rows},null,2));
+      assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);await context.close();console.log('ACTUAL_PUBLIC_WORKBOOK_EXPORT',proof.rows.length,hash(actual));
+    }else if(process.env.SOP_PUBLIC_BATCH_CONFIRM==='1'){
       // Real isolated workflow against the original public de-identified
       // four-row source. Never populate identity or private project fields.
       const first=page.locator('#table .tabulator-row').first().locator('.tabulator-cell[tabulator-field="Site"]');

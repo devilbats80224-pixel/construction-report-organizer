@@ -42,7 +42,7 @@ def annotate(m):
     targetx=max(x+2,min(x+ww-2,lx+bw/2))
     targety=y if ly<y else y+hh
     labely=ly+bh if ly<y else ly
-    svg=f'<svg class="step-callout" viewBox="0 0 {w} {h}" aria-hidden="true"><path d="M {targetx:.1f} {labely:.1f} L {targetx:.1f} {targety:.1f}" stroke="#c00000" stroke-width="3" fill="none"/><rect x="{lx:.1f}" y="{ly:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4" fill="white" stroke="#c00000" stroke-width="2"/><text x="{lx+8:.1f}" y="{ly+font*1.15:.1f}" font-size="{font}" textLength="{bw-16:.1f}" lengthAdjust="spacingAndGlyphs">{html.escape(full)}</text></svg>'
+    svg=f'<svg class="step-callout" viewBox="0 0 {w} {h}" aria-hidden="true"><path d="M {targetx:.1f} {labely:.1f} L {targetx:.1f} {targety:.1f}" stroke="#c00000" stroke-width="3" fill="none"/><rect x="{lx:.1f}" y="{ly:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4" fill="white" fill-opacity="0.88"/><text x="{lx+8:.1f}" y="{ly+font*1.15:.1f}" font-size="{font}">{html.escape(full)}</text></svg>'
     return f'<div class="annotated-frame" data-step="{step}" data-source="{name}">{m.group(0)}{svg}</div><p class="image-instruction"><strong>{step}｜{html.escape(short)}</strong>：{html.escape(detail)}</p>'
 s=path.read_text()
 assert 'class="annotated-frame"' not in s
@@ -53,7 +53,7 @@ css='''
     .annotated-frame{position:relative;display:block;width:100%;overflow:hidden}
     .annotated-frame img{max-height:none!important;height:auto!important;width:100%;object-fit:contain;min-width:0!important}
     .step-callout{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-    .step-callout text{fill:#c00000;font-weight:700;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+    .step-callout text{fill:#c00000;font-weight:500;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
     .image-instruction{padding:8px 10px;margin:0 0 8px;color:#424242;border-bottom:1px solid #ddd;font-size:15px}
     .image-instruction strong{color:#a30000}
     .desktop-example,.phone-example{break-inside:avoid}

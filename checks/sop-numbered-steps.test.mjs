@@ -15,3 +15,7 @@ test('Actual native file chooser with selected workbook and import result, requi
  for(const item of receipt.images){const b=fs.readFileSync(new URL(item.name,root));assert.equal(b.readUInt32BE(16),item.width);assert.equal(b.readUInt32BE(20),item.height);assert.ok(h.includes(item.name));assert.match(h,new RegExp('class="annotated-frame"[^>]*data-source="'+item.name+'"'));}
  assert.ok(h.indexOf('step1-upload.png')<h.indexOf('construction-native-file.png')&&h.indexOf('construction-native-file.png')<h.indexOf('construction-native-selected.png')&&h.indexOf('construction-native-selected.png')<h.indexOf('step1-result.png'));
 });
+test('Red action text is local to each actual highlighted target, without a shared red instruction banner',()=>{
+  assert.doesNotMatch(h,/fill="white" stroke="#c00000" stroke-width="2"/u,'explanatory text is not a second framed banner');
+  for(const svg of h.matchAll(/<svg class="step-callout"[^>]*>([\s\S]*?)<\/svg>/g)){assert.match(svg[1],/<text[^>]*>[^<]+<\/text>/);assert.match(svg[1],/<path[^>]*stroke="#c00000"/);}
+});

@@ -10,6 +10,10 @@ on:
         description: Capture real own isolated public template Site edit and batch confirmation only
         type: boolean
         default: false
+      actual_spreadsheet_guide:
+        description: Real isolated Calc workbook operations from verified public export
+        type: boolean
+        default: false
       migration_ready_only:
         description: Actual old versus new delayed migration-module input readiness
         type: boolean
@@ -46,7 +50,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
       - name: Actual desktop Chromium and mobile WebKit exact action capture
-        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only && !inputs.migration_ready_only }}
+        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only && !inputs.migration_ready_only && !inputs.actual_spreadsheet_guide }}
         env:
           SOP_CAPTURE_DIR: ${{ runner.temp }}/construction-mobile-capture
           SOP_CAPTURE_ONLY: ${{ inputs.only_action }}
@@ -60,6 +64,27 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual isolated spreadsheet application screenshots
+        if: inputs.actual_spreadsheet_guide
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y libreoffice-calc python3-uno imagemagick fonts-noto-cjk xvfb
+          export SOP_PUBLIC_TEMPLATE=1 SOP_PUBLIC_WORKBOOK_CAPTURE=1 SOP_DEVICE=desktop
+          export SOP_WORKBOOK_DIR="$RUNNER_TEMP/actual-public-workbook"
+          node checks/mobile.mjs
+          mkdir -p "$RUNNER_TEMP/actual-spreadsheet-guide"
+          xvfb-run -a -s "-screen 0 1440x1000x24" bash -c '
+            libreoffice -env:UserInstallation=file://"$RUNNER_TEMP"/isolated-calc-profile --norestore --nodefault "--accept=socket,host=127.0.0.1,port=20883;urp;StarOffice.ServiceManager" &
+            pid=$!; trap "kill $pid 2>/dev/null || true" EXIT
+            /usr/bin/python3 -B checks/actual-spreadsheet-guide.py "$SOP_WORKBOOK_DIR" "$RUNNER_TEMP/actual-spreadsheet-guide"
+          '
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.actual_spreadsheet_guide
+        with:
+          name: actual-spreadsheet-guide
+          path: ${{ runner.temp }}/actual-spreadsheet-guide
+          if-no-files-found: error
+          retention-days: 1
       - name: Actual Android Chromium and iOS WebKit viewport matrix
         if: inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only && !inputs.migration_ready_only
         run: node checks/responsive.mjs
@@ -82,7 +107,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only && !inputs.migration_ready_only }}
+        if: ${{ !inputs.responsive_only && !inputs.settings_fit_only && !inputs.original_guide_only && !inputs.migration_ready_only && !inputs.actual_spreadsheet_guide }}
         with:
           name: construction-paired-exact-actions
           path: ${{ runner.temp }}/construction-mobile-capture
