@@ -27,3 +27,12 @@ test('All six actual spreadsheet states replace earlier teaching schematics and 
 });
 
 test('red action annotations state actual operation purpose',async()=>{const redHTML=(await import('node:fs/promises')).readFile;const red=await redHTML(new URL('../site/sop/index.html',import.meta.url),'utf8');assert.ok(red.includes(">1-2b  開啟所選報表<"));assert.ok(!red.includes(">1-2b  點選「開啟」<"));});
+
+test('Independent desktop and phone instructions, source screenshots and contents do not intermix',()=>{
+ const desktop=h.match(/<main[^>]*data-guide-panel="desktop"[^>]*>([\s\S]*?)<\/main>/)?.[1],phone=h.match(/<main[^>]*data-guide-panel="phone"[^>]*>([\s\S]*?)<\/main>/)?.[1];
+ assert.ok(desktop&&phone);
+ assert.equal((desktop.match(/<img\b/g)||[]).length,31);assert.equal((phone.match(/<img\b/g)||[]).length,24);
+ assert.doesNotMatch(desktop,/class="phone-example"/);assert.doesNotMatch(phone,/class="desktop-example"|construction-native-file\.png|sheet-public-before-real\.png/);
+ for(const [mode,body] of [['desktop',desktop],['phone',phone]])for(const link of body.matchAll(/href="#([^"]+)"/g)){assert.ok(link[1].startsWith(mode+'-'));assert.ok(body.includes('id="'+link[1]+'"'));}
+ assert.match(phone,/將整理結果交回電腦完成公版報表/);
+});
