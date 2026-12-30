@@ -6,6 +6,10 @@ on:
         description: Capture the real public workbook subset (private fields removed), no synthetic rows
         type: boolean
         default: false
+      public_batch_confirmation:
+        description: Capture real own isolated public template Site edit and batch confirmation only
+        type: boolean
+        default: false
       migration_ready_only:
         description: Actual old versus new delayed migration-module input readiness
         type: boolean
@@ -49,6 +53,7 @@ jobs:
         run: |
           set -o pipefail
           if [ "${{ inputs.public_template }}" = true ]; then export SOP_PUBLIC_TEMPLATE=1; fi
+          if [ "${{ inputs.public_batch_confirmation }}" = true ]; then export SOP_PUBLIC_TEMPLATE=1 SOP_PUBLIC_BATCH_CONFIRM=1; fi
           { SOP_DEVICE=desktop node checks/mobile.mjs && node checks/mobile.mjs; } 2>&1 | tee "$RUNNER_TEMP/capture.log" || {
             printf '### iPhone SOP capture failed\nExpected: real synthetic import and touch operations.\nActual / first assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/capture.log" >> "$GITHUB_STEP_SUMMARY"

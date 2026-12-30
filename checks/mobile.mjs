@@ -112,6 +112,27 @@ try{
     await page.waitForFunction(()=>window.parsedRows?.length===4&&document.querySelectorAll('#table .tabulator-row').length===4);
     const raw=await page.evaluate(()=>window.rawRows.map(r=>Object.entries(r).filter(([,v])=>String(v??'').trim()!=='')));
     assert.equal(raw.length,4);assert.ok(raw.every(r=>r.every(([k])=>['Site','Phase','高風險作業','危險性作業施工許可','申請類別'].includes(k))));
+    if(process.env.SOP_PUBLIC_BATCH_CONFIRM==='1'){
+      // Real isolated workflow against the original public de-identified
+      // four-row source. Never populate identity or private project fields.
+      const first=page.locator('#table .tabulator-row').first().locator('.tabulator-cell[tabulator-field="Site"]');
+      if(desktop)await first.dblclick();else{await first.tap();await first.tap();}
+      const e=page.locator('#erc-overlay-editor');await e.waitFor({state:'visible'});assert.equal(await e.inputValue(),'P1');
+      await e.fill('P2');await image(page,'actual-site-edit.png','#erc-overlay-editor','2-2',/^P2$/);await e.press('Enter');
+      await page.waitForFunction(()=>window.ercPendingSiteEdits?.size===1&&!document.querySelector('#btnReviewPendingOverrides').disabled);
+      await image(page,'actual-site-pending.png','#btnReviewPendingOverrides','3-1',/^批次確認Site$/);await activate(page.locator('#btnReviewPendingOverrides'));
+      const tr=page.locator('#ercSiteBatchTbody tr').first();await tr.waitFor({state:'visible'});assert.match(await tr.innerText(),/P1\s*→\s*P2/);
+      await image(page,'actual-site-row.png','#ercSiteBatchTbody tr td:nth-child(2)','3-2',/P1\s*→\s*P2/);
+      const reason=page.locator('#ercBatchOverrideReasonType');await reason.selectOption('location');await image(page,'actual-site-reason.png','#ercBatchOverrideReasonType','3-3',/依施工位置/);
+      const confirm=page.locator('#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]');
+      await image(page,'actual-site-confirm.png','#ercSiteBatchModal button[onclick="ercConfirmSelectedPending()"]','3-4',/^確認並記憶$/);
+      await activate(confirm);await page.locator('#ercSiteBatchModal').waitFor({state:'hidden'});await page.waitForFunction(()=>window.ercPendingSiteEdits?.size===0);
+      await image(page,'actual-site-result.png','#table .tabulator-row:first-child [tabulator-field="Site"]','3-5',/P2/);
+      assert.equal(await page.evaluate(()=>window.parsedRows.length),4);
+      assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
+      if(captureDir)writeFileSync(resolve(captureDir,(desktop?'':'mobile-')+'public-batch-confirm-capture.json'),JSON.stringify({schema:'construction-public-batch-confirm-v1',appSha256:hash(app),sourceTemplateSha256:hash(template),sourceRows:source.sourceRows,publicSubsetOnly:true,privateFieldsBlank:true,realEdit:'P1→P2',confirmed:true,pendingAfter:0,parsedRows:4,images:captures},null,2)+'\n');
+      await context.close();console.log('REAL_PUBLIC_BATCH_CONFIRM',desktop?'desktop':'mobile','P1→P2, isolated, private fields blank');
+    }else{
     await image(page,'step1-result.png','#stats','1-2',/筆數:\s*4/,{textOnly:true});
     await image(page,'step1-result-row.png','#table .tabulator-row:first-child [tabulator-field="Site"]','1-3',/P1/);
     await image(page,'step2-pending.png','#btnPendingCheck','2-1',/待檢查/);
@@ -145,6 +166,7 @@ try{
     assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
     if(captureDir)writeFileSync(resolve(captureDir,(desktop?'':'mobile-')+'public-template-capture.json'),JSON.stringify({schema:'construction-public-source-template-v1',appSha256:hash(app),sourceTemplateSha256:hash(template),sourceSheet:'處理結果',sourceRows:source.sourceRows,rawRows:4,parsedRows:4,syntheticRows:false,publicSubsetOnly:true,privateFieldsBlank:true,externalRequestsAllowed:false,images:captures},null,2)+'\n');
     await context.close();
+    }
   }else{
   await importSynthetic(page);
   assert.equal(await page.evaluate(()=>innerWidth),device.viewport.width);
